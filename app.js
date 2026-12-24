@@ -811,7 +811,10 @@
       )
       .join("");
     $("summary-metrics").hidden = !items.length;
-    $("summary-note").textContent = agg
+    const assumedPrices = (S.appraisalAdj || S.bldAdj) && ["taxmap", "properties", "negotiate", "portfolio"].includes(S.dataset);
+    $("summary-note").textContent = assumedPrices
+      ? text("ตัวเลขปี 2570 นี้ใช้ราคาที่สมมติจากแถบ · ปี 2570 จริงใช้ราคารอบเดิม ราคารอบใหม่เริ่มปีภาษี 2571", "These 2570 figures use the assumed prices from the sliders · tax year 2570 itself keeps the current prices; the new round starts with tax year 2571")
+      : agg
       ? text("ยอดรวมจากไฟล์ที่เทศบาลส่งมา ไม่แยกตามหมู่บ้าน · อ่านความหมายแต่ละตัวเลขในแผงด้านขวา", "Totals from files supplied by the municipality, not split by village · each figure is explained in the panel")
       : S.dataset === "terrain"
         ? text("ใช้ดูรูปทรงที่สูงที่ต่ำประกอบการวางแผน ไม่ใช่ระดับน้ำท่วม", "Shows the shape of high and low ground for planning; not flood depth")
@@ -1728,8 +1731,8 @@
     if (!v) return "";
     const pct = (r) => `${(r * 100).toFixed(1).replace(/\.0$/, "")}%`;
     return v.steps === 0
-      ? text(`ทิ้งว่างปีที่ 1–3 ตามอัตราที่เรียกเก็บ ${pct(v.rate)} · ถ้ายังทิ้งว่าง อัตราขึ้นเป็น ${pct(v.nextRate)} ระหว่างปี ${v.nextStepEarliest}–${v.nextStepLatest}`, `Vacant for 1–3 years at the billed ${pct(v.rate)} · if still vacant, the rate rises to ${pct(v.nextRate)} between ${v.nextStepEarliest} and ${v.nextStepLatest} BE`)
-      : text(`เรียกเก็บ ${pct(v.rate)} แปลว่าทิ้งว่างมาแล้ว ${v.yearsMin}–${v.yearsMax} ปี (เริ่มราวปี ${v.startEarliest}–${v.startLatest}) · อัตราขึ้นเป็น ${pct(v.nextRate)} ระหว่างปี ${v.nextStepEarliest}–${v.nextStepLatest}`, `Billed at ${pct(v.rate)}, so vacant for ${v.yearsMin}–${v.yearsMax} years (since about ${v.startEarliest}–${v.startLatest} BE) · the rate rises to ${pct(v.nextRate)} between ${v.nextStepEarliest} and ${v.nextStepLatest} BE`);
+      ? text(`เรียกเก็บ ${pct(v.rate)} คือขั้นปีที่ 1–3 นับจากปีที่แจ้งประเมินเป็นที่ว่าง · ถ้ายังแจ้งเป็นที่ว่าง อัตราขึ้นเป็น ${pct(v.nextRate)} ระหว่างปี ${v.nextStepEarliest}–${v.nextStepLatest} · ปีที่ว่างจริงอาจนานกว่านี้ โอนทั้งแปลงแล้วเริ่มนับใหม่`, `Billed at ${pct(v.rate)}, the step for years 1–3 counted from the first notice as vacant land · if still assessed as vacant, the rate rises to ${pct(v.nextRate)} between ${v.nextStepEarliest} and ${v.nextStepLatest} BE · the land may have been vacant longer; a full transfer restarts the count`)
+      : text(`เรียกเก็บ ${pct(v.rate)} คือขั้นปีที่ ${v.yearsMin}–${v.yearsMax} นับจากปีที่แจ้งประเมินเป็นที่ว่าง (ราวปี ${v.startEarliest}–${v.startLatest}) · อัตราขึ้นเป็น ${pct(v.nextRate)} ระหว่างปี ${v.nextStepEarliest}–${v.nextStepLatest} · ปีที่ว่างจริงอาจนานกว่านี้ โอนทั้งแปลงแล้วเริ่มนับใหม่`, `Billed at ${pct(v.rate)}, the step for years ${v.yearsMin}–${v.yearsMax} counted from the first notice as vacant land (about ${v.startEarliest}–${v.startLatest} BE) · the rate rises to ${pct(v.nextRate)} between ${v.nextStepEarliest} and ${v.nextStepLatest} BE · the land may have been vacant longer; a full transfer restarts the count`);
   }
   /* LDS 0.9.7: tax and appraisal use the approved 41-sample LUT (as in CityMETER), one exact sample per bin, no interpolation.
      Thresholds are equal-count cut points of a FIXED reference for the whole municipality (2569 roll tax, the current
@@ -1813,7 +1816,7 @@
   }
   const lutHex = (c, v) => c.lut[lutIndex(c, v)];
   function appraisalTitle() {
-    return S.appraisalAdj ? text(`ราคาประเมินที่ดิน สมมติรอบ 2570–2573 ${S.appraisalAdj > 0 ? "+" : ""}${S.appraisalAdj}%`, `Land appraisal, assumed 2570–2573 round ${S.appraisalAdj > 0 ? "+" : ""}${S.appraisalAdj}%`)
+    return S.appraisalAdj ? text(`ราคาประเมินที่ดิน สมมติรอบใหม่ (เริ่ม 2571) ${S.appraisalAdj > 0 ? "+" : ""}${S.appraisalAdj}%`, `Land appraisal, assumed new round (from 2571 BE) ${S.appraisalAdj > 0 ? "+" : ""}${S.appraisalAdj}%`)
       : text("ราคาประเมินที่ดิน", "Land appraisal");
   }
   function computeClassing() {
@@ -2274,7 +2277,7 @@
       if (a?.sqwa != null) add(text("เนื้อที่ตามบัญชี", "Area on the roll"), esc(sqwaText(a.sqwa)));
       else add(text("เนื้อที่ (วัดจากแผนที่)", "Area (map measure)"), `${num(p.areaM2)} ${text("ตร.ม.", "m²")}`);
       add(text("ราคาประเมิน", "Appraisal"), a?.price != null ? `${num(a.price)} ${text("บาท/ตร.ว.", "THB/sq wah")}` : text("ยังไม่มีข้อมูลส่วนนี้", "Not available"));
-      if (a?.price != null && S.appraisalAdj) add(text("ราคาสมมติรอบ 2570–2573", "Assumed 2570–2573 price"), `${num(Math.round(a.price * (1 + S.appraisalAdj / 100)))} ${text("บาท/ตร.ว.", "THB/sq wah")} (${pctText(S.appraisalAdj)})`);
+      if (a?.price != null && S.appraisalAdj) add(text("ราคาสมมติรอบใหม่ (เริ่ม 2571)", "Assumed new-round price (from 2571 BE)"), `${num(Math.round(a.price * (1 + S.appraisalAdj / 100)))} ${text("บาท/ตร.ว.", "THB/sq wah")} (${pctText(S.appraisalAdj)})`);
       add(text("มูลค่าที่ดิน", "Land value"), a?.landValue != null ? money(a.landValue) : null);
       add(text("การใช้ประโยชน์ปี 2569", "Use in 2569"), a?.useLabel ? esc(text(...a.useLabel)) + (a.mainHome ? text(" · บ้านหลังหลัก", " · main home") : "") : null);
       if (r) {
@@ -2282,7 +2285,7 @@
         add(text("การชำระปี 2569", "2569 payment"), statusHTML(r.status69));
         add(text("ปี 2570 วิธีเดิม", "2570 current method"), money(r.old70, 2));
         add(text("ปี 2570 ตามข้อเสนอ", "2570 with fixes"), money(r.new70, 2));
-        if (r.vacancy) add(text("ทิ้งว่าง (ม.43)", "Vacancy (s.43)"), esc(vacancyText(r.vacancy)));
+        if (r.vacancy) add(text("ขั้นอัตราที่ว่าง (ม.43)", "Vacant-land rate step (s.43)"), esc(vacancyText(r.vacancy)));
       }
     } else if (S.dataset === "businesses") {
       add(text("ชื่อจดทะเบียน", "Registered name"), esc(p.label));
@@ -2465,7 +2468,7 @@
     } else if (S.dataset === "negotiate" || S.dataset === "agriwatch" || S.dataset === "portfolio") {
       html = "";   // assumptions live inside the explanation block of these maps
     } else if (S.dataset === "appraisal") {
-      html = `<div class="control-card"><fieldset class="assumptions"><legend>${text("สมมติราคาประเมินรอบใหม่ (กรมธนารักษ์)", "Assumed new appraisal round (Treasury)")}</legend>${adjSliderHTML("appraisal-adj", text("ราคาที่ดิน เทียบรอบปัจจุบัน", "Land prices vs the current round"), S.appraisalAdj)}<p id="adj-note" class="small-note">${text("ที่ 0% แผนที่แสดงราคารอบปัจจุบัน เมื่อเลื่อนแถบ แผนที่และตัวเลขแสดงราคาที่สมมติ ช่วงสีคงเดิม สีจึงเปลี่ยนตามราคา · กรมธนารักษ์มีกำหนดประกาศราคาใหม่ 1 ธ.ค. 2569", "At 0% the map shows the current round; moving the slider shows assumed prices on the same colour ranges, so colours follow the price · the Treasury is due to publish new prices on 1 Dec 2569")}</p></fieldset></div>`;
+      html = `<div class="control-card"><fieldset class="assumptions"><legend>${text("สมมติราคาประเมินรอบใหม่ (กรมธนารักษ์)", "Assumed new appraisal round (Treasury)")}</legend>${adjSliderHTML("appraisal-adj", text("ราคาที่ดิน เทียบรอบปัจจุบัน", "Land prices vs the current round"), S.appraisalAdj)}<p id="adj-note" class="small-note">${text("ที่ 0% แผนที่แสดงราคารอบปัจจุบัน เมื่อเลื่อนแถบ แผนที่และตัวเลขแสดงราคาที่สมมติ ช่วงสีคงเดิม สีจึงเปลี่ยนตามราคา · ปี 2570 ใช้ราคารอบเดิม ราคารอบใหม่เริ่ม 1 ม.ค. 2571", "At 0% the map shows the current round; moving the slider shows assumed prices on the same colour ranges, so colours follow the price · tax year 2570 keeps the current prices; the new round starts on 1 Jan 2571 BE")}</p></fieldset></div>`;
     } else if (S.dataset === "popgrid") {
       html = `<div class="control-card"><span class="control-field">${text("สีบนแผนที่แสดง", "Map colours show")}</span><div class="segmented" role="group" aria-label="${text("เลือกกลุ่มคน", "Choose a group")}">${["t", "c", "a", "o", "m", "f"].map((id) => `<button type="button" data-pop-metric="${id}" aria-pressed="${id === S.popMetric}">${esc(popMetricLabel(id))}</button>`).join("")}</div><p class="small-note">${text("นับจากรายชื่อในแบบสำรวจอาคาร 19 ต.ค. 2569 ซึ่งมีรายชื่อเพียงบางหลัง อายุ 15–42 และ 42 ปีขึ้นไปประมาณจากประเภทเลขบัตรประชาชน", "Counted from member lists in the 19 Oct 2026 building survey, which only some houses have. The 15–42 and 42+ bands are estimated from the national ID type.")}</p></div>`;
     } else if (S.dataset === "terrain") {
@@ -2490,7 +2493,7 @@
       + `<details class="fix-details"${S.appraisalAdj || S.bldAdj ? " open" : ""}><summary>${text(`สมมติราคาประเมินรอบใหม่${S.appraisalAdj || S.bldAdj ? ` (ที่ดิน ${S.appraisalAdj > 0 ? "+" : ""}${S.appraisalAdj}% · อาคาร ${S.bldAdj > 0 ? "+" : ""}${S.bldAdj}%)` : " (เท่าเดิม)"}`, `Assumed new appraisal round${S.appraisalAdj || S.bldAdj ? ` (land ${S.appraisalAdj > 0 ? "+" : ""}${S.appraisalAdj}% · buildings ${S.bldAdj > 0 ? "+" : ""}${S.bldAdj}%)` : " (unchanged)"}`)}</summary><fieldset class="assumptions"><legend class="sr-only">${text("สมมติราคาประเมินรอบใหม่ (กรมธนารักษ์)", "Assumed new appraisal round (Treasury)")}</legend>`
       + adjSliderHTML("appraisal-adj", text("ราคาที่ดิน เทียบรอบปัจจุบัน", "Land prices vs the current round"), S.appraisalAdj)
       + adjSliderHTML("building-adj", text("ราคาสิ่งปลูกสร้าง เทียบรอบปัจจุบัน", "Building prices vs the current round"), S.bldAdj)
-      + `<p id="adj-note" class="small-note">${text("มีผลกับภาษีปี 2570 · กรมธนารักษ์มีกำหนดประกาศราคาใหม่ 1 ธ.ค. 2569 ระหว่างนี้ใช้แถบนี้สมมติ · ถ้าแผนที่แสดงปี 2569 อยู่ เลื่อนแถบแล้วจะเปลี่ยนไปแสดงปี 2570 ตามข้อเสนอ · ยังไม่ได้คิดค่าเสื่อมอาคารที่เพิ่มขึ้นหนึ่งปี", "Applies to the 2570 tax · the Treasury is due to publish new prices on 1 Dec 2569; until then use these to assume · if the map shows 2569, moving a slider switches it to 2570 with fixes · one more year of building depreciation is not included")}</p></fieldset></details>`
+      + `<p id="adj-note" class="small-note">${text("ปี 2570 ใช้ราคาประเมินรอบเดิม (ต่ออายุถึง 31 ธ.ค. 2570) ให้ตั้งแถบไว้ที่ 0% · เลื่อนแถบเพื่อลองราคารอบใหม่ที่เริ่ม 1 ม.ค. 2571 · ถ้าแผนที่แสดงปี 2569 อยู่ เลื่อนแถบแล้วจะเปลี่ยนไปแสดงปี 2570 ตามข้อเสนอ · ยังไม่ได้คิดค่าเสื่อมอาคารที่เพิ่มขึ้นหนึ่งปี", "Tax year 2570 keeps the current appraisal round (extended to 31 Dec 2570 BE), so leave the sliders at 0% · move them to try the new round that starts on 1 Jan 2571 BE · if the map shows 2569, moving a slider switches it to 2570 with fixes · one more year of building depreciation is not included")}</p></fieldset></details>`
       + `<details class="fix-details"${!withScenario || S.taxScenario === "new70" || S.taxScenario === "delta" ? " open" : ""}><summary>${text(`ข้อเสนอที่คิดรวมในปี 2570 ตามข้อเสนอ (เลือก ${on} ข้อ)`, `Fixes in 2570 with fixes (${on} selected)`)}</summary><fieldset class="check-list"><legend class="sr-only">${text("ข้อเสนอที่คิดรวม", "Fixes included")}</legend>${fixes}</fieldset></details>`;
   }
   /* ---------- Revision 1.9: properties = adjoining parcels of one owner with their buildings ----------
@@ -2656,7 +2659,7 @@
     if (q) list = list.filter((x) => searchText(x.f).includes(q));
     const rows = list.slice(0, S.page).map(({ f, r, v }) => {
       const dom = init || dominantOf(r);
-      return `<button class="area-row row-figure" data-record="${esc(f.properties.id)}"><span class="area-name">${esc(featureTitle(f))}<span class="area-meta">${dom ? `<span class="init-chip" style="--chip:${initiativeColor(dom)}">${esc(initiativeShort(dom))}</span> ` : ""}${esc(text(`เรียกเก็บปี 2569 ${fixed(r.assessed69, 0)} บาท`, `billed ${fixed(r.assessed69, 0)} THB in 2569`))}${r.vacancy ? " · " + esc(text(`ทิ้งว่าง ${r.vacancy.yearsMin}–${r.vacancy.yearsMax} ปี`, `vacant ${r.vacancy.yearsMin}–${r.vacancy.yearsMax} yrs`)) : ""}</span></span><span class="row-amount num">+${esc(fixed(v, 0))}<small>${text("บาท/ปี", "THB/yr")}</small></span></button>`;
+      return `<button class="area-row row-figure" data-record="${esc(f.properties.id)}"><span class="area-name">${esc(featureTitle(f))}<span class="area-meta">${dom ? `<span class="init-chip" style="--chip:${initiativeColor(dom)}">${esc(initiativeShort(dom))}</span> ` : ""}${esc(text(`เรียกเก็บปี 2569 ${fixed(r.assessed69, 0)} บาท`, `billed ${fixed(r.assessed69, 0)} THB in 2569`))}${r.vacancy ? " · " + esc(text(`อัตราที่ว่างขั้นปีที่ ${r.vacancy.yearsMin}–${r.vacancy.yearsMax}`, `vacant-land rate step, years ${r.vacancy.yearsMin}–${r.vacancy.yearsMax}`)) : ""}</span></span><span class="row-amount num">+${esc(fixed(v, 0))}<small>${text("บาท/ปี", "THB/yr")}</small></span></button>`;
     }).join("");
     return searchInput() + (init ? `<div class="filter-row"><span class="init-chip" style="--chip:${initiativeColor(init)}">${esc(initiativeShort(init))}</span><button type="button" class="quiet" data-initiative="">${text("ดูทุกกลุ่ม", "All initiatives")}</button></div>` : "")
       + `<div class="section-title"><h2>${text("แปลงที่ควรเจรจาก่อน", "Titles to negotiate first")}</h2><span>${num(list.length)} ${text("แปลง", "titles")}</span></div><div class="area-list">${rows}</div>`
@@ -2668,7 +2671,7 @@
     const init = S.initiative, min = (id) => (id === TAX_AUDIT?.id ? AUDIT_MIN : 0.5);
     const list = currentFeatures().map((f) => { const r = taxRow(f.properties.id); if (!r) return null; const v = init ? (r.alloc.get(init) || 0) : negotiateGain(r); return v >= (init ? min(init) : 0.5) ? { f, r, v } : null; }).filter(Boolean).sort((a, b) => b.v - a.v);
     const r2 = (v) => (v == null || !Number.isFinite(Number(v)) ? "" : Math.round(Number(v) * 100) / 100);
-    const cols = ["parcelCode", "village", "billed2569THB", "lawBased2569THB", "tax2570CurrentMethodTHB", "tax2570WithFixesTHB", "gainVsBillTHB", "leadInitiative", "allocation", "rollAboveTHB", "vacancyYears", "vacancyRateNow"];
+    const cols = ["parcelCode", "village", "billed2569THB", "lawBased2569THB", "tax2570CurrentMethodTHB", "tax2570WithFixesTHB", "gainVsBillTHB", "leadInitiative", "allocation", "rollAboveTHB", "vacancyStepYears", "vacancyRateNow"];
     const quote = (v) => { let c = String(v ?? ""); if (/^[=+@\-\t\r]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; };
     const lines = list.map(({ f, r, v }) => [f.properties.code || f.properties.id, villageNamesOf(f).join("|"), r2(r.assessed69), r2(r.law69), r2(r.old70), r2(r.new70), r2(v), dominantOf(r) || "", [...r.alloc.entries()].filter(([id, a]) => a >= min(id)).map(([id, a]) => `${id}:${Math.round(a)}`).join("|"), r2(r.rollAbove), r.vacancy ? `${r.vacancy.yearsMin}-${r.vacancy.yearsMax}` : "", r.vacancy ? r.vacancy.rate : ""].map(quote).join(","));
     downloadCSV(cols, lines, `sila-negotiation-${init || "all"}-${S.scope.id}-20261020.csv`, text("ดาวน์โหลดรายการเจรจา", "Downloaded the negotiation list"));
@@ -3166,7 +3169,7 @@
   }
   function appraisalContent() {
     const st = appraisalStats(), table = villagePriceTableHTML();
-    return `<section class="panel-section"><div class="facts-grid">${fact(st.n, text(`แปลงที่มีราคาประเมิน · ${st.where}`, `Parcels with an appraisal · ${st.where}`))}${fact(st.med, text(`ราคากลาง (มัธยฐาน) บาท/ตร.ว. · ${st.where}`, `Median THB per sq wah · ${st.where}`))}</div><p class="small-note">${text("ราคาประเมินมาจากบัญชีที่เทศบาลใช้คิดภาษีปี 2569 แปลงที่ยังจับคู่กับบัญชีไม่ได้แสดงเป็นลายเส้นเทา ไม่ใช่ราคาเป็นศูนย์ กรมธนารักษ์มีกำหนดประกาศราคารอบ 2570–2573 วันที่ 1 ธ.ค. 2569", "Prices come from the roll the municipality used for 2569. Parcels not yet matched show grey hatching, not a zero price. The Treasury Department is due to publish 2570–2573 prices on 1 Dec 2569.")}</p></section>`
+    return `<section class="panel-section"><div class="facts-grid">${fact(st.n, text(`แปลงที่มีราคาประเมิน · ${st.where}`, `Parcels with an appraisal · ${st.where}`))}${fact(st.med, text(`ราคากลาง (มัธยฐาน) บาท/ตร.ว. · ${st.where}`, `Median THB per sq wah · ${st.where}`))}</div><p class="small-note">${text("ราคาประเมินมาจากบัญชีที่เทศบาลใช้คิดภาษีปี 2569 แปลงที่ยังจับคู่กับบัญชีไม่ได้แสดงเป็นลายเส้นเทา ไม่ใช่ราคาเป็นศูนย์ กรมธนารักษ์ให้ใช้ราคารอบ 2566–2569 ต่อถึง 31 ธ.ค. 2570 ราคารอบใหม่เริ่ม 1 ม.ค. 2571", "Prices come from the roll the municipality used for 2569. Parcels not yet matched show grey hatching, not a zero price. The Treasury Department extended the 2566–2569 prices to 31 Dec 2570 BE; the new round starts on 1 Jan 2571 BE.")}</p></section>`
       + (table ? `<details class="supplement" open><summary>${text("ราคาประเมินรายหมู่บ้าน", "Appraisal by village")}</summary><div class="supplement-body">${table}</div></details>` : "") + notesLink();
   }
   function popgridContent() {
@@ -3253,10 +3256,10 @@
     rows.push([text("จับคู่โฉนดด้วย", "Title matched by"), a.link === "house" ? text("บ้านเลขที่ของอาคารในแปลง (แผนที่แปลงไม่มีเลขโฉนด) · อ่อนกว่าเลขโฉนด", "house numbers of buildings on the parcel (no deed number in the map) · weaker than a deed")
       : a.link === "pds63" ? text("เลขโฉนดจากบัญชี ภ.ด.ส.3 ปี 2563 (แผนที่แปลงไม่มีเลขโฉนด จับคู่ด้วยรหัสแปลงและเนื้อที่) · อ่อนกว่าเลขโฉนดบนแผนที่", "deed number from the 2563 PDS 3 list (no deed number in the map; matched by map code and area) · weaker than a deed on the map")
       : text("เลขโฉนด หน้าสำรวจ หรือเลขที่ดิน", "deed, survey or land number")]);
-    rows.push([text("เจ้าของ", "Owner"), a.tp ? (a.own && a.own !== "d69" && a.own.endsWith("h") ? stateChip("passed", text("ผ่าน · บ้านเลขที่ตรง", "Passed · house numbers agree")) + " " : "") + esc(ownEvidenceText(a.own)) : stateChip("awaiting", text("ยังไม่พบในบัญชีปี 2563", "Not found in the 2563 list"))]);
+    rows.push([text("เจ้าของ", "Owner"), a.tp ? (a.own && a.own !== "d69" && a.own.endsWith("h") ? stateChip("passed", text("ผ่าน · บ้านเลขที่ตรง", "Passed · house numbers agree")) + " " : "") + esc(ownEvidenceText(a.own)) : stateChip("awaiting", text("ยังไม่พบในบัญชีปี 2563", "Not found in the 2563 list")), true]);   // true: the value is HTML (state chip), its text is already escaped
     rows.push([text("อาคารในบัญชีของโฉนดนี้", "Buildings on this title’s roll"), a.rollBld != null ? text(`${num(a.rollBld)} หลัง${a.bldValue != null ? ` · ${moneyShort(a.bldValue)}` : ""}`, `${num(a.rollBld)}${a.bldValue != null ? ` · ${moneyShort(a.bldValue)}` : ""}`) : text("ยังไม่มีข้อมูลส่วนนี้", "Not available")]);
     if (a.missBld) rows.push([text("อาคารที่สำรวจพบแต่ไม่อยู่ในบัญชี", "Surveyed buildings missing from the roll"), text(`${num(a.missBld)} หลัง${a.surveyBld ? ` · ประมาณ ${moneyShort(a.surveyBld)}` : ""}`, `${num(a.missBld)}${a.surveyBld ? ` · about ${moneyShort(a.surveyBld)}` : ""}`)]);
-    return `<div class="record-section"><h3>${text("โฉนดของแปลงนี้ในบัญชีภาษี", "This parcel’s title on the roll")}</h3><dl class="record-dl">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
+    return `<div class="record-section"><h3>${text("โฉนดของแปลงนี้ในบัญชีภาษี", "This parcel’s title on the roll")}</h3><dl class="record-dl">${rows.map(([k, v, isHTML]) => `<dt>${esc(k)}</dt><dd>${isHTML ? v : esc(v)}</dd>`).join("")}</dl>`
       + (a.tp ? "" : `<p class="small-note">${text("ยังไม่รู้ว่าเป็นของเจ้าของรายใด บัญชีปี 2569 ไม่มีชื่อเจ้าของ และไม่พบโฉนดนี้ในบัญชี ภ.ด.ส.3 ปี 2563 จึงคิดทีละโฉนด", "The owner is not known: the 2569 roll carries no owner and this title is not in the 2563 PDS 3 list, so tax is worked out for the title alone.")}</p>`) + `</div>`;
   }
   function portfolioHTML(parcelId) {

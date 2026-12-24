@@ -15,7 +15,7 @@ DECISIONS = [
      "quoteLabel": "VERBATIM", "decidedBy": "เจ้าของงาน", "decidedAt": "2026-10-20", "delegatedToAuthor": False,
      "rejectedAlternatives": ["2: ใช้ภาษีตามกฎหมายที่เครื่องคำนวณเป็นฐาน (รุ่น 1.9) เพราะทำให้ส่วนเพิ่มสูงเกินจริง เมืองไม่ได้เรียกเก็บแบบนั้น"],
      "meaning": "tax-engine.js 2.0.0 (ฐานเปรียบเทียบ การจัดสรรให้ข้อเสนอ กลุ่ม rollBelow รายการ rollAbove และ vacancyFromRoll); reference/tax-map-method.md หัวข้อ 'รุ่น 2.0'",
-     "openRisk": "เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09)", "source": "บทสนทนางาน 2026-10-20; reference/tax-map-method.md"},
+     "openRisk": "เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09) · อัตราที่ดินว่างบอกขั้นปีที่นับจากใบแจ้งประเมินของเจ้าของคนเดิม ไม่ใช่จำนวนปีที่ว่างจริง และเริ่มใหม่เมื่อโอนทั้งแปลง (แนวทางกรมส่งเสริมการปกครองท้องถิ่น ปี 2569 ข้อ 12.2 ตรวจ 2026-12-24) ข้อความบนไซต์รุ่น 2.0.3 แก้ตามนี้ วิธีคิดส่วนเพิ่มไม่เปลี่ยน", "source": "บทสนทนางาน 2026-10-20; reference/tax-map-method.md"},
     {"id": "D-02", "status": "decided", "question": "amCharts, คีย์ Google Maps สำหรับตรวจ Street View และข้อมูลน้ำท่วม (สามคำถาม 20 ต.ค. 2569)",
      "options": ["เจ้าของเลือกเองทีละข้อ", "ไม่มีความชอบ ให้ผู้เขียนเลือก"], "recommendation": "ผู้เขียนเสนอทางที่เสี่ยงน้อยที่สุดของแต่ละข้อ", "blocks": [],
      "decision": "ผู้เขียนเลือก: ใช้ amCharts 5 แบบฟรีโดยคงโลโก้ amCharts และรวมไว้ใน vendor/amcharts5; ลิงก์ Street View เรียงหมุดแผนที่ก่อน แล้วภาพถนนหันหน้าเข้าแปลงพร้อมคำว่า 'ถ้ามีภาพ' และมีเครื่องมือตรวจล่วงหน้าที่อ่านคีย์จากตัวแปรสภาพแวดล้อมเท่านั้น; น้ำท่วม เผยแพร่จุดศึกษา 16 จุดพร้อมสถานะพิกัด และยังไม่เผยแพร่ภาพจำลองระดับน้ำกับร่างที่ลุ่มปิดล้อมจนกว่าเจ้าของจะตรวจ",
@@ -147,7 +147,7 @@ PHASES = [
 ]
 
 BASELINE_CRITERIA = ["sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-                     "run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows",
+                     "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
                      "run_a11y.py: 34 views all ready, 0 violations", "run_overflow.py: 0 bad runs of 112", "publication-audit.py: pass with nothing in notScanned",
                      "gen-manifest.py --check: current", "build_handoff.py --check: pass"]
 

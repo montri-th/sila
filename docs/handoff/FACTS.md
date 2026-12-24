@@ -1,10 +1,10 @@
 # ข้อเท็จจริงจาก repository ณ เวลาที่ build
 
-> ภาพ snapshot · commit `26c0fd1` + การแก้ที่ยังไม่ commit · 2026-10-21T23:51:03+00:00 · ไฟล์ที่ track 447 ไฟล์ · `--check` ไม่เทียบไฟล์นี้แบบไบต์
+> ภาพ snapshot · commit `47fe18a` + การแก้ที่ยังไม่ commit · 2026-12-24T12:38:07+00:00 · ไฟล์ที่ track 451 ไฟล์ · `--check` ไม่เทียบไฟล์นี้แบบไบต์
 
 | ไฟล์ JS | ไบต์ | บรรทัด | Global |
 |---|---|---|---|
-| app.js | 486,510 | 4,801 | SilaExplorer |
+| app.js | 488,281 | 4,804 | SilaExplorer |
 | basemap.js | 18,176 | 318 | SilaBasemap |
 | choropleth.js | 3,880 | 67 | SilaScales |
 | context-actions.js | 23,291 | 183 | SilaContextActions |
@@ -14,8 +14,8 @@
 | missions.js | 19,442 | 159 | SilaMissions |
 | public-aggregate.js | 12,660 | 75 | SilaPublicAggregates |
 | sila-charts.js | 9,379 | 106 | SilaCharts |
-| tax-calculator.js | 46,184 | 395 | SilaTaxCalculator |
-| tax-engine.js | 35,799 | 359 | SilaTaxEngine |
+| tax-calculator.js | 47,858 | 398 | SilaTaxCalculator |
+| tax-engine.js | 35,758 | 359 | SilaTaxEngine |
 | terrain-3d.js | 32,122 | 385 | SilaTerrain3D |
 | terrain-dem-worker.js | 22,538 | 371 | — |
 | ui-icons.js | 58,492 | 22 | SilaIcons |
@@ -35,13 +35,13 @@
 | ลำดับใน index.html | ไฟล์พร้อม cache key |
 |---|---|
 | styles | assets/fonts.css → vendor/leaflet/leaflet.css → vendor/maplibre-gl/maplibre-gl.css → basemap.css?v=1.8.2 → styles.css?v=2.0.0 → house-points.css → context-actions.css → platform-shell.css → missions.css?v=2.0.0 → tax-calculator.css?v=1.8.1 → map-layers.css?v=2.0.0 → shell.css?v=2.0.0 → assets/brand/citychat-motif-motion.css → assets/brand/citychat-header-logo.css |
-| scripts | assets/brand/citychat-header-logo.js → vendor/leaflet/leaflet.js → basemap.js → house-points.js → map-pick.js → context-actions.js → ui-icons.js?v=2.0.0 → public-aggregate.js?v=2.0.0 → fabdem-layer.js?v=1.8.2 → terrain-3d.js?v=1.9.0 → choropleth.js?v=1.8 → missions.js?v=2.0.0 → tax-calculator.js?v=1.8 → tax-engine.js?v=2.0.0 → sila-charts.js?v=2.0.1 → vendor/amcharts5/amcharts5-sila.min.js?v=2.0.0 → app.js?v=2.0.1 |
+| scripts | assets/brand/citychat-header-logo.js → vendor/leaflet/leaflet.js → basemap.js → house-points.js → map-pick.js → context-actions.js → ui-icons.js?v=2.0.0 → public-aggregate.js?v=2.0.0 → fabdem-layer.js?v=1.8.2 → terrain-3d.js?v=1.9.0 → choropleth.js?v=1.8 → missions.js?v=2.0.0 → tax-calculator.js?v=1.9 → tax-engine.js?v=2.0.1 → sila-charts.js?v=2.0.1 → vendor/amcharts5/amcharts5-sila.min.js?v=2.0.0 → app.js?v=2.0.3 |
 
 | ไฟล์ข้อมูล | ไบต์ | จำนวน feature |
 |---|---|---|
 | data/buildings.geojson | 33,435,967 | 38,749 |
 | data/businesses.geojson | 375,333 | 661 |
-| data/catalog.json | 102,569 | — |
+| data/catalog.json | 102,614 | — |
 | data/cctv.geojson | 21,188 | 50 |
 | data/data-validation.json | 2,401 | — |
 | data/education.geojson | 10,198 | 20 |
@@ -69,10 +69,10 @@
 
 | Receipt | สรุป |
 |---|---|
-| accessibility-checks | file qa/revision-2.0.2-accessibility-checks.json, views 34, notReadyViews 0, violations 0, tool axe-core 4.10.2 |
-| browser-checks | file qa/revision-2.0.2-browser-checks.json, cases 36, notReadyCases 0, pageErrors 0, horizontalOverflowCases 0, legendOverMapCases 0, flowsPassed 8 of 8, browser Chromium 141.0.7390.37 |
-| phone-overflow | file qa/revision-2.0.2-phone-overflow.json, runs 112, bad 0 |
-| publication-audit | file qa/revision-2.0.2-publication-audit.json, result pass, filesScanned 45, notScanned 0 |
+| accessibility-checks | file qa/revision-2.0.3-accessibility-checks.json, views 34, notReadyViews 0, violations 0, tool axe-core 4.10.2 |
+| browser-checks | file qa/revision-2.0.3-browser-checks.json, cases 38, notReadyCases 0, pageErrors 0, horizontalOverflowCases 0, legendOverMapCases 0, flowsPassed 8 of 8, browser Chromium 159.0.8154.112 |
+| phone-overflow | file qa/revision-2.0.3-phone-overflow.json, runs 112, bad 0 |
+| publication-audit | file qa/revision-2.0.3-publication-audit.json, result pass, filesScanned 30, notScanned 0 |
 
 ## ส่วนที่เครื่องอ่าน
 
@@ -80,15 +80,15 @@
 ```json
 {
  "schema": "sila-handoff-facts/1",
- "observedAtUtc": "2026-10-21T23:51:03+00:00",
- "observedCommit": "26c0fd12323ccd17c054bee8766e9e22ea309bbd",
+ "observedAtUtc": "2026-12-24T12:38:07+00:00",
+ "observedCommit": "47fe18a613f6af1c07a77c6d74f69ba8f6f46670",
  "workingTreeDirty": true,
- "trackedFiles": 447,
+ "trackedFiles": 451,
  "modules": [
   {
    "file": "app.js",
-   "bytes": 486510,
-   "lines": 4801,
+   "bytes": 488281,
+   "lines": 4804,
    "globals": [
     "SilaExplorer"
    ]
@@ -167,15 +167,15 @@
   },
   {
    "file": "tax-calculator.js",
-   "bytes": 46184,
-   "lines": 395,
+   "bytes": 47858,
+   "lines": 398,
    "globals": [
     "SilaTaxCalculator"
    ]
   },
   {
    "file": "tax-engine.js",
-   "bytes": 35799,
+   "bytes": 35758,
    "lines": 359,
    "globals": [
     "SilaTaxEngine"
@@ -280,11 +280,11 @@
   "terrain-3d.js?v=1.9.0",
   "choropleth.js?v=1.8",
   "missions.js?v=2.0.0",
-  "tax-calculator.js?v=1.8",
-  "tax-engine.js?v=2.0.0",
+  "tax-calculator.js?v=1.9",
+  "tax-engine.js?v=2.0.1",
   "sila-charts.js?v=2.0.1",
   "vendor/amcharts5/amcharts5-sila.min.js?v=2.0.0",
-  "app.js?v=2.0.1"
+  "app.js?v=2.0.3"
  ],
  "data": [
   {
@@ -299,7 +299,7 @@
   },
   {
    "path": "data/catalog.json",
-   "bytes": 102569
+   "bytes": 102614
   },
   {
    "path": "data/cctv.geojson",
@@ -415,31 +415,31 @@
  ],
  "receipts": {
   "accessibility-checks": {
-   "file": "qa/revision-2.0.2-accessibility-checks.json",
+   "file": "qa/revision-2.0.3-accessibility-checks.json",
    "views": 34,
    "notReadyViews": 0,
    "violations": 0,
    "tool": "axe-core 4.10.2"
   },
   "browser-checks": {
-   "file": "qa/revision-2.0.2-browser-checks.json",
-   "cases": 36,
+   "file": "qa/revision-2.0.3-browser-checks.json",
+   "cases": 38,
    "notReadyCases": 0,
    "pageErrors": 0,
    "horizontalOverflowCases": 0,
    "legendOverMapCases": 0,
    "flowsPassed": "8 of 8",
-   "browser": "Chromium 141.0.7390.37"
+   "browser": "Chromium 159.0.8154.112"
   },
   "phone-overflow": {
-   "file": "qa/revision-2.0.2-phone-overflow.json",
+   "file": "qa/revision-2.0.3-phone-overflow.json",
    "runs": 112,
    "bad": 0
   },
   "publication-audit": {
-   "file": "qa/revision-2.0.2-publication-audit.json",
+   "file": "qa/revision-2.0.3-publication-audit.json",
    "result": "pass",
-   "filesScanned": 45,
+   "filesScanned": 30,
    "notScanned": 0
   }
  },

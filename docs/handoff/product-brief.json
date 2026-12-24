@@ -4,12 +4,12 @@
   "id": "sila-dev-handoff/product-brief",
   "title": "Product Brief ระดับไซต์: แผนที่งานเจ้าหน้าที่ เทศบาลเมืองศิลา",
   "kind": "site-level product brief",
-  "version": "1",
-  "date": "2026-10-21",
+  "version": "1.1",
+  "date": "2026-12-24",
   "status": "current",
-  "supersedes": null,
-  "siteRevision": "2.0.2",
-  "baseCommit": "4b322081ef7677b0deb424727acb38d63408a37a",
+  "supersedes": "1 (2026-10-21)",
+  "siteRevision": "2.0.3",
+  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
   "language": "th (human prose), en (agent fields)",
   "generator": "tools/handoff/build_handoff.py",
   "evidenceLabels": [
@@ -110,7 +110,7 @@
  ],
  "brief": {
   "title": "Product Brief ระดับไซต์: แผนที่งานเจ้าหน้าที่ เทศบาลเมืองศิลา",
-  "subtitle": "CityChat · CityMETER for Organization · ต้นแบบสาธารณะ revision 2.0.2",
+  "subtitle": "CityChat · CityMETER for Organization · ต้นแบบสาธารณะ revision 2.0.3",
   "scopeNote": "เอกสารนี้อธิบายไซต์เดียว (montri-th/sila) ไม่ใช่ Product Brief ของ CityChat และมีอำนาจต่ำกว่าเอกสารทุกฉบับในลำดับอำนาจ ถ้าขัดกับเอกสารที่สูงกว่า ให้ถือเอกสารที่สูงกว่าและรายงานความต่าง เนื้อหามาจาก repository ณ 2.0.1/2.0.2 คำตัดสินของเจ้าของงานในบันทึก และเอกสารต้นทางที่อ่านจริงตามค่า SHA-256 ในหัวข้อแหล่งอ้างอิง",
   "oneLine": "แผนที่ทำงานบนเว็บสำหรับเจ้าหน้าที่เทศบาลเมืองศิลา เปิดได้ทุกอุปกรณ์โดยไม่ต้องเข้าสู่ระบบ รวมข้อมูลที่เทศบาลส่งมาไว้บนแผนที่เดียว แบ่งตามงาน 5 ด้าน และบอกว่าทำอะไรต่อได้ทันที เช่น เปิดรายการ ส่งออก CSV หรือเปิดหมุดแผนที่เพื่อลงพื้นที่",
   "context": [

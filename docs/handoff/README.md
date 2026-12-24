@@ -1,6 +1,6 @@
 # ชุดส่งต่องานสำหรับนักพัฒนา · แผนที่งานเจ้าหน้าที่ศิลา
 
-> ฉบับ 1 · 2026-10-21 · ไซต์ revision 2.0.2 (ฐาน 2.0.1 commit `4b32208`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ
+> ฉบับ 1.1 · 2026-12-24 · ไซต์ revision 2.0.3 (ฐาน 2.0.2 commit `74e41ec`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ
 
 ชุดนี้ให้นักพัฒนาและ AI coding agent ทำงานต่อบน `montri-th/sila` ได้ทันที เอกสารหลักทุกฉบับมีส่วนที่คนอ่านและ JSON ที่เครื่องอ่าน โดย JSON ที่ฝังใน .md ตรงกับไฟล์ .json คู่กันทุกตัวอักษร
 
@@ -16,14 +16,14 @@
 
 | ไฟล์ | คืออะไร | SHA-256 |
 |---|---|---|
-| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | brief ระดับไซต์ (ไทย) + JSON | `423fdc62e4d8574d6be1547aa245e0dbca90c99c854a6ebb7deaa31c2756c6a9` |
-| [product-brief.json](product-brief.json) | brief สำหรับเครื่อง | `11db9b86fb262a89dea29270fe8172f06ac654e84b780d9fe35618833266e519` |
-| [HANDOFF.md](HANDOFF.md) | สถานะ สถาปัตยกรรม สัญญาข้อมูล การตรวจ release | `a7cea60cb5bcc3de6880812edfe18be91e216c767744c6f43c269465a8f39131` |
-| [handoff.json](handoff.json) | handoff สำหรับเครื่อง | `8f3f0946707ad64f31f07d4ee42dfe4605594bdef1ef80b7268f10b5fee85b79` |
-| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | แผนลงมือ งาน เกณฑ์ผ่าน คำตัดสิน พรอมป์ | `e981911f984e700eaad23b21772786bcb1094b61617a74bfbe3210a358ab1752` |
-| [implementation-plan.json](implementation-plan.json) | แผนสำหรับเครื่อง | `f73fa1c2a07a9cf3ded2b805271e79ff6497e9020b4c1e29ecd2a95243faf1b2` |
-| [SOURCES.md](SOURCES.md) | ลำดับอำนาจและ SHA-256 ของสัญญา | `a66f1fa896e3040ca50b719d5e4af3e5a4728cfa99f265effbf124252b908d5e` |
-| [CHANGELOG.md](CHANGELOG.md) | บันทึกการเปลี่ยนแปลงของชุดนี้ | `072aa3fbdf11995bfae963c9e4a6c1c09c92df1319f0d83b4e5db678069b7cb3` |
+| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | brief ระดับไซต์ (ไทย) + JSON | `79a6756c28f6085aa3a779abbd26981fe60b4f70d17d4b6ca473c9292fae0a07` |
+| [product-brief.json](product-brief.json) | brief สำหรับเครื่อง | `cd8abf1d6cd5294b7e87ea62546229d9db72c98218cfab239650ecb5252085d4` |
+| [HANDOFF.md](HANDOFF.md) | สถานะ สถาปัตยกรรม สัญญาข้อมูล การตรวจ release | `5bfe462acbea3575a102d098b40a4684391aec53cf417ccf7beea90cf3c780da` |
+| [handoff.json](handoff.json) | handoff สำหรับเครื่อง | `3ae3c485dfd589d05887ec78d42f4fcadd3ed261e7a2b7199d0451d2f176c20b` |
+| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | แผนลงมือ งาน เกณฑ์ผ่าน คำตัดสิน พรอมป์ | `7cb5eaa8da3175a7d9fb85a14c0eaf4586515fec5ce61e773762427b51fa4dd4` |
+| [implementation-plan.json](implementation-plan.json) | แผนสำหรับเครื่อง | `81044e2d2b0f3e972e90b681c3241440439ce7f8e3d6c8db593507b9baced9d0` |
+| [SOURCES.md](SOURCES.md) | ลำดับอำนาจและ SHA-256 ของสัญญา | `5a27353d8fbde7d8e7567b9ab41995fe3d08c59d08dbd771482ab7427cd4e91c` |
+| [CHANGELOG.md](CHANGELOG.md) | บันทึกการเปลี่ยนแปลงของชุดนี้ | `861baefa76b4bcfc421e349e4580651f915aed2d4709787b844e251c95e86372` |
 
 FACTS.md และ facts.json เป็นภาพ ณ เวลาที่ build (ขนาดไฟล์ จำนวนบรรทัด cache key) จึงไม่มี hash ในตารางนี้
 

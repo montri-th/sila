@@ -7,7 +7,7 @@ qa/expected-figures.json so they always match the published data.
 
 BRIEF = {
     "title": "Product Brief ระดับไซต์: แผนที่งานเจ้าหน้าที่ เทศบาลเมืองศิลา",
-    "subtitle": "CityChat · CityMETER for Organization · ต้นแบบสาธารณะ revision 2.0.2",
+    "subtitle": "CityChat · CityMETER for Organization · ต้นแบบสาธารณะ revision 2.0.3",
     "scopeNote": ("เอกสารนี้อธิบายไซต์เดียว (montri-th/sila) ไม่ใช่ Product Brief ของ CityChat และมีอำนาจต่ำกว่าเอกสารทุกฉบับในลำดับอำนาจ "
                   "ถ้าขัดกับเอกสารที่สูงกว่า ให้ถือเอกสารที่สูงกว่าและรายงานความต่าง เนื้อหามาจาก repository ณ 2.0.1/2.0.2 "
                   "คำตัดสินของเจ้าของงานในบันทึก และเอกสารต้นทางที่อ่านจริงตามค่า SHA-256 ในหัวข้อแหล่งอ้างอิง"),

@@ -1,12 +1,13 @@
 /* Sila officer tax calculator: tax due for ONE parcel under the Land and Building Tax Act B.E. 2562.
  * Load before app.js. Inputs stay in this browser tab: nothing is sent, stored or logged.
- * Rules checked on 2026-10-19 (see RULES.sources). Building prices: Khon Kaen schedule 2566–2569.
+ * Rules checked on 2026-10-19; tax-year 2570 dates, appraisal round, vacancy counting and farm-exemption order checked
+ * on 2026-12-24 (see RULES.sources). Building prices: Khon Kaen schedule 2566–2569, in force until 31 Dec 2570.
  * window.SilaTaxCalculator = {open({language, returnFocus, prefill}), compute(input), RULES, PRICES}
  */
 (function (root) {
   'use strict';
   const RULES = Object.freeze({
-    checkedOn: '2026-10-19',
+    checkedOn: '2026-10-19', partlyRecheckedOn: '2026-12-24',
     // Royal Decree on land and building tax rates B.E. 2564 (tax year 2565 onward). Marginal (stepped) tiers.
     // [upper bound of the tier in THB, rate]. Main-residence and individual-agriculture tiers apply AFTER the exemption (s.42).
     tiers: {
@@ -23,7 +24,7 @@
     surchargePerMonth: 0.01, // s.70: fraction of a month counts as a month; capped at the tax (penalty excluded); no compounding
     schedule: {
       2569: {th: 'ปี 2569 มีประกาศขยายเวลา 2 รอบ: ชำระภายในกรกฎาคม 2569 · ผ่อน 3 งวด ก.ค. ส.ค. ก.ย. 2569', en: 'Tax year 2569 was extended twice: pay by July 2026 · 3 installments Jul, Aug, Sep 2026', months: ['ก.ค. 2569', 'ส.ค. 2569', 'ก.ย. 2569'], monthsEn: ['Jul 2026', 'Aug 2026', 'Sep 2026']},
-      2570: {th: 'ปี 2570 ตามกฎหมายปกติ: แจ้งประเมินในกุมภาพันธ์ ชำระภายในเมษายน 2570 · ผ่อน 3 งวด เม.ย. พ.ค. มิ.ย. 2570 (ถ้ามีประกาศขยายเวลา ให้ใช้ตามประกาศ)', en: 'Tax year 2570 under the normal schedule: notices in February, pay by April 2027 · 3 installments Apr, May, Jun 2027 (follow any extension notice)', months: ['เม.ย. 2570', 'พ.ค. 2570', 'มิ.ย. 2570'], monthsEn: ['Apr 2027', 'May 2027', 'Jun 2027']},
+      2570: {th: 'ปี 2570 ขยายเวลา 2 เดือน (ประกาศ มท. 23 พ.ย. 2569): แจ้งประเมินภายในเมษายน ชำระภายในมิถุนายน 2570 · ผ่อน 3 งวด มิ.ย. ก.ค. ส.ค. 2570 (ถ้าเทศบาลประกาศต่างจากนี้ ให้ใช้ตามประกาศ)', en: 'Tax year 2570 was extended by two months (Interior Ministry notice, 23 Nov 2026): notices by April, pay by June 2027 · 3 installments Jun, Jul, Aug 2027 (follow any municipal notice)', months: ['มิ.ย. 2570', 'ก.ค. 2570', 'ส.ค. 2570'], monthsEn: ['Jun 2027', 'Jul 2027', 'Aug 2027']},
     },
     sources: [
       {th: 'พ.ร.บ.ภาษีที่ดินและสิ่งปลูกสร้าง พ.ศ. 2562 ม.35–43 (ฐานภาษี อัตรา ยกเว้น ทิ้งว่าง)', url: 'https://legardy.com/thai-law/land-building-tax-act/land-building-tax-act-tax-base-rates-calculation-section-35-43'},
@@ -33,7 +34,9 @@
       {th: 'ขยายเวลาปี 2569 รอบแรก (ประกาศ มท. ธ.ค. 2568)', url: 'https://www.thansettakij.com/economy/647070'},
       {th: 'ขยายเวลาปี 2569 รอบสอง (24 เม.ย. 2569)', url: 'https://www.thaipost.net/general-news/985001/'},
       {th: 'ผ่อน 3 งวดเมื่อภาษีตั้งแต่ 3,000 บาท', url: 'https://www.thansettakij.com/real-estate/620016'},
-      {th: 'บัญชีราคาประเมินรอบใหม่ 2570–2573 ประกาศ 1 ธ.ค. 2569', url: 'https://www.infoquest.co.th/?p=567390'},
+      {th: 'ขยายเวลาปี 2570 (ประกาศ มท. 23 พ.ย. 2569 · มท 0808.3/ว 10336) เผยแพร่โดยเทศบาลเมืองอ่างศิลา', url: 'https://www.angsilacity.go.th/node/48683'},
+      {th: 'ราคาประเมินรอบ 2566–2569 ใช้ต่อถึง 31 ธ.ค. 2570 · รอบใหม่เริ่ม 1 ม.ค. 2571', url: 'https://www.ryt9.com/s/iq/12864040'},
+      {th: 'วิธีนับปีทิ้งว่างและยกเว้นเกษตร: สถ. ขั้นตอนการจัดเก็บภาษีปี 2569 ข้อ 10.1 และ 12.2', url: 'https://www.dla.go.th/download/OfficialDocFile/20251225/05ED7614-EFF0-FBA2-E38D-4B0D595AF226_%AB%D1%A1%AB%E9%CD%C1%C0%D2%C9%D5%B7%D5%E8%B4%D4%B9%BB%D5_2569.pdf?notDownload=Y'},
     ],
   });
 
@@ -233,7 +236,7 @@
       + `<label class="tc-field"><span>${T('เจ้าของเป็น', 'Owner is')}</span><select name="owner"><option value="individual">${T('บุคคลธรรมดา', 'An individual')}</option><option value="juristic">${T('นิติบุคคล เช่น บริษัท ห้างร้าน', 'A juristic person, e.g. a company')}</option></select></label></div>`
       + `<fieldset class="tc-uses"><legend>${T('แปลงนี้ใช้ทำอะไร', 'How is this parcel used?')}</legend>${useOptions}</fieldset>`
       + `<div class="tc-row" data-show="mixable"><label class="tc-field tc-wide"><span>${T('ถ้ามีบางส่วนใช้ค้าขายหรืออย่างอื่น ใส่สัดส่วนพื้นที่ (%)', 'If part is used for business or other use, enter its share of floor area (%)')}</span><input name="otherSharePct" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="0"></label></div>`
-      + `<div class="tc-row" data-show="vacant"><label class="tc-field tc-wide"><span>${T('ทิ้งว่างติดต่อกันมาแล้วกี่ปี (นับปีภาษีนี้ด้วย)', 'Years left vacant in a row, counting this tax year')}</span><input name="vacantYears" type="number" inputmode="numeric" min="0" step="1"></label></div>`
+      + `<div class="tc-row" data-show="vacant"><label class="tc-field tc-wide"><span>${T('เทศบาลแจ้งประเมินเป็นที่ว่างติดต่อกันกี่ปี (นับปีภาษีนี้ด้วย ถ้าโอนทั้งแปลงให้เริ่มนับใหม่)', 'Years in a row the municipality has assessed it as vacant, counting this tax year (a full transfer restarts the count)')}</span><input name="vacantYears" type="number" inputmode="numeric" min="0" step="1"></label></div>`
       + `<div class="tc-row" data-show="agriculture"><label class="tc-field tc-wide"><span>${T('มูลค่าที่ดินเกษตรแปลงอื่นของเจ้าของคนนี้ในเทศบาล (บาท) · ใช้หักยกเว้น 50 ล้านรวมทุกแปลง', 'Value of this owner’s other farm parcels in the municipality (THB) · the 50M exemption covers all parcels together')}</span><input name="otherAgriValue" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label></div>`
       + `<fieldset class="tc-land" data-show="land"><legend>${T('ที่ดิน', 'Land')}</legend><div class="tc-row">`
       + `<label class="tc-field"><span>${T('ราคาประเมิน (บาท ต่อ ตร.วา)', 'Appraised price (THB per sq. wah)')}</span><input name="landPricePerWah" type="number" inputmode="decimal" min="0" step="any"></label>`
@@ -247,7 +250,7 @@
       + `<div class="tc-row"><label class="tc-field tc-wide"><span>${T('ลดภาษีตามพระราชกฤษฎีกาเฉพาะกรณี', 'Reduction under a specific royal decree')}</span><select name="reductionPct"><option value="0">${T('ไม่มี', 'None')}</option><option value="50">${T('ลด 50% เช่น บ้านที่ได้รับมรดกก่อน 13 มี.ค. 2562 และอยู่อาศัยจริง', '50%, e.g. a home inherited before 13 Mar 2019 and lived in')}</option><option value="90">${T('ลด 90% เช่น ทรัพย์สินรอขายของผู้จัดสรร ตามเงื่อนไข', '90%, e.g. a developer’s unsold stock, subject to conditions')}</option></select></label></div>`
       + `<div class="tc-row"><label class="tc-field tc-wide"><span>${T('ภาษีที่ประเมินไว้เดิม (บาท) ถ้าต้องการเทียบ', 'Tax currently assessed (THB), to compare')}</span><input name="previousTax" type="number" inputmode="decimal" min="0" step="any"></label></div></details>`
       + `</form><section id="tc-result" class="tc-result" aria-live="polite"></section>`
-      + `<details class="tc-law"><summary>${T('อ้างอิงกฎหมาย (ตรวจเมื่อ 19 ต.ค. 2569)', 'Legal references (checked 19 Oct 2026)')}</summary><ul>${RULES.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.th)}</a></li>`).join('')}</ul><p>${T('ราคาอาคาร: บัญชีราคาประเมินสิ่งปลูกสร้างจังหวัดขอนแก่น รอบ 2566–2569 และตารางค่าเสื่อมที่แนบในประกาศเทศบาลเมืองศิลา ปี 2569 · รอบ 2570–2573 กรมธนารักษ์มีกำหนดประกาศ 1 ธ.ค. 2569 ให้ใส่ราคาใหม่ในช่อง "ราคาต่อ ตร.ม."', 'Building prices: Khon Kaen schedule 2023–2026 with the depreciation table in Sila’s 2026 notice · the 2027–2030 schedule is due on 1 Dec 2026; enter new prices in the price-per-m² box')}</p></details>`;
+      + `<details class="tc-law"><summary>${T('อ้างอิงกฎหมาย (ตรวจ 19 ต.ค. 2569 · กำหนดเวลาและราคาปี 2570 ตรวจ 24 ธ.ค. 2569)', 'Legal references (checked 19 Oct 2026; 2570 dates and prices checked 24 Dec 2026)')}</summary><ul>${RULES.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.th)}</a></li>`).join('')}</ul><p>${T('ราคาอาคาร: บัญชีราคาประเมินสิ่งปลูกสร้างจังหวัดขอนแก่น รอบ 2566–2569 และตารางค่าเสื่อมที่แนบในประกาศเทศบาลเมืองศิลา ปี 2569 · ปี 2570 ใช้บัญชีเดิมต่อ บัญชีรอบใหม่เริ่ม 1 ม.ค. 2571 เมื่อนั้นให้ใส่ราคาใหม่ในช่อง "ราคาต่อ ตร.ม."', 'Building prices: Khon Kaen schedule 2023–2026 with the depreciation table in Sila’s 2026 notice · tax year 2570 (2027) keeps this schedule; the new one starts on 1 Jan 2028, when new prices go in the price-per-m² box')}</p></details>`;
   }
 
   function readInput(form) {
@@ -274,7 +277,7 @@
   }
 
   function resultHTML(input, r) {
-    const MISSING = {landPrice: T('ราคาประเมินที่ดิน', 'land appraised price'), landArea: T('เนื้อที่ดิน', 'land area'), building: T('ข้อมูลอาคาร', 'building details'), anyValue: T('ราคาที่ดินหรือข้อมูลอาคาร', 'land price or building details'), vacantYears: T('จำนวนปีที่ทิ้งว่าง', 'years vacant')};
+    const MISSING = {landPrice: T('ราคาประเมินที่ดิน', 'land appraised price'), landArea: T('เนื้อที่ดิน', 'land area'), building: T('ข้อมูลอาคาร', 'building details'), anyValue: T('ราคาที่ดินหรือข้อมูลอาคาร', 'land price or building details'), vacantYears: T('จำนวนปีที่แจ้งประเมินเป็นที่ว่าง', 'years assessed as vacant')};
     if (r.errors.includes('mainHomeJuristic')) return `<p class="tc-error">${T('สิทธิบ้านหลังหลักใช้ได้เฉพาะบุคคลธรรมดา นิติบุคคลให้เลือก "ที่อยู่อาศัยอื่น" หรือ "ค้าขาย"', 'Main-home relief is for individuals only. For a juristic person choose "other residence" or "business".')}</p>`;
     if (r.errors.includes('negative')) return `<p class="tc-error">${T('ใส่ตัวเลขตั้งแต่ 0 ขึ้นไป', 'Enter numbers of 0 or more')}</p>`;
     if (r.tax === undefined) return `<p class="tc-hint">${T('ยังไม่ได้ใส่', 'Still needed:')} ${r.missing.map(m => MISSING[m]).join(T(' และ ', ' and '))}</p>`;
@@ -288,7 +291,7 @@
         + (rows ? `<table class="tc-table"><thead><tr><th scope="col">${T('ช่วงมูลค่า (บาท)', 'Value band (THB)')}</th><th scope="col">${T('อัตรา', 'Rate')}</th><th scope="col">${T('ภาษี', 'Tax')}</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="tc-line">${T('อยู่ในส่วนที่ได้รับยกเว้นทั้งหมด', 'Fully within the exemption')}</p>`) + agri;
     }).join('');
     const bld = r.buildings.map(b => `<li>${esc(b.code)} ${esc(b.name)} · ${whole(b.area)} ${T('ตร.ม.', 'm²')} × ${whole(b.price)} = ${baht(b.gross, state.lang)} · ${T('หักค่าเสื่อม', 'less depreciation')} ${b.depreciationPct}% (${esc(T(...MATERIAL_LABEL[b.material]))} ${whole(b.age)} ${T('ปี', 'yrs')}) = <strong>${baht(b.value, state.lang)}</strong></li>`).join('');
-    const vac = r.vacant ? `<p class="tc-line">${T('ทิ้งว่าง', 'Vacant')} ${r.vacant.years} ${T('ปี', 'years')} · ${r.vacant.steps ? `${T('เพิ่มอัตรา', 'rate raised by')} ${pct(r.vacant.addRate)} ${T('ทุกช่วง (ม.43 สูงสุด 3%)', 'in every band (s.43, max 3%)')}` : T('ยังไม่ถึงปีที่ 4 จึงยังไม่เพิ่มอัตรา (ม.43)', 'not yet in year 4, so no increase (s.43)')}</p>` : '';
+    const vac = r.vacant ? `<p class="tc-line">${T('แจ้งเป็นที่ว่าง', 'Assessed as vacant for')} ${r.vacant.years} ${T('ปี', 'years')} · ${r.vacant.steps ? `${T('เพิ่มอัตรา', 'rate raised by')} ${pct(r.vacant.addRate)} ${T('ทุกช่วง (ม.43 สูงสุด 3%)', 'in every band (s.43, max 3%)')}` : T('ยังไม่ถึงปีที่ 4 จึงยังไม่เพิ่มอัตรา (ม.43)', 'not yet in year 4, so no increase (s.43)')}</p>` : '';
     const inst = r.installments ? `<p class="tc-line">${T('ผ่อนได้ 3 งวด', '3 installments allowed')}: ${r.installments.map((v, i) => `${esc(state.lang === 'en' ? sched.monthsEn[i] : sched.months[i])} ${baht(v, state.lang)}`).join(' · ')}</p>` : `<p class="tc-line">${T('ภาษีต่ำกว่า 3,000 บาท ชำระครั้งเดียว', 'Under 3,000 THB: pay in one go')}</p>`;
     const diff = r.difference !== undefined ? `<p class="tc-diff">${r.difference > 0 ? T('ควรเก็บเพิ่มจากยอดเดิม', 'More than the current bill by') : r.difference < 0 ? T('น้อยกว่ายอดเดิม', 'Less than the current bill by') : T('เท่ากับยอดเดิม', 'Same as the current bill')} ${r.difference ? baht(Math.abs(r.difference), state.lang) : ''}</p>` : '';
     const missing = r.missing.length ? `<p class="tc-hint">${T('ยังไม่ได้ใส่', 'Not entered:')} ${r.missing.map(m => MISSING[m]).join(T(' และ ', ' and '))} · ${T('ผลด้านล่างคิดจากส่วนที่ใส่แล้วเท่านั้น', 'the result counts only what has been entered')}</p>` : '';
@@ -305,8 +308,8 @@
   function notesHTML(r) {
     const N = {
       mixedUse: T('แบ่งตามสัดส่วนพื้นที่ใช้สอยที่ใส่ (ม.38) · วิธีแบ่งละเอียดให้ตรวจตามประกาศกระทรวงการคลังและกระทรวงมหาดไทยเรื่องการใช้ประโยชน์หลายประเภท', 'Split by the floor-area share entered (s.38) · check detailed apportionment against the joint Finance–Interior announcement on mixed use'),
-      agriShare: T('ยกเว้น 50 ล้านบาทคิดรวมทุกแปลงเกษตรของเจ้าของคนเดียวกันในเทศบาล (ม.40) ภาษีของแปลงนี้แบ่งตามสัดส่วนมูลค่า', 'The 50M exemption covers all of the owner’s farm parcels in the municipality together (s.40); this parcel’s tax is shared by value'),
-      agriAllocation: T('ส่วนที่ต้องเสียภาษีเกิน 75 ล้านบาท ให้ตรวจวิธีแบ่งส่วนยกเว้นรายแปลงตามประกาศร่วมเรื่องยกเว้นฐานภาษีเกษตรของบุคคลธรรมดา', 'Taxable value is above 75M; check how the exemption is split between parcels under the joint announcement on farm exemptions'),
+      agriShare: T('ยกเว้น 50 ล้านบาทคิดรวมทุกแปลงเกษตรของเจ้าของคนเดียวกันในเทศบาล (ม.40) ที่นี่แบ่งภาษีตามสัดส่วนมูลค่า ส่วนใบแจ้งจริงหักแปลงมูลค่าสูงสุดก่อน (แนวทาง สถ. 2569 ข้อ 10.1) ยอดรายแปลงจึงต่างได้', 'The 50M exemption covers all of the owner’s farm parcels in the municipality together (s.40). This tool shares the tax by value; the official procedure deducts from the highest-value parcel first (2569 procedure, item 10.1), so one parcel’s figure can differ'),
+      agriAllocation: T('ส่วนที่ต้องเสียภาษีเกิน 75 ล้านบาท ให้ตรวจว่าเทศบาลคิดขั้นอัตราทีละแปลงหรือรวมทุกแปลง', 'Taxable value is above 75M; check whether the rate tiers are applied per parcel or to all parcels together'),
     };
     const list = r.notes.filter(n => N[n]).map(n => `<li>${esc(N[n])}</li>`).join('');
     return list ? `<ul class="tc-list tc-notes">${list}</ul>` : '';

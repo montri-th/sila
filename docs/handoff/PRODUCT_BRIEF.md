@@ -1,8 +1,8 @@
 # Product Brief ระดับไซต์: แผนที่งานเจ้าหน้าที่ เทศบาลเมืองศิลา
 
-CityChat · CityMETER for Organization · ต้นแบบสาธารณะ revision 2.0.2
+CityChat · CityMETER for Organization · ต้นแบบสาธารณะ revision 2.0.3
 
-> ฉบับ 1 · 2026-10-21 · ไซต์ revision 2.0.2 (ฐาน 2.0.1 commit `4b32208`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ
+> ฉบับ 1.1 · 2026-12-24 · ไซต์ revision 2.0.3 (ฐาน 2.0.2 commit `74e41ec`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ
 
 เอกสารนี้อธิบายไซต์เดียว (montri-th/sila) ไม่ใช่ Product Brief ของ CityChat และมีอำนาจต่ำกว่าเอกสารทุกฉบับในลำดับอำนาจ ถ้าขัดกับเอกสารที่สูงกว่า ให้ถือเอกสารที่สูงกว่าและรายงานความต่าง เนื้อหามาจาก repository ณ 2.0.1/2.0.2 คำตัดสินของเจ้าของงานในบันทึก และเอกสารต้นทางที่อ่านจริงตามค่า SHA-256 ในหัวข้อแหล่งอ้างอิง
 
@@ -30,7 +30,7 @@ CityChat · CityMETER for Organization · ต้นแบบสาธารณ�
 
 ข้อสังเกตหลัก: "เจ้าหน้าที่ไม่ได้ต้องการข้อมูลเพิ่มเฉย ๆ แต่ต้องการข้อมูลที่ช่วยตัดสินใจและลงมือทำได้จริง" (VERBATIM, CityChat Product Brief v4 section 1.2.1)
 
-## สิ่งที่มีแล้วในรุ่น 2.0.2
+## สิ่งที่มีแล้วในรุ่น 2.0.3
 
 | งาน | ชั้นข้อมูล |
 |---|---|
@@ -179,12 +179,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "id": "sila-dev-handoff/product-brief",
   "title": "Product Brief ระดับไซต์: แผนที่งานเจ้าหน้าที่ เทศบาลเมืองศิลา",
   "kind": "site-level product brief",
-  "version": "1",
-  "date": "2026-10-21",
+  "version": "1.1",
+  "date": "2026-12-24",
   "status": "current",
-  "supersedes": null,
-  "siteRevision": "2.0.2",
-  "baseCommit": "4b322081ef7677b0deb424727acb38d63408a37a",
+  "supersedes": "1 (2026-10-21)",
+  "siteRevision": "2.0.3",
+  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
   "language": "th (human prose), en (agent fields)",
   "generator": "tools/handoff/build_handoff.py",
   "evidenceLabels": [
@@ -285,7 +285,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
  ],
  "brief": {
   "title": "Product Brief ระดับไซต์: แผนที่งานเจ้าหน้าที่ เทศบาลเมืองศิลา",
-  "subtitle": "CityChat · CityMETER for Organization · ต้นแบบสาธารณะ revision 2.0.2",
+  "subtitle": "CityChat · CityMETER for Organization · ต้นแบบสาธารณะ revision 2.0.3",
   "scopeNote": "เอกสารนี้อธิบายไซต์เดียว (montri-th/sila) ไม่ใช่ Product Brief ของ CityChat และมีอำนาจต่ำกว่าเอกสารทุกฉบับในลำดับอำนาจ ถ้าขัดกับเอกสารที่สูงกว่า ให้ถือเอกสารที่สูงกว่าและรายงานความต่าง เนื้อหามาจาก repository ณ 2.0.1/2.0.2 คำตัดสินของเจ้าของงานในบันทึก และเอกสารต้นทางที่อ่านจริงตามค่า SHA-256 ในหัวข้อแหล่งอ้างอิง",
   "oneLine": "แผนที่ทำงานบนเว็บสำหรับเจ้าหน้าที่เทศบาลเมืองศิลา เปิดได้ทุกอุปกรณ์โดยไม่ต้องเข้าสู่ระบบ รวมข้อมูลที่เทศบาลส่งมาไว้บนแผนที่เดียว แบ่งตามงาน 5 ด้าน และบอกว่าทำอะไรต่อได้ทันที เช่น เปิดรายการ ส่งออก CSV หรือเปิดหมุดแผนที่เพื่อลงพื้นที่",
   "context": [

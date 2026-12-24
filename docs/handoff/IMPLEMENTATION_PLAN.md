@@ -1,6 +1,6 @@
 # แผนลงมือ: ศิลาสำหรับนักพัฒนาและ AI coding agent
 
-> ฉบับ 1 · 2026-10-21 · ไซต์ revision 2.0.2 (ฐาน 2.0.1 commit `4b32208`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ · วันประมาณทั้งหมดเป็น Hypothesis
+> ฉบับ 1.1 · 2026-12-24 · ไซต์ revision 2.0.3 (ฐาน 2.0.2 commit `74e41ec`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ · วันประมาณทั้งหมดเป็น Hypothesis
 
 ## หลักการทำงาน
 
@@ -51,8 +51,8 @@ gantt
 
 | Gate | ระยะ | ต้องเสร็จ | ไม่ต้องรอให้เสร็จ | เกณฑ์ | ผู้รับรอง |
 |---|---|---|---|---|---|
-| G0 | phase-0 | S-00, S-03 | S-01, S-02, S-04, S-05, S-06 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; compare_shots.py reports 0 changes when a folder is compared with itself | developer runs the checks; owner reviews the S-00 pull request |
-| G1 | phase-1 | R-10, R-11, R-12, V-20 | R-13, V-21 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; screenshot comparison against main: 0 non-terrain images over threshold; app.js at most 1,200 lines; no new window globals except SilaApp; a performance receipt exists for the throttled phone profile | owner, after looking at the live site on a phone and a desktop |
+| G0 | phase-0 | S-00, S-03 | S-01, S-02, S-04, S-05, S-06 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; compare_shots.py reports 0 changes when a folder is compared with itself | developer runs the checks; owner reviews the S-00 pull request |
+| G1 | phase-1 | R-10, R-11, R-12, V-20 | R-13, V-21 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; screenshot comparison against main: 0 non-terrain images over threshold; app.js at most 1,200 lines; no new window globals except SilaApp; a performance receipt exists for the throttled phone profile | owner, after looking at the live site on a phone and a desktop |
 | G2 | phase-2 | — | F-30, F-31, F-32, F-33, F-34, F-35 | the task's owner decision is recorded with VERBATIM words and a date; public risk content has a human review receipt in qa/ (SAFE-01); publication audit passes; baseline criteria still hold | owner, per task |
 | G3 | phase-3 | X-50 | — | owner-reviewed design of the production path: the CityChat port package, decisions recorded 2026-10-22 (D-12); officer login, roles and access logs are built and tested in CityChat, outside this repository; this public prototype keeps its per-parcel layers by owner decision D-12 | owner |
 
@@ -123,7 +123,7 @@ gantt
 - สิ่งที่เปลี่ยน: คิดส่วนเพิ่มของแต่ละโฉนดเทียบกับยอดที่เรียกเก็บปี 2569 (ภ.ด.ส.7) ถ้าบัญชีเรียกเก็บต่ำกว่าภาษีตามกฎหมาย ส่วนต่างแยกเป็นรายการต้องตรวจ (ต่ำกว่า 100 บาทต่อโฉนดไม่นับ) ถ้าบัญชีสูงกว่า แสดงแยกโดยไม่หัก และอ่านจำนวนปีที่ทิ้งว่างย้อนจากอัตราที่เรียกเก็บ (0.6% หมายถึงทิ้งว่าง 4–6 ปี เริ่มราว 2564–2566 และจะเป็น 0.9% ระหว่าง 2570–2572)
 - ผลในโค้ดหรือเอกสาร: tax-engine.js 2.0.0 (ฐานเปรียบเทียบ การจัดสรรให้ข้อเสนอ กลุ่ม rollBelow รายการ rollAbove และ vacancyFromRoll); reference/tax-map-method.md หัวข้อ 'รุ่น 2.0'
 - ทางเลือกที่ไม่ใช้: 2: ใช้ภาษีตามกฎหมายที่เครื่องคำนวณเป็นฐาน (รุ่น 1.9) เพราะทำให้ส่วนเพิ่มสูงเกินจริง เมืองไม่ได้เรียกเก็บแบบนั้น
-- ความเสี่ยงที่เหลือ: เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09)
+- ความเสี่ยงที่เหลือ: เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09) · อัตราที่ดินว่างบอกขั้นปีที่นับจากใบแจ้งประเมินของเจ้าของคนเดิม ไม่ใช่จำนวนปีที่ว่างจริง และเริ่มใหม่เมื่อโอนทั้งแปลง (แนวทางกรมส่งเสริมการปกครองท้องถิ่น ปี 2569 ข้อ 12.2 ตรวจ 2026-12-24) ข้อความบนไซต์รุ่น 2.0.3 แก้ตามนี้ วิธีคิดส่วนเพิ่มไม่เปลี่ยน
 - ที่มา: บทสนทนางาน 2026-10-20; reference/tax-map-method.md
 
 **D-02 · amCharts, คีย์ Google Maps สำหรับตรวจ Street View และข้อมูลน้ำท่วม (สามคำถาม 20 ต.ค. 2569)**
@@ -274,7 +274,7 @@ Set up and prove the baseline is green before changing code
 เกณฑ์รับงาน
 
 - sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current
-- run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows
+- run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows
 - run_a11y.py: 34 views all ready, 0 violations
 - run_overflow.py: 0 bad runs of 112
 - publication-audit.py: pass with nothing in notScanned
@@ -1275,12 +1275,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "id": "sila-dev-handoff/implementation-plan",
   "title": "แผนลงมือสำหรับนักพัฒนาและ AI coding agent",
   "kind": "agent-ready implementation plan",
-  "version": "1",
-  "date": "2026-10-21",
+  "version": "1.1",
+  "date": "2026-12-24",
   "status": "current",
-  "supersedes": null,
-  "siteRevision": "2.0.2",
-  "baseCommit": "4b322081ef7677b0deb424727acb38d63408a37a",
+  "supersedes": "1 (2026-10-21)",
+  "siteRevision": "2.0.3",
+  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
   "language": "th (human prose), en (agent fields)",
   "generator": "tools/handoff/build_handoff.py",
   "evidenceLabels": [
@@ -1296,6 +1296,20 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "RECONSTRUCTED"
   ],
   "changeLog": [
+   {
+    "version": "1.1",
+    "date": "2026-12-24",
+    "changes": [
+     "บันทึกคำตัดสินของเจ้าของงานเมื่อ 22 ต.ค. 2569: D-09 (ใบอนุญาต amCharts), D-12 (เส้นทางสู่ระบบจริง), D-13 (ชื่อและงานภาษี) และ D-14 (แผนที่ดาวเทียม)",
+     "ไซต์รุ่น 2.0.3 แก้กำหนดเวลาปีภาษี 2570 ตามประกาศกระทรวงมหาดไทย 23 พ.ย. 2569: แจ้งประเมินภายในเมษายน ชำระภายในมิถุนายน ผ่อนมิถุนายน กรกฎาคม และสิงหาคม 2570",
+     "แก้รอบราคาประเมิน: รอบ 2566–2569 ใช้ต่อถึง 31 ธ.ค. 2570 รอบใหม่เริ่ม 1 ม.ค. 2571 แถบสมมติราคาจึงใช้ลองรอบใหม่ ไม่ใช่ปีภาษี 2570",
+     "แก้คำอธิบายที่ดินว่าง: อัตรา 0.3% และ 0.6% บอกขั้นปีที่นับจากใบแจ้งประเมินเป็นที่ว่างติดต่อกันของเจ้าของคนเดิม ไม่ใช่จำนวนปีที่ว่างจริง (แนวทางกรมส่งเสริมการปกครองท้องถิ่น ปี 2569 ข้อ 12.2) และเปลี่ยนชื่อคอลัมน์ CSV vacancyYears เป็น vacancyStepYears",
+     "ลำดับหักยกเว้นเกษตร 50 ล้านบาทเปลี่ยนจากข้อสมมติเป็นวิธีตามแนวทางเดียวกัน ข้อ 10.1 (2) เครื่องคำนวณทั้งเมืองทำแบบนี้อยู่แล้ว ส่วนเครื่องคิดทีละแปลงยังแบ่งตามสัดส่วนมูลค่าและบอกข้อจำกัดไว้บนหน้าจอ",
+     "เมื่อเลื่อนแถบสมมติราคา หน้าเว็บบอกว่าตัวเลขใช้ราคาที่สมมติ เพราะปีภาษี 2570 ใช้ราคารอบเดิม",
+     "แก้ช่องเจ้าของในการ์ดแปลงที่แสดงโค้ด HTML แทนป้ายสถานะ และเพิ่มสองกรณีกับข้อตรวจ rawMarkup ใน qa/browser/run_matrix.py (38 กรณี)",
+     "ตัวเลขภาษีทั้งเมืองไม่เปลี่ยน (qa/expected-figures.json เท่าเดิม)"
+    ]
+   },
    {
     "version": "1",
     "date": "2026-10-21",
@@ -1314,28 +1328,28 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "sources": [
    {
     "ref": "montri-th/sila@main",
-    "commit": "4b322081ef7677b0deb424727acb38d63408a37a",
-    "observedAt": "2026-10-21"
+    "commit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
+    "observedAt": "2026-12-24"
    },
    {
     "ref": "Landometer Master Brand Brief v0.5.3",
     "sha256": "33041749f59bca930459dccc3637bad1a4884bf4cecc8e1a543f8ec3771fe87c",
-    "observedAt": "2026-10-21"
+    "observedAt": "2026-12-24"
    },
    {
     "ref": "CityChat Product Brief v4",
     "sha256": "0cb900937a7f0a35f78fa5212bb216b128308ecd4b7ed3af05be3301cbf166ef",
-    "observedAt": "2026-10-21"
+    "observedAt": "2026-12-24"
    },
    {
     "ref": "lds-0.9.7-landometer-standalone-r1",
     "sha256": "d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96",
-    "observedAt": "2026-10-21"
+    "observedAt": "2026-12-24"
    },
    {
     "ref": "citychat-addon-0.9.2-lds-0.9.7-r1",
     "sha256": "345ef4054d7a646a73a8b369549c58c8b11d3190e39de5aa0f59704d6a3223ad",
-    "observedAt": "2026-10-21"
+    "observedAt": "2026-12-24"
    }
   ]
  },
@@ -1361,7 +1375,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
      "2: ใช้ภาษีตามกฎหมายที่เครื่องคำนวณเป็นฐาน (รุ่น 1.9) เพราะทำให้ส่วนเพิ่มสูงเกินจริง เมืองไม่ได้เรียกเก็บแบบนั้น"
     ],
     "meaning": "tax-engine.js 2.0.0 (ฐานเปรียบเทียบ การจัดสรรให้ข้อเสนอ กลุ่ม rollBelow รายการ rollAbove และ vacancyFromRoll); reference/tax-map-method.md หัวข้อ 'รุ่น 2.0'",
-    "openRisk": "เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09)",
+    "openRisk": "เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09) · อัตราที่ดินว่างบอกขั้นปีที่นับจากใบแจ้งประเมินของเจ้าของคนเดิม ไม่ใช่จำนวนปีที่ว่างจริง และเริ่มใหม่เมื่อโอนทั้งแปลง (แนวทางกรมส่งเสริมการปกครองท้องถิ่น ปี 2569 ข้อ 12.2 ตรวจ 2026-12-24) ข้อความบนไซต์รุ่น 2.0.3 แก้ตามนี้ วิธีคิดส่วนเพิ่มไม่เปลี่ยน",
     "source": "บทสนทนางาน 2026-10-20; reference/tax-map-method.md"
    },
    {
@@ -1796,7 +1810,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
  },
  "repo": {
   "name": "montri-th/sila",
-  "baseCommit": "4b322081ef7677b0deb424727acb38d63408a37a",
+  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
   "branch": "main",
   "reviewChannel": "GitHub pull request to main; the owner reviews and merges; never force-push main",
   "qualityGates": [
@@ -1863,12 +1877,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "locked": [
    {
     "path": "reference/tax-map-method.md",
-    "sha256": "f82c48be28e92e249dc62f477613c589885feffe2b371e6977a89d87766734b8",
+    "sha256": "4b850a4f0c47b2a4a7e9ebf46f555c13b9e3842be5337b10139d9b8d8ea004a9",
     "governs": "tax method, baseline rule, what is not published, requests to the municipality"
    },
    {
     "path": "reference/tax-calculator-rules.md",
-    "sha256": "9228ade4763009f3c872e6953e575e149c405b05a5230c3ee6c4be177d047f3e",
+    "sha256": "489dfa13c1082d057d2f4a51ce6c8886a3a9c580efc390b99dc9c143d3a7a6a8",
     "governs": "one-parcel calculator rules and legal sources"
    },
    {
@@ -2098,7 +2112,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "criteria": [
     "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",
@@ -2123,7 +2137,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "criteria": [
     "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",
@@ -2219,7 +2233,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "acceptance": [
     "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",

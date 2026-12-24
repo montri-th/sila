@@ -540,7 +540,7 @@ def render_handoff(doc, plan):
     lc = s["baseCommitLiveCheck"]
     rows = [["เว็บ", s["liveUrl"], "Observed fact"], ["Repository", f"{s['repo']} · branch {s['branch']} · GitHub Pages จาก main", "Observed fact"],
             ["รุ่นที่ตรวจบนเว็บจริงล่าสุด", f"{s['baseRevision']} · commit {s['baseCommit'][:7]} · ไฟล์ตรง manifest {lc['passed']}/{lc['checked']} เมื่อ {lc['verifiedAtUtc']}", "Observed fact"],
-            ["รุ่นของชุดนี้", f"{s['siteRevision']}: เอกสาร เครื่องมือ และแก้ข้อความหนึ่งจุดใน data/parcel-tax.json · สถานะเผยแพร่ดูจาก build-manifest.json และผล verify-live ล่าสุด", "Observed fact"],
+            ["รุ่นของชุดนี้", f"{s['siteRevision']}: {H.PACKAGE['siteRevisionScope']} · สถานะเผยแพร่ดูจาก build-manifest.json และผล verify-live ล่าสุด", "Observed fact"],
             ["ระบบจริง", "ไม่มีการเข้าสู่ระบบ ไม่เขียนข้อมูลกลับ ไม่เชื่อมข้อมูล production", "Observed fact (README front matter)"]]
     for kind, r in s["latestReceipts"].items():
         rows.append([f"ผลตรวจ {kind}", ", ".join(f"{k} {v}" for k, v in r.items() if k != "file") + f" · {r['file']}", "Observed fact"])

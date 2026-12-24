@@ -1217,7 +1217,7 @@
    "sourceFolders": [],
    "caveats": [
     "Appraisal price (THB per square wah) from the roll the municipality used for 2569, joined to parcels by deed number or house numbers.",
-    "Parcels not matched to the roll show hatching, not a zero price. New 2570-2573 prices are due from the Treasury Department."
+    "Parcels not matched to the roll show hatching, not a zero price. The Treasury Department extended these prices to 31 Dec 2570 BE; the new round starts on 1 Jan 2571 BE."
    ],
    "scopeCounts": {
     "municipality": 40776,

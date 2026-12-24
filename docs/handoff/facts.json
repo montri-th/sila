@@ -1,14 +1,14 @@
 {
  "schema": "sila-handoff-facts/1",
- "observedAtUtc": "2026-10-21T23:51:03+00:00",
- "observedCommit": "26c0fd12323ccd17c054bee8766e9e22ea309bbd",
+ "observedAtUtc": "2026-12-24T12:38:07+00:00",
+ "observedCommit": "47fe18a613f6af1c07a77c6d74f69ba8f6f46670",
  "workingTreeDirty": true,
- "trackedFiles": 447,
+ "trackedFiles": 451,
  "modules": [
   {
    "file": "app.js",
-   "bytes": 486510,
-   "lines": 4801,
+   "bytes": 488281,
+   "lines": 4804,
    "globals": [
     "SilaExplorer"
    ]
@@ -87,15 +87,15 @@
   },
   {
    "file": "tax-calculator.js",
-   "bytes": 46184,
-   "lines": 395,
+   "bytes": 47858,
+   "lines": 398,
    "globals": [
     "SilaTaxCalculator"
    ]
   },
   {
    "file": "tax-engine.js",
-   "bytes": 35799,
+   "bytes": 35758,
    "lines": 359,
    "globals": [
     "SilaTaxEngine"
@@ -200,11 +200,11 @@
   "terrain-3d.js?v=1.9.0",
   "choropleth.js?v=1.8",
   "missions.js?v=2.0.0",
-  "tax-calculator.js?v=1.8",
-  "tax-engine.js?v=2.0.0",
+  "tax-calculator.js?v=1.9",
+  "tax-engine.js?v=2.0.1",
   "sila-charts.js?v=2.0.1",
   "vendor/amcharts5/amcharts5-sila.min.js?v=2.0.0",
-  "app.js?v=2.0.1"
+  "app.js?v=2.0.3"
  ],
  "data": [
   {
@@ -219,7 +219,7 @@
   },
   {
    "path": "data/catalog.json",
-   "bytes": 102569
+   "bytes": 102614
   },
   {
    "path": "data/cctv.geojson",
@@ -335,31 +335,31 @@
  ],
  "receipts": {
   "accessibility-checks": {
-   "file": "qa/revision-2.0.2-accessibility-checks.json",
+   "file": "qa/revision-2.0.3-accessibility-checks.json",
    "views": 34,
    "notReadyViews": 0,
    "violations": 0,
    "tool": "axe-core 4.10.2"
   },
   "browser-checks": {
-   "file": "qa/revision-2.0.2-browser-checks.json",
-   "cases": 36,
+   "file": "qa/revision-2.0.3-browser-checks.json",
+   "cases": 38,
    "notReadyCases": 0,
    "pageErrors": 0,
    "horizontalOverflowCases": 0,
    "legendOverMapCases": 0,
    "flowsPassed": "8 of 8",
-   "browser": "Chromium 141.0.7390.37"
+   "browser": "Chromium 159.0.8154.112"
   },
   "phone-overflow": {
-   "file": "qa/revision-2.0.2-phone-overflow.json",
+   "file": "qa/revision-2.0.3-phone-overflow.json",
    "runs": 112,
    "bad": 0
   },
   "publication-audit": {
-   "file": "qa/revision-2.0.2-publication-audit.json",
+   "file": "qa/revision-2.0.3-publication-audit.json",
    "result": "pass",
-   "filesScanned": 45,
+   "filesScanned": 30,
    "notScanned": 0
   }
  },

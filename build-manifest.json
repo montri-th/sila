@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "artifactId": "sila-citymeter-officer-prototype-20261005",
-  "revision": "2.0.2",
-  "builtAtUtc": "2026-10-21T01:46:53.260947+00:00",
-  "releaseDateBangkok": "2026-10-21",
+  "revision": "2.0.3",
+  "builtAtUtc": "2026-12-24T12:38:08.430805+00:00",
+  "releaseDateBangkok": "2026-12-24",
   "use": "owner-authorized public static prototype",
   "repository": "https://github.com/montri-th/sila",
   "deploymentSource": {
@@ -34,8 +34,8 @@
   "municipalWrites": false,
   "fullDesignSystemConformance": false,
   "validationConfig": "tools/validation-config.json",
-  "browserReceipt": "qa/revision-2.0.2-browser-checks.json",
-  "publicationAudit": "qa/revision-2.0.2-publication-audit.json",
+  "browserReceipt": "qa/revision-2.0.3-browser-checks.json",
+  "publicationAudit": "qa/revision-2.0.3-publication-audit.json",
   "files": [
     {
       "path": "AGENTS.md",
@@ -59,8 +59,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 99034,
-      "sha256": "6ed389b9a49ea6d2c64b3bd59ccdc9b98d822ffe5cac8547ff3e3b26dbe664b9",
+      "bytes": 103225,
+      "sha256": "b5c853aa7261a33d459100bc3ce4a970abe61094e561f6ea17e8ff21d2149dd5",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -69,8 +69,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 486510,
-      "sha256": "9e76a355686c19a916b91b1a4c314c12bdf461125c85294263012dbb20daf3e8",
+      "bytes": 488281,
+      "sha256": "a47c20547c8f7d7c72b8b0b0f456bad09ca024bc4956c0e883e147b45ba0b6d4",
       "mimeTypes": [
         "application/javascript",
         "text/javascript"
@@ -950,8 +950,8 @@
     },
     {
       "path": "data/catalog.json",
-      "bytes": 102569,
-      "sha256": "109022123fc3bfc349da9f8d67f6877d93461c4e6ecfc6e7e7df09b5024cb6dd",
+      "bytes": 102614,
+      "sha256": "e226f127ec3a8b87db075c8cdd70c3e60fb150948facbad71a20e6965cc411fb",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -1210,8 +1210,8 @@
     },
     {
       "path": "docs/handoff/CHANGELOG.md",
-      "bytes": 3146,
-      "sha256": "072aa3fbdf11995bfae963c9e4a6c1c09c92df1319f0d83b4e5db678069b7cb3",
+      "bytes": 6081,
+      "sha256": "861baefa76b4bcfc421e349e4580651f915aed2d4709787b844e251c95e86372",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1220,8 +1220,8 @@
     },
     {
       "path": "docs/handoff/FACTS.md",
-      "bytes": 10862,
-      "sha256": "2baa4e25907cd6fa6c7593f8d9c9ba405662ccfe65fbd65309baa92444275733",
+      "bytes": 10864,
+      "sha256": "7c91e1dcdddf96b1cbc95e513ba527862fac896714b517cb941b45769a0480b9",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1230,8 +1230,8 @@
     },
     {
       "path": "docs/handoff/HANDOFF.md",
-      "bytes": 139578,
-      "sha256": "0cd2f8ff916b8101b566ea3dc951446d75b4b6dcfbde6fcf9a826be15c8c21cf",
+      "bytes": 142214,
+      "sha256": "5bfe462acbea3575a102d098b40a4684391aec53cf417ccf7beea90cf3c780da",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1240,8 +1240,8 @@
     },
     {
       "path": "docs/handoff/IMPLEMENTATION_PLAN.md",
-      "bytes": 255732,
-      "sha256": "fa21e8657f382ea9c58021e2ea64e35abed6aedb982271d410875e486699915f",
+      "bytes": 274814,
+      "sha256": "7cb5eaa8da3175a7d9fb85a14c0eaf4586515fec5ce61e773762427b51fa4dd4",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1250,8 +1250,8 @@
     },
     {
       "path": "docs/handoff/PRODUCT_BRIEF.md",
-      "bytes": 79301,
-      "sha256": "dc668c36731505aa360b47b9ed8efabf0c79a56396334f4ec680549a302384e1",
+      "bytes": 82047,
+      "sha256": "79a6756c28f6085aa3a779abbd26981fe60b4f70d17d4b6ca473c9292fae0a07",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1260,8 +1260,8 @@
     },
     {
       "path": "docs/handoff/README.md",
-      "bytes": 3888,
-      "sha256": "b666d3f35c7424ea54adf21ff1a40a69509e9e15151765f216038a3dfe7e6efe",
+      "bytes": 3890,
+      "sha256": "ee914f8142673ecea46babcd2c11f8c5cb28cc4c08686935fe8c1991609524a9",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1270,8 +1270,8 @@
     },
     {
       "path": "docs/handoff/SOURCES.md",
-      "bytes": 7464,
-      "sha256": "a66f1fa896e3040ca50b719d5e4af3e5a4728cfa99f265effbf124252b908d5e",
+      "bytes": 7466,
+      "sha256": "5a27353d8fbde7d8e7567b9ab41995fe3d08c59d08dbd771482ab7427cd4e91c",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1280,8 +1280,8 @@
     },
     {
       "path": "docs/handoff/facts.json",
-      "bytes": 6411,
-      "sha256": "acb919fa49d0fde86cc4df4b18290a47794479538893417a5fa2afbad2897f47",
+      "bytes": 6412,
+      "sha256": "8d91fb7669e0e298a19609c7f2983c064df23fda709001e9d3607c64b9f9988a",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -1290,8 +1290,8 @@
     },
     {
       "path": "docs/handoff/handoff.json",
-      "bytes": 66309,
-      "sha256": "8f3f0946707ad64f31f07d4ee42dfe4605594bdef1ef80b7268f10b5fee85b79",
+      "bytes": 66737,
+      "sha256": "3ae3c485dfd589d05887ec78d42f4fcadd3ed261e7a2b7199d0451d2f176c20b",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -1300,8 +1300,8 @@
     },
     {
       "path": "docs/handoff/implementation-plan.json",
-      "bytes": 134473,
-      "sha256": "f6855fdf1b1dcc3f1e9506ff54f8390fc86e90e590bbb4e829d383053c3cbef0",
+      "bytes": 144327,
+      "sha256": "81044e2d2b0f3e972e90b681c3241440439ce7f8e3d6c8db593507b9baced9d0",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -1310,8 +1310,8 @@
     },
     {
       "path": "docs/handoff/product-brief.json",
-      "bytes": 42573,
-      "sha256": "12060213ee5784f1585d4446537d54ed10388fae9f8397ccd2bc313f337bdbbd",
+      "bytes": 43952,
+      "sha256": "cd8abf1d6cd5294b7e87ea62546229d9db72c98218cfab239650ecb5252085d4",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -1356,7 +1356,7 @@
     {
       "path": "index.html",
       "bytes": 16029,
-      "sha256": "092a637ca303ca798c568f301b58be4afd96eef8ec8ddbe736e9fdbe5ce35465",
+      "sha256": "80c3341101675d0cb475cc1389a08c2a7203aaf812644c4692874510f257d9d0",
       "mimeTypes": [
         "text/html"
       ]
@@ -1414,8 +1414,8 @@
     },
     {
       "path": "qa/browser/README.md",
-      "bytes": 3303,
-      "sha256": "3679ff1a8307b36a138e9601c736acab9293765bdacd42fb291ec9e1d78f9f2d",
+      "bytes": 3331,
+      "sha256": "59fadcefb8194b6cabc9cf5a3a5578308b1048f41171a0bc1e793378112e4149",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1433,8 +1433,8 @@
     },
     {
       "path": "qa/browser/fixtures.json",
-      "bytes": 445,
-      "sha256": "94d84af0b85ef830affda6bf03df111bccaf3031e033b507a2b847c5a490e046",
+      "bytes": 529,
+      "sha256": "fc31f06ba6df668bde23766f0b5ac26d875e1b4da0b9de63d5897cee9e86e122",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -1452,8 +1452,8 @@
     },
     {
       "path": "qa/browser/run_matrix.py",
-      "bytes": 21825,
-      "sha256": "ea569d4a22040bf461d564bef9bf110421ff4816e032ea0ad26e79c6a13c5cc1",
+      "bytes": 22393,
+      "sha256": "359e201ec7a8aa61f272abc07ee18dbad88577eb9aa9be1e8f4185c5e623858e",
       "mimeTypes": [
         "text/plain",
         "application/octet-stream"
@@ -2127,6 +2127,46 @@
       ]
     },
     {
+      "path": "qa/revision-2.0.3-accessibility-checks.json",
+      "bytes": 4880,
+      "sha256": "644d8263c0a9f09a4b8d71317d5f7983bee89a6da364d3ca7984d5ce6166f481",
+      "mimeTypes": [
+        "application/json",
+        "application/geo+json",
+        "application/octet-stream"
+      ]
+    },
+    {
+      "path": "qa/revision-2.0.3-browser-checks.json",
+      "bytes": 25743,
+      "sha256": "6912c75d48b00f20602538079061c241a7ddf08a9fd05a0f63eea9c0dbdcf875",
+      "mimeTypes": [
+        "application/json",
+        "application/geo+json",
+        "application/octet-stream"
+      ]
+    },
+    {
+      "path": "qa/revision-2.0.3-phone-overflow.json",
+      "bytes": 22657,
+      "sha256": "9003800aab2f2be4ac582c4d1fd89f7304a21b9e8853cec1c950c4400eb2217c",
+      "mimeTypes": [
+        "application/json",
+        "application/geo+json",
+        "application/octet-stream"
+      ]
+    },
+    {
+      "path": "qa/revision-2.0.3-publication-audit.json",
+      "bytes": 2653,
+      "sha256": "a99a499aeb58f3be2a4f4ac5860276cc88ee035843b4907fd3bcbe1dcccc3245",
+      "mimeTypes": [
+        "application/json",
+        "application/geo+json",
+        "application/octet-stream"
+      ]
+    },
+    {
       "path": "qa/run-unit-checks.sh",
       "bytes": 1457,
       "sha256": "3b8ed8ae5ca1bf0ef237b328a1f5307916a99b03239b8aaafed6a107c5962ed1",
@@ -2336,8 +2376,8 @@
     },
     {
       "path": "reference/tax-calculator-rules.md",
-      "bytes": 9746,
-      "sha256": "9228ade4763009f3c872e6953e575e149c405b05a5230c3ee6c4be177d047f3e",
+      "bytes": 12371,
+      "sha256": "489dfa13c1082d057d2f4a51ce6c8886a3a9c580efc390b99dc9c143d3a7a6a8",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -2346,8 +2386,8 @@
     },
     {
       "path": "reference/tax-map-method.md",
-      "bytes": 43447,
-      "sha256": "f82c48be28e92e249dc62f477613c589885feffe2b371e6977a89d87766734b8",
+      "bytes": 44033,
+      "sha256": "4b850a4f0c47b2a4a7e9ebf46f555c13b9e3842be5337b10139d9b8d8ea004a9",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -2550,8 +2590,8 @@
     },
     {
       "path": "tax-calculator.js",
-      "bytes": 46184,
-      "sha256": "70be93a72c9d71739861a42dcb9e9761dbe5c97a1fc2ec1619b9dc0d8a164f69",
+      "bytes": 47858,
+      "sha256": "53ca7cdff1d8d2cfd537a279ee584bf6ef70fc7d30faa00023446f9e1b393de4",
       "mimeTypes": [
         "application/javascript",
         "text/javascript"
@@ -2559,8 +2599,8 @@
     },
     {
       "path": "tax-engine.js",
-      "bytes": 35799,
-      "sha256": "bab11c35247527e53e8f9dd1d57ea320df0ff3d52fe58a446d698e5a839bea70",
+      "bytes": 35758,
+      "sha256": "6a91bc21de71abbde1087497b4247a95f88d7cf761c50634ab3b04a160f9af88",
       "mimeTypes": [
         "application/javascript",
         "text/javascript"
@@ -2642,8 +2682,8 @@
     },
     {
       "path": "tools/handoff/brief_data.py",
-      "bytes": 19098,
-      "sha256": "9824ee90af58d2da1b4e185bc39ecfd7df74c09494c1d1ecfff1fdbef84af267",
+      "bytes": 20463,
+      "sha256": "5cf3caab8e5da19b7a823177e9346e324f433ac8a6fb99f986c5f72aa855c509",
       "mimeTypes": [
         "text/plain",
         "application/octet-stream"
@@ -2651,8 +2691,8 @@
     },
     {
       "path": "tools/handoff/build_handoff.py",
-      "bytes": 77108,
-      "sha256": "f1970119813c0a8e55644636448f31686ecf3c27591003e2642cef4aa07368fc",
+      "bytes": 77000,
+      "sha256": "4d9a0a7da49d4cb456acd1257cd294f4636d05cdafeb668e1bbcbc8fa2b1108a",
       "mimeTypes": [
         "text/plain",
         "application/octet-stream"
@@ -2660,8 +2700,8 @@
     },
     {
       "path": "tools/handoff/handoff_data.py",
-      "bytes": 53053,
-      "sha256": "872cf54b6044b34a50250ca3870d410b8ca89a3c14cd240d57df11ebe7d7c900",
+      "bytes": 56725,
+      "sha256": "7f1fe2475b2eac516802fcb6310a3ec07efea1df25074e6cebdf5f7786713331",
       "mimeTypes": [
         "text/plain",
         "application/octet-stream"
@@ -2669,8 +2709,8 @@
     },
     {
       "path": "tools/handoff/plan_data.py",
-      "bytes": 90722,
-      "sha256": "b3f4746c0c1b36e8b99eaf517643c1445cf2eca7f0d54e93e58e30c5e7087656",
+      "bytes": 98155,
+      "sha256": "b893fbaccce36579084e113faac126a761f12da3c9bfc66eaf280bfca1acaba3",
       "mimeTypes": [
         "text/plain",
         "application/octet-stream"
@@ -4011,8 +4051,8 @@
     "sha256": "dea05297714acbcf3c7e71cbf393bf811f8def0f017e9e1cb78fd1f44b2ca17c",
     "exposure": "municipality_aggregate_only"
   },
-  "previousPublishedRevision": "2.0.1",
-  "previousPublishedCommit": "4b322081ef7677b0deb424727acb38d63408a37a",
+  "previousPublishedRevision": "2.0.2",
+  "previousPublishedCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
   "originalGisSourceFolders": 14,
   "additionalMunicipalSourceFolders": 3,
   "additionalMunicipalFilesInspectedThisUpdate": 6,
@@ -4074,10 +4114,11 @@
     "rateDecree": "Royal Decree on land and building tax rates B.E. 2564",
     "buildingPriceSchedule": "Khon Kaen 2566-2569",
     "inputsLeaveBrowser": false,
-    "officialAssessment": false
+    "officialAssessment": false,
+    "rulesPartlyRecheckedOn": "2026-12-24"
   },
   "dataFilesChangedThisRevision": [
-    "data/parcel-tax.json (summary.limits[0] text only)"
+    "data/catalog.json (one caveat text of the appraisal layer)"
   ],
   "analyticViews": [
     "taxmap",
@@ -4139,7 +4180,7 @@
     "terrainPalettes": "OH3 palettes as an owner-approved exception for ground height only; see reference/terrain-palettes.json",
     "publicSafety": "House-number fields keep numbers only (surveyor notes removed); survey status per point is not published (only whether a point is a new survey position); building use is published only in groups (rented or used by others, parking or storage, farming or livestock, and one group for everything else including owner-occupied, vacant and not stated); the population grid uses primary and secondary suppression. See qa/revision-1.8-publication-audit.json."
   },
-  "accessibilityReceipt": "qa/revision-2.0.2-accessibility-checks.json",
+  "accessibilityReceipt": "qa/revision-2.0.3-accessibility-checks.json",
   "terrain3dBenchmark": "qa/revision-1.9-terrain3d-benchmark.json",
   "revision19": {
     "sourceReceived": {
@@ -4322,9 +4363,23 @@
         "tools/gen-manifest.py takes MIME lists from tools/validation-config.json (the verifier's policy) and --check compares them; the first 2.0.2 manifest listed .py and .cjs types GitHub Pages does not send, so 15 script files failed the live MIME check although their bytes and SHA-256 matched"
       ],
       "foundBy": "owner request of 21 Oct 2026 for a developer handoff, product brief and implementation plan"
+    },
+    {
+      "id": "2.0.3",
+      "dateBangkok": "2026-12-24",
+      "afterCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
+      "changes": [
+        "tax-year 2570 dates follow the Interior Ministry notice of 23 Nov 2026: notices by April, pay by June, installments June, July and August 2570 BE (tax-calculator.js, reference/tax-calculator-rules.md)",
+        "appraisal round 2566-2569 stays in force until 31 Dec 2570 BE and the new round starts 1 Jan 2571 BE; a caption says when a figure uses assumed prices (app.js, data/catalog.json caveat, README, reference/tax-map-method.md)",
+        "the vacant-land rate is described as a step counted from consecutive notices as vacant land, restarted by a full transfer, not as years actually vacant (Department of Local Administration procedure 2569, item 12.2); calculator label changed to match; CSV column vacancyYears renamed vacancyStepYears",
+        "farm exemption order (highest-value parcel first) is now sourced to item 10.1 (2) of the same procedure instead of an assumption; the one-parcel calculator still shares the tax by value and says so",
+        "owner row of the parcel card showed HTML as text for 10,858 parcels (owner not found in the 2563 list: 5,767; owner confirmed by house number: 5,091); fixed, with two new cases and a rawMarkup check in qa/browser/run_matrix.py",
+        "developer handoff 1.1: owner decisions D-09, D-12, D-13 and D-14 of 22 Oct 2026, corrected statements and regenerated documents",
+        "no tax figure or map record changed; qa/expected-figures.json unchanged; cache keys app.js 2.0.3, tax-calculator.js 1.9, tax-engine.js 2.0.1"
+      ]
     }
   ],
-  "phoneOverflowReceipt": "qa/revision-2.0.2-phone-overflow.json",
+  "phoneOverflowReceipt": "qa/revision-2.0.3-phone-overflow.json",
   "developerHandoff": {
     "index": "docs/handoff/README.md",
     "agentGuide": "AGENTS.md",

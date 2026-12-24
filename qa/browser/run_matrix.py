@@ -1,4 +1,4 @@
-"""Browser matrix and user flows for the Sila officer site: 36 cases at fixed viewports (desktop 1440, tablet 1024,
+"""Browser matrix and user flows for the Sila officer site: 38 cases at fixed viewports (desktop 1440, tablet 1024,
 phone 390, small phone 320) plus 8 user flows; revision 2.0 baseline.
 
 Usage (repository root, preview running):
@@ -35,6 +35,8 @@ CASES = [
     ("portfolio-owner", "?dataset=portfolio&mission=tax&basemap=none&owner={ownerCode}", D),
     ("taxmap-light-en", "?dataset=taxmap&mission=tax&basemap=none&theme=light&lang=en", D),
     ("taxmap-new70-adj10", "?dataset=taxmap&mission=tax&basemap=none&scenario=new70&adj=10", D),
+    ("taxmap-record-owner-unknown", "?dataset=taxmap&mission=tax&basemap=none&record={ownerUnknownRecord}", D),
+    ("taxmap-record-owner-checked-en", "?dataset=taxmap&mission=tax&basemap=none&theme=light&lang=en&record={ownerCheckedRecord}", D),
     ("properties-gain", "?dataset=properties&mission=tax&basemap=none", D),
     ("appraisal-light", "?dataset=appraisal&mission=tax&basemap=none&theme=light", D),
     ("businesses", "?dataset=businesses&mission=tax&basemap=none", D),
@@ -78,6 +80,7 @@ PROBE = """() => ({legend: !!document.getElementById('map-legend')?.innerText.tr
   summary: [...document.querySelectorAll('#summary-metrics > div')].map(d => d.innerText.replace(/\\n/g, ' ')),
   popup: (() => { const p = document.querySelector('.leaflet-popup'); if (!p) return null; const r = p.getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect();
     return {w: Math.round(r.width), h: Math.round(r.height), mapShare: +(r.width * r.height / (m.width * m.height)).toFixed(2)} })(),
+  rawMarkup: (((document.getElementById('inspector')?.textContent || '') + document.body.innerText).match(/<\\/?(span|svg|path|div|dl|dd|button|a)[\\s>\\/]/g) || []).length,
   smallTargets: [...document.querySelectorAll('button, select, input[type=range], input[type=checkbox], a.mini-action, a.popup-link')]
     .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 24; }).length})"""
 
@@ -95,7 +98,7 @@ async def run_cases(browser, base, fx, only, shots, out, origin):
             await pg.screenshot(path=f"{shots}/{name}.png")
         out["matrix"].append({"case": name, "viewport": f"{vp['width']}x{vp['height']}", "pageErrors": errs[:5], "horizontalOverflowPx": over,
                               "legendShown": r["legend"], "legendOverMap": r["legendOnMap"], "mapShareOfViewport": r["mapShare"], "sheet": r["sheet"],
-                              "ready": r["ready"], "charts": r["charts"], "summaryMetrics": r["summary"], "popup": r["popup"], "smallTargets": r["smallTargets"],
+                              "ready": r["ready"], "charts": r["charts"], "summaryMetrics": r["summary"], "popup": r["popup"], "smallTargets": r["smallTargets"], "rawMarkup": r["rawMarkup"],
                               "terrain3D": {"state": r["t3"], "webglCanvas": r["gl"], "exaggeration": r["ex"], "bearing": r["bearing"]} if "terrain-3d" in name else None})
         print(name, errs[:2], over, r["mapShare"], flush=True)
         await ctx.close()
@@ -250,6 +253,7 @@ async def main():
                       "pageErrors": sum(len(c["pageErrors"]) for c in out["matrix"]),
                       "horizontalOverflowCases": sum(1 for c in out["matrix"] if c["horizontalOverflowPx"] > 0),
                       "legendOverMapCases": sum(1 for c in out["matrix"] if c["legendOverMap"]),
+                      "rawMarkupCases": sum(1 for c in out["matrix"] if c["rawMarkup"]),
                       "phoneMapShareMin": min(phone) if phone else None,
                       "flowsPassed": {k: all((v is True) for kk, v in f.items() if kk not in soft) and not f["pageErrors"] for k, f in out["flows"].items()}}
     out["notCovered"] = ["real GPU rendering", "screen readers", "real phones", "street basemap tiles"]
@@ -257,7 +261,7 @@ async def main():
     write_json(args.out, out)
     s = out["summary"]
     ok = (s["cases"] > 0 and s["notReadyCases"] == 0 and s["pageErrors"] == 0 and s["horizontalOverflowCases"] == 0
-          and s["legendOverMapCases"] == 0 and all(s["flowsPassed"].values()))
+          and s["legendOverMapCases"] == 0 and s["rawMarkupCases"] == 0 and all(s["flowsPassed"].values()))
     print(json.dumps(s, ensure_ascii=False))
     print("PASS" if ok else "FAIL")
     sys.exit(0 if ok else 1)
