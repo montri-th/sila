@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "artifactId": "sila-citymeter-officer-prototype-20261005",
   "revision": "2.0.3",
-  "builtAtUtc": "2026-12-24T12:38:08.430805+00:00",
+  "builtAtUtc": "2026-12-24T12:43:15.086181+00:00",
   "releaseDateBangkok": "2026-12-24",
   "use": "owner-authorized public static prototype",
   "repository": "https://github.com/montri-th/sila",
@@ -1210,8 +1210,8 @@
     },
     {
       "path": "docs/handoff/CHANGELOG.md",
-      "bytes": 6081,
-      "sha256": "861baefa76b4bcfc421e349e4580651f915aed2d4709787b844e251c95e86372",
+      "bytes": 6173,
+      "sha256": "bf59f7c38bc2bac4b4ea54001def4a6e1b9576158b1aa9990fa360186e617c11",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1221,7 +1221,7 @@
     {
       "path": "docs/handoff/FACTS.md",
       "bytes": 10864,
-      "sha256": "7c91e1dcdddf96b1cbc95e513ba527862fac896714b517cb941b45769a0480b9",
+      "sha256": "98da57be2f1e94d8db79f8967a35c2d2f2be3fe9624e34ad54f46d525cfcf3c1",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1230,8 +1230,8 @@
     },
     {
       "path": "docs/handoff/HANDOFF.md",
-      "bytes": 142214,
-      "sha256": "5bfe462acbea3575a102d098b40a4684391aec53cf417ccf7beea90cf3c780da",
+      "bytes": 142958,
+      "sha256": "45eca7002204143562f115e7c84271575886d3bdcdec7b0228e6610b0b241f7e",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1240,8 +1240,8 @@
     },
     {
       "path": "docs/handoff/IMPLEMENTATION_PLAN.md",
-      "bytes": 274814,
-      "sha256": "7cb5eaa8da3175a7d9fb85a14c0eaf4586515fec5ce61e773762427b51fa4dd4",
+      "bytes": 279578,
+      "sha256": "1fcb2aeea6cf5eca6911e44948f3c8024685fb21e419b5a9394056a7cd7a4fb6",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1261,7 +1261,7 @@
     {
       "path": "docs/handoff/README.md",
       "bytes": 3890,
-      "sha256": "ee914f8142673ecea46babcd2c11f8c5cb28cc4c08686935fe8c1991609524a9",
+      "sha256": "293512b7d0cf65928187a67111ca73cf5151e7dc413f645810d84b8f876b1cff",
       "mimeTypes": [
         "text/markdown",
         "text/plain",
@@ -1281,7 +1281,7 @@
     {
       "path": "docs/handoff/facts.json",
       "bytes": 6412,
-      "sha256": "8d91fb7669e0e298a19609c7f2983c064df23fda709001e9d3607c64b9f9988a",
+      "sha256": "15b23b6f1ba23c7d6f22f30bea80723f3237b0e0c0c8ad27d2b08e3db789b558",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -1300,8 +1300,8 @@
     },
     {
       "path": "docs/handoff/implementation-plan.json",
-      "bytes": 144327,
-      "sha256": "81044e2d2b0f3e972e90b681c3241440439ce7f8e3d6c8db593507b9baced9d0",
+      "bytes": 146612,
+      "sha256": "c1b1c85e26afca6da0a272cfc5818d1af98d5a53253fe7b403851d73c6e8cf7a",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -2158,8 +2158,8 @@
     },
     {
       "path": "qa/revision-2.0.3-publication-audit.json",
-      "bytes": 2653,
-      "sha256": "a99a499aeb58f3be2a4f4ac5860276cc88ee035843b4907fd3bcbe1dcccc3245",
+      "bytes": 2789,
+      "sha256": "1020bd6bb066de7830b7fc487bb16d8c71706fb555b2ddc7bf714b2f2c9d2318",
       "mimeTypes": [
         "application/json",
         "application/geo+json",
@@ -2700,8 +2700,8 @@
     },
     {
       "path": "tools/handoff/handoff_data.py",
-      "bytes": 56725,
-      "sha256": "7f1fe2475b2eac516802fcb6310a3ec07efea1df25074e6cebdf5f7786713331",
+      "bytes": 56835,
+      "sha256": "c6f113d7ebb22e384c82dd4d71fb1575dc883a07128de91b51be5010364e755e",
       "mimeTypes": [
         "text/plain",
         "application/octet-stream"
@@ -2709,8 +2709,8 @@
     },
     {
       "path": "tools/handoff/plan_data.py",
-      "bytes": 98155,
-      "sha256": "b893fbaccce36579084e113faac126a761f12da3c9bfc66eaf280bfca1acaba3",
+      "bytes": 100272,
+      "sha256": "f44adfa2cf63fcbb6d217db0aad3e0fcd7ff578a793dae1184267bb6fceb7e55",
       "mimeTypes": [
         "text/plain",
         "application/octet-stream"
@@ -4374,7 +4374,7 @@
         "the vacant-land rate is described as a step counted from consecutive notices as vacant land, restarted by a full transfer, not as years actually vacant (Department of Local Administration procedure 2569, item 12.2); calculator label changed to match; CSV column vacancyYears renamed vacancyStepYears",
         "farm exemption order (highest-value parcel first) is now sourced to item 10.1 (2) of the same procedure instead of an assumption; the one-parcel calculator still shares the tax by value and says so",
         "owner row of the parcel card showed HTML as text for 10,858 parcels (owner not found in the 2563 list: 5,767; owner confirmed by house number: 5,091); fixed, with two new cases and a rawMarkup check in qa/browser/run_matrix.py",
-        "developer handoff 1.1: owner decisions D-09, D-12, D-13 and D-14 of 22 Oct 2026, corrected statements and regenerated documents",
+        "developer handoff 1.1: owner decisions D-09, D-12, D-13 and D-14 of 22 Oct 2026 and D-20 of 24 Dec 2026 (publish 2.0.3), corrected statements and regenerated documents",
         "no tax figure or map record changed; qa/expected-figures.json unchanged; cache keys app.js 2.0.3, tax-calculator.js 1.9, tax-engine.js 2.0.1"
       ]
     }

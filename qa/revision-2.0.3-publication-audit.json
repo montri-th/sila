@@ -1,6 +1,6 @@
 {
  "schema": "sila-publication-audit/4",
- "checkedAtUtc": "2026-12-24T12:38:05+00:00",
+ "checkedAtUtc": "2026-12-24T12:43:12+00:00",
  "selection": {
   "since": "origin/main",
   "all": false,
@@ -87,6 +87,10 @@
   "build-manifest.json": [
    "eleven_digit_house_code: digits-inside-a-hash",
    "eleven_digit_house_code: thb-amount-in-manifest",
+   "thirteen_digit_number: digits-inside-a-hash"
+  ],
+  "docs/handoff/README.md": [
+   "eleven_digit_house_code: digits-inside-a-hash",
    "thirteen_digit_number: digits-inside-a-hash"
   ]
  },

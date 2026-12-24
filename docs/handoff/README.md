@@ -18,12 +18,12 @@
 |---|---|---|
 | [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | brief ระดับไซต์ (ไทย) + JSON | `79a6756c28f6085aa3a779abbd26981fe60b4f70d17d4b6ca473c9292fae0a07` |
 | [product-brief.json](product-brief.json) | brief สำหรับเครื่อง | `cd8abf1d6cd5294b7e87ea62546229d9db72c98218cfab239650ecb5252085d4` |
-| [HANDOFF.md](HANDOFF.md) | สถานะ สถาปัตยกรรม สัญญาข้อมูล การตรวจ release | `5bfe462acbea3575a102d098b40a4684391aec53cf417ccf7beea90cf3c780da` |
+| [HANDOFF.md](HANDOFF.md) | สถานะ สถาปัตยกรรม สัญญาข้อมูล การตรวจ release | `45eca7002204143562f115e7c84271575886d3bdcdec7b0228e6610b0b241f7e` |
 | [handoff.json](handoff.json) | handoff สำหรับเครื่อง | `3ae3c485dfd589d05887ec78d42f4fcadd3ed261e7a2b7199d0451d2f176c20b` |
-| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | แผนลงมือ งาน เกณฑ์ผ่าน คำตัดสิน พรอมป์ | `7cb5eaa8da3175a7d9fb85a14c0eaf4586515fec5ce61e773762427b51fa4dd4` |
-| [implementation-plan.json](implementation-plan.json) | แผนสำหรับเครื่อง | `81044e2d2b0f3e972e90b681c3241440439ce7f8e3d6c8db593507b9baced9d0` |
+| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | แผนลงมือ งาน เกณฑ์ผ่าน คำตัดสิน พรอมป์ | `1fcb2aeea6cf5eca6911e44948f3c8024685fb21e419b5a9394056a7cd7a4fb6` |
+| [implementation-plan.json](implementation-plan.json) | แผนสำหรับเครื่อง | `c1b1c85e26afca6da0a272cfc5818d1af98d5a53253fe7b403851d73c6e8cf7a` |
 | [SOURCES.md](SOURCES.md) | ลำดับอำนาจและ SHA-256 ของสัญญา | `5a27353d8fbde7d8e7567b9ab41995fe3d08c59d08dbd771482ab7427cd4e91c` |
-| [CHANGELOG.md](CHANGELOG.md) | บันทึกการเปลี่ยนแปลงของชุดนี้ | `861baefa76b4bcfc421e349e4580651f915aed2d4709787b844e251c95e86372` |
+| [CHANGELOG.md](CHANGELOG.md) | บันทึกการเปลี่ยนแปลงของชุดนี้ | `bf59f7c38bc2bac4b4ea54001def4a6e1b9576158b1aa9990fa360186e617c11` |
 
 FACTS.md และ facts.json เป็นภาพ ณ เวลาที่ build (ขนาดไฟล์ จำนวนบรรทัด cache key) จึงไม่มี hash ในตารางนี้
 

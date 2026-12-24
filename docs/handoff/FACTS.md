@@ -1,6 +1,6 @@
 # ข้อเท็จจริงจาก repository ณ เวลาที่ build
 
-> ภาพ snapshot · commit `47fe18a` + การแก้ที่ยังไม่ commit · 2026-12-24T12:38:07+00:00 · ไฟล์ที่ track 451 ไฟล์ · `--check` ไม่เทียบไฟล์นี้แบบไบต์
+> ภาพ snapshot · commit `137010a` + การแก้ที่ยังไม่ commit · 2026-12-24T12:43:13+00:00 · ไฟล์ที่ track 451 ไฟล์ · `--check` ไม่เทียบไฟล์นี้แบบไบต์
 
 | ไฟล์ JS | ไบต์ | บรรทัด | Global |
 |---|---|---|---|
@@ -80,8 +80,8 @@
 ```json
 {
  "schema": "sila-handoff-facts/1",
- "observedAtUtc": "2026-12-24T12:38:07+00:00",
- "observedCommit": "47fe18a613f6af1c07a77c6d74f69ba8f6f46670",
+ "observedAtUtc": "2026-12-24T12:43:13+00:00",
+ "observedCommit": "137010af00f002d1b14151754d49b69ed339f06d",
  "workingTreeDirty": true,
  "trackedFiles": 451,
  "modules": [

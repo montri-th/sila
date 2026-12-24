@@ -137,6 +137,14 @@ DECISIONS = [
      "recommendation": "เอา URL ออก: คนทั่วไปและเจ้าหน้าที่เทศบาลเปิดรายการเหล่านี้ไม่ได้อยู่แล้ว ลิงก์จึงไม่ช่วยผู้ใช้ แต่ถ้าวันหนึ่งสิทธิ์ใน Drive เปลี่ยน ลิงก์บนเว็บสาธารณะจะพาไปถึงข้อมูลดิบ",
      "blocks": ["S-05"], "decision": "", "ownerWords": "", "quoteLabel": "", "decidedBy": "", "decidedAt": "", "delegatedToAuthor": False, "rejectedAlternatives": [], "meaning": "",
      "openRisk": "สิทธิ์ใน Drive เปลี่ยนได้โดยไม่มีใครเห็นจาก repository นี้", "source": "P-17"},
+    {"id": "D-20", "status": "decided", "question": "เผยแพร่รุ่น 2.0.3 (แก้ข้อความภาษีปี 2570 ตามเอกสารราชการ และช่องเจ้าของในการ์ดแปลง) อย่างไร",
+     "options": ["push branch เปิด pull request แล้วให้เจ้าของ merge เองตาม GIT-01", "push branch เปิด pull request แล้ว merge เข้า main เพื่อเผยแพร่ทันที", "ยังไม่เผยแพร่"],
+     "recommendation": "push branch แล้วเปิด pull request", "blocks": [],
+     "decision": "เจ้าของอนุมัติให้ push branch fix/tax-year-2570-facts เปิด pull request แล้ว merge เข้า main เพื่อเผยแพร่รุ่น 2.0.3 หลังการตรวจทั้งหมดผ่าน การอนุมัตินี้ใช้กับรุ่นนี้เท่านั้น งานถัดไปเจ้าของยังเป็นผู้ merge ตาม GIT-01",
+     "ownerWords": "ทำเลยแล้ว publish", "quoteLabel": "VERBATIM", "decidedBy": "เจ้าของงาน", "decidedAt": "2026-12-24", "delegatedToAuthor": False,
+     "rejectedAlternatives": ["ให้เจ้าของ merge เอง (ค่าเริ่มต้นตาม GIT-01)", "ยังไม่เผยแพร่"],
+     "meaning": "commit รุ่น 2.0.3 บน main และ build-manifest.json รุ่น 2.0.3 ซึ่งรวมบันทึกคำตัดสินของ pull request #1",
+     "openRisk": "ไม่ครอบคลุมการเผยแพร่ข้อมูลชนิดใหม่ (SAFE-02) หรือการเปลี่ยนวิธีคิดภาษี (DATA-04)", "source": "บทสนทนางาน 2026-12-24 19:42 น. หลังแจ้ง repository, branch และรายการไฟล์"},
 ]
 
 PHASES = [
