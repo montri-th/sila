@@ -1,6 +1,6 @@
 # แหล่งอ้างอิงและสัญญาที่ล็อก
 
-> ฉบับ 1 · 2026-10-21 · ไซต์ revision 2.0.2 (ฐาน 2.0.1 commit `4b32208`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ
+> ฉบับ 1.1 · 2026-12-24 · ไซต์ revision 2.0.3 (ฐาน 2.0.2 commit `74e41ec`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ
 
 ## ลำดับอำนาจ
 
@@ -22,8 +22,8 @@
 
 | ไฟล์ | SHA-256 | กำกับ |
 |---|---|---|
-| reference/tax-map-method.md | `f82c48be28e92e249dc62f477613c589885feffe2b371e6977a89d87766734b8` | tax method, baseline rule, what is not published, requests to the municipality |
-| reference/tax-calculator-rules.md | `9228ade4763009f3c872e6953e575e149c405b05a5230c3ee6c4be177d047f3e` | one-parcel calculator rules and legal sources |
+| reference/tax-map-method.md | `4b850a4f0c47b2a4a7e9ebf46f555c13b9e3842be5337b10139d9b8d8ea004a9` | tax method, baseline rule, what is not published, requests to the municipality |
+| reference/tax-calculator-rules.md | `489dfa13c1082d057d2f4a51ce6c8886a3a9c580efc390b99dc9c143d3a7a6a8` | one-parcel calculator rules and legal sources |
 | reference/public-summary-contract.md | `01d7fc428db576068c1791897bfddfee817b4ed21734133fe6911b7339db87fb` | municipality-level summaries and the public versus officer boundary |
 | reference/public-summary-contract.json | `6688ed1f0b9b3f4626be458740186694babd5f4ef9ea5832c01f4e86b180d7f4` | machine form of the public summary contract |
 | reference/drilldown-contract.json | `b047aab284098a220291551b212a7efd64d1c8f4cb9f59a3444d816fc9aa22da` | scope drilldown behaviour (municipality, village or election, record) |

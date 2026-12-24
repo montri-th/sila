@@ -1,6 +1,6 @@
 # แผนลงมือ: ศิลาสำหรับนักพัฒนาและ AI coding agent
 
-> ฉบับ 1 · 2026-10-21 · ไซต์ revision 2.0.2 (ฐาน 2.0.1 commit `4b32208`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ · วันประมาณทั้งหมดเป็น Hypothesis
+> ฉบับ 1.1 · 2026-12-24 · ไซต์ revision 2.0.3 (ฐาน 2.0.2 commit `74e41ec`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ · วันประมาณทั้งหมดเป็น Hypothesis
 
 ## หลักการทำงาน
 
@@ -46,18 +46,15 @@ gantt
 | F-32 | บันทึกผลอนุมัติไอคอน 11 ตัว หรือเปลี่ยนตามที่เจ้าของเลือก | D-08 | S-00 |
 | F-33 | ซ่อนลิงก์ Street View ที่ไม่มีภาพ ด้วยไฟล์ตรวจล่วงหน้า | D-10 | S-00 |
 | F-34 | รีเฟรชข้อมูลภาษีด้วย ภ.ด.ส.3 ปีปัจจุบัน โดยรหัสเจ้าของคงเดิม | DR-01 | S-00 |
-| F-35 | เปลี่ยนแผนที่ดาวเทียมตามใบอนุญาตที่เจ้าของเลือก | D-14 | S-00 |
-| X-50 | ออกแบบเส้นทางสู่ระบบจริง: เข้าสู่ระบบเจ้าหน้าที่ สิทธิ์ตามบทบาท และบันทึกการเข้าถึง | D-12 | R-12, V-20 |
-| X-51 | แยกมุมมองสาธารณะกับมุมมองเจ้าหน้าที่ตามแบบที่อนุมัติ | D-12 | X-50 |
 
 ## เกณฑ์ผ่านแต่ละระยะ
 
 | Gate | ระยะ | ต้องเสร็จ | ไม่ต้องรอให้เสร็จ | เกณฑ์ | ผู้รับรอง |
 |---|---|---|---|---|---|
-| G0 | phase-0 | S-00, S-03 | S-01, S-02, S-04, S-05, S-06 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; compare_shots.py reports 0 changes when a folder is compared with itself | developer runs the checks; owner reviews the S-00 pull request |
-| G1 | phase-1 | R-10, R-11, R-12, V-20 | R-13, V-21 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; screenshot comparison against main: 0 non-terrain images over threshold; app.js at most 1,200 lines; no new window globals except SilaApp; a performance receipt exists for the throttled phone profile | owner, after looking at the live site on a phone and a desktop |
+| G0 | phase-0 | S-00, S-03 | S-01, S-02, S-04, S-05, S-06 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; compare_shots.py reports 0 changes when a folder is compared with itself | developer runs the checks; owner reviews the S-00 pull request |
+| G1 | phase-1 | R-10, R-11, R-12, V-20 | R-13, V-21 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; screenshot comparison against main: 0 non-terrain images over threshold; app.js at most 1,200 lines; no new window globals except SilaApp; a performance receipt exists for the throttled phone profile | owner, after looking at the live site on a phone and a desktop |
 | G2 | phase-2 | — | F-30, F-31, F-32, F-33, F-34, F-35 | the task's owner decision is recorded with VERBATIM words and a date; public risk content has a human review receipt in qa/ (SAFE-01); publication audit passes; baseline criteria still hold | owner, per task |
-| G3 | phase-3 | X-50, X-51 | — | owner-approved design for officer access; role-based access and access logging tested; privacy review of every per-parcel and per-owner view; public site keeps aggregates only, if D-12 chose that | owner |
+| G3 | phase-3 | X-50 | — | owner-reviewed design of the production path: the CityChat port package, decisions recorded 2026-10-22 (D-12); officer login, roles and access logs are built and tested in CityChat, outside this repository; this public prototype keeps its per-parcel layers by owner decision D-12 | owner |
 
 ## งานทั้งหมด
 
@@ -81,9 +78,8 @@ gantt
 | F-32 | บันทึกผลอนุมัติไอคอน 11 ตัว หรือเปลี่ยนตามที่เจ้าของเลือก | phase-2 | low | 0.5 | S-00 | P-07 | D-08 | blocked |
 | F-33 | ซ่อนลิงก์ Street View ที่ไม่มีภาพ ด้วยไฟล์ตรวจล่วงหน้า | phase-2 | medium | 1 | S-00 | P-08 | D-10 | blocked |
 | F-34 | รีเฟรชข้อมูลภาษีด้วย ภ.ด.ส.3 ปีปัจจุบัน โดยรหัสเจ้าของคงเดิม | phase-2 | high | 2 | S-00 | P-09, P-10 | D-11 | blocked |
-| F-35 | เปลี่ยนแผนที่ดาวเทียมตามใบอนุญาตที่เจ้าของเลือก | phase-2 | medium | 1 | S-00 | P-11 | D-14 | blocked |
-| X-50 | ออกแบบเส้นทางสู่ระบบจริง: เข้าสู่ระบบเจ้าหน้าที่ สิทธิ์ตามบทบาท และบันทึกการเข้าถึง | phase-3 | medium | 3 | R-12, V-20 | P-12, P-14 | D-12 | blocked |
-| X-51 | แยกมุมมองสาธารณะกับมุมมองเจ้าหน้าที่ตามแบบที่อนุมัติ | phase-3 | medium | 10 | X-50 | P-12, P-14 | D-12 | blocked |
+| F-35 | บันทึกคำตัดสิน D-14 ในสัญญาแผนที่ดาวเทียม (คงภาพ Google แบบเดิม) | phase-2 | medium | 0.5 | S-00 | P-11 | D-14 | todo |
+| X-50 | ออกแบบเส้นทางสู่ระบบจริง: เข้าสู่ระบบเจ้าหน้าที่ สิทธิ์ตามบทบาท และบันทึกการเข้าถึง | phase-3 | medium | 3 | — | P-12, P-14 | D-12 | done |
 
 ## วิธีใช้กับ vibe coding
 
@@ -106,17 +102,18 @@ gantt
 | D-06 | open | เผยแพร่ชั้นที่ลุ่มปิดล้อม (417 แอ่งจาก FABDEM) บนเว็บสาธารณะหรือไม่ | เผยแพร่หลังดูภาพ พร้อมข้อความกำกับและบันทึกการตรวจ / เก็บไว้ใช้ภายใน (มุมมองเจ้าหน้าที่เมื่อมีระบบเข้าสู่ระบบ) / ไม่ใช้ | ดูร่างก่อน (สร้างใหม่ได้ด้วย tools/flood/) ถ้าเผยแพร่ ให้คงข้อความในคำอธิบายสีว่า 'บอกว่าน้ำขังได้ตรงไหน ไม่ใช่การพยากรณ์น้ำท่วม' และบันทึกการตรวจไว้ใน qa/ | F-30 |
 | D-07 | open | เผยแพร่ภาพจำลองระดับน้ำ 10–50 ซม. รายจุดจากรายงานศึกษาหรือไม่ | เผยแพร่รายจุดพร้อมวิธีและข้อจำกัดของรายงาน / เก็บไว้ในรายงานศึกษาเท่านั้น | เก็บไว้ในรายงานก่อน จนกว่าจะมีตำแหน่งที่ตรวจในพื้นที่ของจุดตัวแทน (DR-05) | F-31 |
 | D-08 | open | อนุมัติไอคอนใหม่ 11 ตัวของรุ่น 2.0 หรือไม่ | อนุมัติทั้งหมด / อนุมัติบางตัวและเปลี่ยนที่เหลือ / เปลี่ยนทั้งหมด | ดูบนเว็บจริงทั้งพื้นสว่างและมืด แล้วอนุมัติหรือระบุตัวที่ต้องการแทน | F-32 |
-| D-09 | open | ใบอนุญาต amCharts: ใช้แบบฟรีที่ต้องคงโลโก้ ซื้อแบบเชิงพาณิชย์ หรือเปลี่ยนเป็นกราฟของเราเอง | ใช้แบบฟรีและคงโลโก้ / ซื้อใบอนุญาตเชิงพาณิชย์ / เปลี่ยนเป็นกราฟ SVG ของเราเอง | ใช้แบบฟรีสำหรับต้นแบบ และตัดสินก่อนนำไปใช้เชิงพาณิชย์ | — |
+| D-09 | decided | ใบอนุญาต amCharts: ใช้แบบฟรีที่ต้องคงโลโก้ ซื้อแบบเชิงพาณิชย์ หรือเปลี่ยนเป็นกราฟของเราเอง | ใช้แบบฟรีและคงโลโก้ / ซื้อใบอนุญาตเชิงพาณิชย์ / เปลี่ยนเป็นกราฟ SVG ของเราเอง | ใช้แบบฟรีสำหรับต้นแบบ และตัดสินก่อนนำไปใช้เชิงพาณิชย์ | — |
 | D-10 | open | ตรวจล่วงหน้าว่าตรงไหนมีภาพ Street View ด้วยคีย์ Google Maps หรือไม่ | รัน tools/streetview-coverage.py หนึ่งครั้งโดยใส่คีย์ในตัวแปรสภาพแวดล้อม / ปล่อยให้ไม่รู้ต่อไป (พฤติกรรมปัจจุบัน) | รันหนึ่งครั้ง เครื่องมือขอเฉพาะข้อมูลว่ามีภาพหรือไม่ ไม่ดึงภาพ ตรวจเงื่อนไขล่าสุดของ Google ก่อนรัน | F-33 |
 | D-11 | decided | เก็บ pipeline ข้อมูลและตารางรหัสเจ้าของพร้อม salt ไว้ที่ใด | โฟลเดอร์ Google Drive ที่จำกัดสิทธิ์ (เจ้าของคนเดียว) / Git repository ส่วนตัว / เครื่องคอมพิวเตอร์ของเจ้าของงาน | ที่ที่เจ้าของเท่านั้นเข้าได้ ไม่ใช่ repository สาธารณะนี้ และเขียนไว้ว่าใครมีสิทธิ์รีเฟรชข้อมูล | F-34 |
-| D-12 | open | เส้นทางสู่ระบบจริง: คงเว็บสาธารณะแบบนี้ หรือย้ายข้อมูลรายแปลงและรายเจ้าของไปหลังการเข้าสู่ระบบของเจ้าหน้าที่ | คงต้นแบบสาธารณะแบบนี้ / สาธารณะเห็นยอดรวม เจ้าหน้าที่เข้าสู่ระบบเพื่อดูรายแปลงและรายเจ้าของ (สิทธิ์ตามบทบาท และบันทึกการเข้าถึง) / เว็บสำหรับเจ้าหน้าที่เท่านั้น | สาธารณะเห็นยอดรวม เจ้าหน้าที่เข้าสู่ระบบ ก่อนขยายการใช้ ตาม CityChat Product Brief v4 Appendix C | X-50, X-51 |
-| D-13 | open | งานภาษีอยู่ใต้ป้ายผลิตภัณฑ์ใด | คงชื่อ 'CityChat · CityMETER for Organization' / ระบุเป็น Land/property tools บนฐาน CityMETER / เจ้าของแก้ MBB section 5.1 หรือ CityChat Product Brief | ให้เจ้าของตัดสิน ระหว่างนี้เรียกไซต์ว่า 'แผนที่งานเจ้าหน้าที่' และไม่นำการประมาณการภาษีไปพูดเป็นความสามารถของ CityChat ในงานอื่น | — |
-| D-14 | open | แผนที่ดาวเทียม: ใช้ URL tile ของ Google ที่สืบทอดจาก CityChat ต่อ หรือเปลี่ยนเป็นแหล่งที่มีใบอนุญาตชัดเจน | ใช้ต่อ (ยังไม่ยืนยันใบอนุญาต) / ตั้งค่าเริ่มต้นเป็นภาพ EOX ปี 2016 ที่มีอยู่แล้ว (CC BY 4.0 ละเอียดน้อยกว่า) / ผู้ให้บริการที่มีใบอนุญาตผ่าน backend ของระบบจริง (ไม่มีคีย์ในหน้าเว็บ) | ตั้งค่าเริ่มต้นเป็นภาพ EOX ตอนนี้ แล้ววางแผนผู้ให้บริการที่มีใบอนุญาตพร้อมเส้นทางสู่ระบบจริง | F-35 |
+| D-12 | decided | เส้นทางสู่ระบบจริง: คงเว็บสาธารณะแบบนี้ หรือย้ายข้อมูลรายแปลงและรายเจ้าของไปหลังการเข้าสู่ระบบของเจ้าหน้าที่ | คงต้นแบบสาธารณะแบบนี้ / สาธารณะเห็นยอดรวม เจ้าหน้าที่เข้าสู่ระบบเพื่อดูรายแปลงและรายเจ้าของ (สิทธิ์ตามบทบาท และบันทึกการเข้าถึง) / เว็บสำหรับเจ้าหน้าที่เท่านั้น | สาธารณะเห็นยอดรวม เจ้าหน้าที่เข้าสู่ระบบ ก่อนขยายการใช้ ตาม CityChat Product Brief v4 Appendix C | X-50 |
+| D-13 | decided | งานภาษีอยู่ใต้ป้ายผลิตภัณฑ์ใด | คงชื่อ 'CityChat · CityMETER for Organization' / ระบุเป็น Land/property tools บนฐาน CityMETER / เจ้าของแก้ MBB section 5.1 หรือ CityChat Product Brief | ให้เจ้าของตัดสิน ระหว่างนี้เรียกไซต์ว่า 'แผนที่งานเจ้าหน้าที่' และไม่นำการประมาณการภาษีไปพูดเป็นความสามารถของ CityChat ในงานอื่น | — |
+| D-14 | decided | แผนที่ดาวเทียม: ใช้ URL tile ของ Google ที่สืบทอดจาก CityChat ต่อ หรือเปลี่ยนเป็นแหล่งที่มีใบอนุญาตชัดเจน | ใช้ต่อ (ยังไม่ยืนยันใบอนุญาต) / ตั้งค่าเริ่มต้นเป็นภาพ EOX ปี 2016 ที่มีอยู่แล้ว (CC BY 4.0 ละเอียดน้อยกว่า) / ผู้ให้บริการที่มีใบอนุญาตผ่าน backend ของระบบจริง (ไม่มีคีย์ในหน้าเว็บ) | ตั้งค่าเริ่มต้นเป็นภาพ EOX ตอนนี้ แล้ววางแผนผู้ให้บริการที่มีใบอนุญาตพร้อมเส้นทางสู่ระบบจริง | F-35 |
 | D-15 | open | เปิด GitHub Actions ตรวจ pull request หรือไม่ | เปิด: ตรวจอย่างเดียว ไม่ deploy ไม่มี secret / ไม่เปิด | เปิด | S-01 |
 | D-16 | open | ยืนยันสถานะ Master Brand Brief v0.5.3 | อนุมัติแล้ว: บันทึกการอนุมัติใน section 0.3 / ใช้เป็นแนวทางฉบับร่างเท่านั้น | บันทึกการอนุมัติ เพื่อให้ลำดับอำนาจมีหลักฐานในเอกสาร | — |
 | D-17 | decided | เผยแพร่ชุดส่งต่องานรุ่น 2.0.2 ขึ้น montri-th/sila อย่างไร | push ขึ้น main ตรง แล้วตรวจ Pages และไฟล์ทุกไฟล์กับ manifest / push ไป branch แล้วเปิด pull request ให้เจ้าของตรวจและ merge (ตาม GIT-01) / ยังไม่เผยแพร่ | pull request: เป็นข้อความสาธารณะชุดแรกของแพ็กเกจ เจ้าของได้ดู diff ก่อนขึ้นเว็บ และตรงกับ GIT-01 ที่แพ็กเกจนี้วางไว้ให้ทุกงานถัดไป | — |
 | D-18 | open | รหัสระเบียนภายในของบัญชีภาษีหนึ่งรหัสยังอยู่ในประวัติ git สาธารณะ (commit ก่อน 2.0.2) จะทำอย่างไร | คงประวัติไว้ตาม GIT-01: เป็นรหัสภายในหนึ่งรหัส ไม่มีชื่อ เลขบัตร หรือที่อยู่ / เขียนประวัติใหม่: ต้องยกเว้น GIT-01 ชั่วคราว ทุกสำเนาต้อง clone ใหม่ และ GitHub อาจยังเก็บสำเนาเก่าไว้ | คงประวัติไว้ และไม่ใส่รหัสภายในในไฟล์สาธารณะอีก (การตรวจข้อมูลส่วนบุคคลจับแล้ว) | — |
 | D-19 | open | ลิงก์ Google Drive ของข้อมูลดิบในไฟล์สาธารณะ (19 รายการ) จะคงไว้หรือเอาออก | คงไว้ แล้วตรวจสิทธิ์ทุกครั้งที่ release แก้ลิงก์ / เอา URL ออกจากไฟล์สาธารณะ เหลือชื่อแหล่งและวันที่ส่ง | เอา URL ออก: คนทั่วไปและเจ้าหน้าที่เทศบาลเปิดรายการเหล่านี้ไม่ได้อยู่แล้ว ลิงก์จึงไม่ช่วยผู้ใช้ แต่ถ้าวันหนึ่งสิทธิ์ใน Drive เปลี่ยน ลิงก์บนเว็บสาธารณะจะพาไปถึงข้อมูลดิบ | S-05 |
+| D-20 | decided | เผยแพร่รุ่น 2.0.3 (แก้ข้อความภาษีปี 2570 ตามเอกสารราชการ และช่องเจ้าของในการ์ดแปลง) อย่างไร | push branch เปิด pull request แล้วให้เจ้าของ merge เองตาม GIT-01 / push branch เปิด pull request แล้ว merge เข้า main เพื่อเผยแพร่ทันที / ยังไม่เผยแพร่ | push branch แล้วเปิด pull request | — |
 
 ### บันทึกคำตัดสินที่มีแล้ว
 
@@ -127,7 +124,7 @@ gantt
 - สิ่งที่เปลี่ยน: คิดส่วนเพิ่มของแต่ละโฉนดเทียบกับยอดที่เรียกเก็บปี 2569 (ภ.ด.ส.7) ถ้าบัญชีเรียกเก็บต่ำกว่าภาษีตามกฎหมาย ส่วนต่างแยกเป็นรายการต้องตรวจ (ต่ำกว่า 100 บาทต่อโฉนดไม่นับ) ถ้าบัญชีสูงกว่า แสดงแยกโดยไม่หัก และอ่านจำนวนปีที่ทิ้งว่างย้อนจากอัตราที่เรียกเก็บ (0.6% หมายถึงทิ้งว่าง 4–6 ปี เริ่มราว 2564–2566 และจะเป็น 0.9% ระหว่าง 2570–2572)
 - ผลในโค้ดหรือเอกสาร: tax-engine.js 2.0.0 (ฐานเปรียบเทียบ การจัดสรรให้ข้อเสนอ กลุ่ม rollBelow รายการ rollAbove และ vacancyFromRoll); reference/tax-map-method.md หัวข้อ 'รุ่น 2.0'
 - ทางเลือกที่ไม่ใช้: 2: ใช้ภาษีตามกฎหมายที่เครื่องคำนวณเป็นฐาน (รุ่น 1.9) เพราะทำให้ส่วนเพิ่มสูงเกินจริง เมืองไม่ได้เรียกเก็บแบบนั้น
-- ความเสี่ยงที่เหลือ: เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09)
+- ความเสี่ยงที่เหลือ: เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09) · อัตราที่ดินว่างบอกขั้นปีที่นับจากใบแจ้งประเมินของเจ้าของคนเดิม ไม่ใช่จำนวนปีที่ว่างจริง และเริ่มใหม่เมื่อโอนทั้งแปลง (แนวทางกรมส่งเสริมการปกครองท้องถิ่น ปี 2569 ข้อ 12.2 ตรวจ 2026-12-24) ข้อความบนไซต์รุ่น 2.0.3 แก้ตามนี้ วิธีคิดส่วนเพิ่มไม่เปลี่ยน
 - ที่มา: บทสนทนางาน 2026-10-20; reference/tax-map-method.md
 
 **D-02 · amCharts, คีย์ Google Maps สำหรับตรวจ Street View และข้อมูลน้ำท่วม (สามคำถาม 20 ต.ค. 2569)**
@@ -170,6 +167,16 @@ gantt
 - ความเสี่ยงที่เหลือ: ข้อ 1 รอข้อมูล (DR-01); ข้อ 12 รอ D-06; ข้อ 13 รอ D-10
 - ที่มา: บทสนทนางาน 2026-10-20 (สรุปโดยผู้เขียน ไม่ใช่ถ้อยคำของเจ้าของ)
 
+**D-09 · ใบอนุญาต amCharts: ใช้แบบฟรีที่ต้องคงโลโก้ ซื้อแบบเชิงพาณิชย์ หรือเปลี่ยนเป็นกราฟของเราเอง**
+
+- คำของเจ้าของ (VERBATIM): "ได้"
+- เมื่อ: 2026-10-22 · ผู้ตัดสิน: เจ้าของงาน · มอบให้ผู้เขียนเลือก: ไม่
+- สิ่งที่เปลี่ยน: ใช้ amCharts 5 แบบฟรีและคงโลโก้ amCharts (ทางเลือกแรก) ทั้งในต้นแบบนี้และในระบบจริงของ CityChat · ใบอนุญาตแบบฟรีใน vendor/amcharts5/LICENSE.md ให้ใช้ในงานเชิงพาณิชย์ได้ ถ้าไม่ซ่อนหรือแก้ลิงก์แบรนด์
+- ผลในโค้ดหรือเอกสาร: vendor/amcharts5 และ sila-charts.js คงเดิม โลโก้ amCharts ต้องเห็นในทุกกราฟ
+- ทางเลือกที่ไม่ใช้: ซื้อใบอนุญาตเชิงพาณิชย์: จำเป็นเฉพาะเมื่อจะเอาโลโก้ออก; เขียนกราฟ SVG เอง: งานมากกว่าแต่ได้ภาพเท่าเดิม
+- ความเสี่ยงที่เหลือ: ถ้าภายหลังต้องเอาโลโก้ออก ต้องซื้อใบอนุญาตเชิงพาณิชย์ ซึ่งเป็นคำตัดสินใหม่
+- ที่มา: คำตอบ 'ได้' ของเจ้าของต่อคำถามเรื่องใบอนุญาตภาพดาวเทียม amCharts และ FABDEM ในชุดส่งต่องานพอร์ตหน้าเจ้าหน้าที่เข้า CityChat (เอกสารภายใน) 2026-10-22 และคำตอบ 'ใช่' ให้บันทึกคำตัดสินนี้ใน repository นี้ วันเดียวกัน; vendor/amcharts5/LICENSE.md
+
 **D-11 · เก็บ pipeline ข้อมูลและตารางรหัสเจ้าของพร้อม salt ไว้ที่ใด**
 
 - คำของเจ้าของ (RECONSTRUCTED): ไม่มีถ้อยคำตรงในเอกสารนี้ (ดูที่มา)
@@ -180,6 +187,36 @@ gantt
 - ความเสี่ยงที่เหลือ: มีสำเนาเดียวบนเครื่องเดียว ถ้าหายรหัสเจ้าของจะไม่ต่อเนื่อง: ควรทำสำเนาสำรองแบบเข้ารหัส และไม่ sync โฟลเดอร์นี้ขึ้นบริการ cloud ที่แชร์
 - ที่มา: คำตอบในแบบถาม บทสนทนางาน 2026-10-21 (ถ้อยคำตรงระบุตำแหน่งที่เก็บ จึงอยู่ในบันทึกส่วนตัวของเจ้าของ ไม่เผยแพร่ใน repository สาธารณะ); P-10
 
+**D-12 · เส้นทางสู่ระบบจริง: คงเว็บสาธารณะแบบนี้ หรือย้ายข้อมูลรายแปลงและรายเจ้าของไปหลังการเข้าสู่ระบบของเจ้าหน้าที่**
+
+- คำของเจ้าของ (VERBATIM): "คงไว้"
+- เมื่อ: 2026-10-22 · ผู้ตัดสิน: เจ้าของงาน · มอบให้ผู้เขียนเลือก: ไม่
+- สิ่งที่เปลี่ยน: คงเว็บต้นแบบสาธารณะนี้ตามเดิม (ทางเลือกแรก) รวมข้อมูลภาษีรายแปลงที่เผยแพร่ตาม D-03 · ระบบสำหรับเจ้าหน้าที่ทำในระบบ CityChat ซึ่งข้อมูลภาษีรายแปลงเห็นได้เฉพาะเจ้าหน้าที่ ทม.ศิลา 1+4 คนที่เจ้าของระบุ พร้อมบันทึกการเข้าถึง
+- ผลในโค้ดหรือเอกสาร: งาน X-51 (เอาข้อมูลรายแปลงออกจากเว็บสาธารณะ) ออกจากแผน · งาน X-50 เสร็จ: แบบเส้นทางสู่ระบบจริงคือชุดส่งต่องานพอร์ตเข้า CityChat ซึ่งเจ้าของตรวจและตัดสินแล้ว และเก็บนอก repository สาธารณะนี้เพราะมีรายละเอียดของระบบจริง · ผู้เห็นข้อมูลภาษีในระบบจริงมาจากคำตอบ 'เจ้าหน้าที่ 1+4 คน' ของเจ้าของ (VERBATIM, 2026-10-22)
+- ทางเลือกที่ไม่ใช้: สาธารณะเห็นยอดรวม และย้ายข้อมูลรายแปลงไปหลังการเข้าสู่ระบบ (ข้อเสนอของผู้เขียน); เว็บสำหรับเจ้าหน้าที่เท่านั้น
+- ความเสี่ยงที่เหลือ: ข้อมูลรายแปลงบนเว็บสาธารณะอาจสืบกลับถึงเจ้าของได้ผ่านข้อมูลที่ดิน (Inference, P-12)
+- ที่มา: คำตอบของเจ้าของ 2026-10-22 ต่อคำถาม 'จะให้ปิดชั้นรายแปลงให้เหลือแค่ยอดรวม หรือคงไว้เป็นต้นแบบต่อ'; P-12, P-14
+
+**D-13 · งานภาษีอยู่ใต้ป้ายผลิตภัณฑ์ใด**
+
+- คำของเจ้าของ (VERBATIM): "แบ่ง 5 งาน ตาม V2.0.2 อยู่ใต้งานภาษี"
+- เมื่อ: 2026-10-22 · ผู้ตัดสิน: เจ้าของงาน · มอบให้ผู้เขียนเลือก: ไม่
+- สิ่งที่เปลี่ยน: คงชื่อ 'CityChat · CityMETER for Organization' และให้งานภาษีเป็นหนึ่งใน 5 งานแบบรุ่น 2.0.2 (ทางเลือกแรก) · เจ้าของสั่งให้บันทึกเรื่องนี้เป็น owner amendment ของ MBB v0.5.3 section 5.1 (ทางเลือกที่สาม)
+- ผลในโค้ดหรือเอกสาร: ไซต์คงชื่อและ 5 งานเดิม ไม่ต้องแก้โค้ด · ตัวเลขภาษียังเป็นการประมาณเพื่อวางแผน (DATA-04) และไม่อ้างเป็นความสามารถของ Landometer ทั้งเครือ (BRAND-01) · เมื่อถามว่าจะบันทึกเป็น owner amendment ใน MBB หรือไม่ เจ้าของตอบ 'บันทึกเลย' (VERBATIM, 2026-10-22)
+- ทางเลือกที่ไม่ใช้: ระบุเป็น Land/property tools บนฐาน CityMETER
+- ความเสี่ยงที่เหลือ: จนกว่า owner amendment จะอยู่ในไฟล์ MBB เอกสารสองฉบับยังเขียนไม่ตรงกัน (C-02 ใน PRODUCT_BRIEF)
+- ที่มา: คำตอบของเจ้าของ 2026-10-22 ต่อคำถาม 'งานภาษีอยู่ใต้ผลิตภัณฑ์ใด' ในชุดส่งต่องานพอร์ตเข้า CityChat; P-13
+
+**D-14 · แผนที่ดาวเทียม: ใช้ URL tile ของ Google ที่สืบทอดจาก CityChat ต่อ หรือเปลี่ยนเป็นแหล่งที่มีใบอนุญาตชัดเจน**
+
+- คำของเจ้าของ (VERBATIM): "เลือกวิธีเดิม"
+- เมื่อ: 2026-10-22 · ผู้ตัดสิน: เจ้าของงาน · มอบให้ผู้เขียนเลือก: ไม่
+- สิ่งที่เปลี่ยน: ใช้ต่อ (ทางเลือกแรก): คง URL tile ของ Google ที่สืบทอดจาก CityChat เป็นแผนที่ดาวเทียมค่าเริ่มต้น แบบเดียวกับ CityChat และ CityMETER ใบอนุญาตยังไม่ยืนยัน (licenseStatus not_verified) · เว็บนี้ทำแบบนี้อยู่แล้วตาม reference/satellite-basemap-contract.json: แสดง Google Maps เป็นแหล่งภาพ ไม่ cache tile และไม่สลับแหล่งภาพเอง เมื่อ Google โหลดไม่ได้ ผู้ใช้เลือกภาพ EOX ปี 2016 ที่ติดป้ายไว้ได้เอง · งาน F-35 บันทึกคำตัดสินนี้ในสัญญา
+- ผลในโค้ดหรือเอกสาร: เจ้าของตอบ 'เลือกวิธีเดิม' เมื่อถามว่าจะเปลี่ยนไปดึงภาพ Google ผ่าน Map Tiles API หรือไม่ (2026-10-22) ผู้เขียนตีความว่าใช้กับเว็บนี้ด้วย เพราะเว็บนี้ใช้ URL เดียวกันที่สืบทอดจาก CityChat (Inference) · ก่อนหน้านั้นวันเดียวกันเจ้าของตอบ 'ได้' ต่อข้อเสนอให้เลิกเรียก tile ของ Google โดยตรง คำตัดสินนี้แทนข้อนั้น
+- ทางเลือกที่ไม่ใช้: ภาพ EOX ปี 2016 เป็นค่าเริ่มต้น (คำแนะนำเดิม): คงเป็นภาพย้อนหลังที่ผู้ใช้เลือกเอง; ผู้ให้บริการที่มีใบอนุญาต เช่น Google Map Tiles API ผ่าน backend ของระบบจริง: เจ้าของเลือกวิธีเดิม; EOxCloudless 2025 เป็นค่าเริ่มต้น (ฉบับแรกของ pull request นี้): เจ้าของเลือกวิธีเดิม
+- ความเสี่ยงที่เหลือ: การดึง tile ของ Google ตรงไม่ผ่าน Map Tiles API จึงน่าจะอยู่นอกเงื่อนไขของ Google (Inference) Google ปิดหรือจำกัดได้ทุกเมื่อ · ห้ามเรียกว่ามีใบอนุญาต ห้าม cache หรือดาวน์โหลด tile
+- ที่มา: คำตอบของเจ้าของ 2026-10-22 06:37 (+07) ในบทสนทนางานพอร์ตเข้า CityChat; landometer.com/v3/citymeter ใช้ mt1.google.com/vt/lyrs=y เช่นกัน (ตรวจ 2026-10-22); reference/satellite-basemap-contract.json (stateRules.fallback)
+
 **D-17 · เผยแพร่ชุดส่งต่องานรุ่น 2.0.2 ขึ้น montri-th/sila อย่างไร**
 
 - คำของเจ้าของ (RECONSTRUCTED): ไม่มีถ้อยคำตรงในเอกสารนี้ (ดูที่มา)
@@ -189,6 +226,16 @@ gantt
 - ทางเลือกที่ไม่ใช้: เปิด pull request ให้เจ้าของตรวจก่อน merge (ข้อเสนอของผู้เขียน); ยังไม่เผยแพร่
 - ความเสี่ยงที่เหลือ: ไฟล์ทุกไฟล์ใน main เผยแพร่ทันทีและอยู่ในประวัติ git ถาวร ถ้าตรวจไฟล์บนเว็บไม่ผ่าน ต้องแก้ด้วย commit ใหม่ (GIT-01)
 - ที่มา: คำตอบในแบบถาม บทสนทนางาน 2026-10-21 หลังผลตรวจอิสระรอบที่สอง (ครั้งแรกเจ้าของเลือก 'ไม่มีความชอบ' และเนื้อหาเปลี่ยนหลังจากนั้น)
+
+**D-20 · เผยแพร่รุ่น 2.0.3 (แก้ข้อความภาษีปี 2570 ตามเอกสารราชการ และช่องเจ้าของในการ์ดแปลง) อย่างไร**
+
+- คำของเจ้าของ (VERBATIM): "ทำเลยแล้ว publish"
+- เมื่อ: 2026-12-24 · ผู้ตัดสิน: เจ้าของงาน · มอบให้ผู้เขียนเลือก: ไม่
+- สิ่งที่เปลี่ยน: เจ้าของอนุมัติให้ push branch fix/tax-year-2570-facts เปิด pull request แล้ว merge เข้า main เพื่อเผยแพร่รุ่น 2.0.3 หลังการตรวจทั้งหมดผ่าน การอนุมัตินี้ใช้กับรุ่นนี้เท่านั้น งานถัดไปเจ้าของยังเป็นผู้ merge ตาม GIT-01
+- ผลในโค้ดหรือเอกสาร: commit รุ่น 2.0.3 บน main และ build-manifest.json รุ่น 2.0.3 ซึ่งรวมบันทึกคำตัดสินของ pull request #1
+- ทางเลือกที่ไม่ใช้: ให้เจ้าของ merge เอง (ค่าเริ่มต้นตาม GIT-01); ยังไม่เผยแพร่
+- ความเสี่ยงที่เหลือ: ไม่ครอบคลุมการเผยแพร่ข้อมูลชนิดใหม่ (SAFE-02) หรือการเปลี่ยนวิธีคิดภาษี (DATA-04)
+- ที่มา: บทสนทนางาน 2026-12-24 19:42 น. หลังแจ้ง repository, branch และรายการไฟล์
 
 ## ปัญหาที่งานในแผนแก้
 
@@ -238,7 +285,7 @@ Set up and prove the baseline is green before changing code
 เกณฑ์รับงาน
 
 - sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current
-- run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows
+- run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows
 - run_a11y.py: 34 views all ready, 0 violations
 - run_overflow.py: 0 bad runs of 112
 - publication-audit.py: pass with nothing in notScanned
@@ -1125,27 +1172,29 @@ python3 tools/handoff/build_handoff.py --check
 Task F-34 (after the DR-01 exports arrive; D-11 decided that the private archive stays on the owner's computer). Working only where the owner keeps that archive, run the private pipeline on the current-year PDS 3/4/7 exports with the existing owner-code codebook, audit the outputs with tools/publication-audit.py before they enter the repository, then update data/parcel-tax.json, qa/expected-figures.json and the figures quoted in README.md and reference/tax-map-method.md with the new as-of date. Never commit raw exports, link tables, the codebook or the salt. Follow every rule in AGENTS.md (PRIV, SAFE, DATA, LDS, KEY, GIT, REL, BRAND, LIC, CLAIM). Work on a new branch, keep the change to this task only, run the verify commands listed for this task in docs/handoff/implementation-plan.json, paste their summaries into the pull request, and update this task's status in tools/handoff/plan_data.py, then rebuild with python3 tools/handoff/build_handoff.py.
 ```
 
-### F-35 · เปลี่ยนแผนที่ดาวเทียมตามใบอนุญาตที่เจ้าของเลือก
+### F-35 · บันทึกคำตัดสิน D-14 ในสัญญาแผนที่ดาวเทียม (คงภาพ Google แบบเดิม)
 
-Switch the satellite basemap to the licensed option the owner chooses
+Record decision D-14 in the satellite basemap contract (keep the inherited Google layer)
 
 | ระยะ | สำคัญ | ประมาณ (Hypothesis) | คำตัดสิน | สถานะ | ขึ้นกับ | แก้ปัญหา | ช่องทาง |
 |---|---|---|---|---|---|---|---|
-| phase-2 | medium | 1 วัน | D-14 | blocked | S-00 | P-11 | public-site |
+| phase-2 | medium | 0.5 วัน | D-14 | todo | S-00 | P-11 | public-site |
 
 - อ่านก่อน: reference/satellite-basemap-contract.md, basemap.js
 - ไฟล์ที่เกี่ยวข้อง: basemap.js, reference/satellite-basemap-contract.json, reference/satellite-basemap-contract.md, vendor/satellite-eox-2016
 
 ขั้นตอน
 
-1. Implement the D-14 option in basemap.js (for example default satellite = EOX 2016 archive) with its exact attribution.
-2. Update reference/satellite-basemap-contract.* (provider, licence, licenceStatus, attribution).
-3. Bump basemap.js with a ?v= key and run the checks; look at the satellite view by hand (tests use basemap=none).
+1. Owner decision D-14 (2026-10-22): keep the inherited Google satellite layer. basemap.js already does this; do not change the provider, the tile URL or the default.
+2. In reference/satellite-basemap-contract.json and .md, record D-14 (date, the owner's words, decided by the owner) next to reuseAuthorization; keep licenseStatus not_verified, officialGoogleMapTilesAPI false and downloadedOrCachedGoogleImagery false.
+3. Keep stateRules.fallback as it is: no silent imagery-provider switch. When Google tiles fail the map says Google imagery is unavailable, and the user may choose the labelled 2016 EOX archive (vendor/satellite-eox-2016, CC BY 4.0).
+4. Check by hand on desktop and phone that the Google Maps attribution and the satellite caption (userVisibleCopy) show whenever the Google layer is visible (tests use basemap=none). If basemap.js has to change, add a ?v= key for it and run the checks.
 
 เกณฑ์รับงาน
 
-- attribution matches the licence
-- contract updated
+- contract records D-14 with the owner's words and date
+- licenseStatus stays not_verified; no API key, cache or download
+- no silent provider switch: Google failure shows Google unavailable and the EOX 2016 archive stays an explicit, labelled choice
 - manual check of the satellite view on desktop and phone recorded in the pull request
 
 คำสั่งตรวจ
@@ -1165,11 +1214,14 @@ python3 tools/handoff/build_handoff.py --check
 
 - put an API key in the page
 - drop attribution
+- describe the Google layer as licensed
+- prefetch, cache or download Google tiles
+- switch imagery providers automatically
 
 พรอมป์สำหรับ agent
 
 ```text
-Task F-35 (after owner decision D-14). Change the satellite basemap in basemap.js to the option the owner chose, with exact attribution, update reference/satellite-basemap-contract.json and .md, add a ?v= key for basemap.js, and record a manual desktop and phone check of the satellite view in the pull request. Follow every rule in AGENTS.md (PRIV, SAFE, DATA, LDS, KEY, GIT, REL, BRAND, LIC, CLAIM). Work on a new branch, keep the change to this task only, run the verify commands listed for this task in docs/handoff/implementation-plan.json, paste their summaries into the pull request, and update this task's status in tools/handoff/plan_data.py, then rebuild with python3 tools/handoff/build_handoff.py.
+Task F-35 (D-14 decided 2026-10-22: keep the inherited Google satellite layer; basemap.js already does this). Do not change the provider or the default. Record D-14 (date, the owner's words, decided by the owner) in reference/satellite-basemap-contract.json and .md, keep licenseStatus not_verified and the no-silent-switch fallback rule, check by hand on desktop and phone that the Google Maps attribution and the satellite caption show with the Google layer, and record that check in the pull request. Never cache or download Google tiles. Follow every rule in AGENTS.md (PRIV, SAFE, DATA, LDS, KEY, GIT, REL, BRAND, LIC, CLAIM). Work on a new branch, keep the change to this task only, run the verify commands listed for this task in docs/handoff/implementation-plan.json, paste their summaries into the pull request, and update this task's status in tools/handoff/plan_data.py, then rebuild with python3 tools/handoff/build_handoff.py.
 ```
 
 ### X-50 · ออกแบบเส้นทางสู่ระบบจริง: เข้าสู่ระบบเจ้าหน้าที่ สิทธิ์ตามบทบาท และบันทึกการเข้าถึง
@@ -1178,17 +1230,16 @@ Design the production path: officer login, role-based access and access log
 
 | ระยะ | สำคัญ | ประมาณ (Hypothesis) | คำตัดสิน | สถานะ | ขึ้นกับ | แก้ปัญหา | ช่องทาง |
 |---|---|---|---|---|---|---|---|
-| phase-3 | medium | 3 วัน | D-12 | blocked | R-12, V-20 | P-12, P-14 | public-site, private-pipeline |
+| phase-3 | medium | 3 วัน | D-12 | done | — | P-12, P-14 | public-site, private-pipeline |
 
 - อ่านก่อน: reference/public-summary-contract.md, docs/handoff/PRODUCT_BRIEF.md, README.md
 - ไฟล์ที่เกี่ยวข้อง: reference/public-summary-contract.md, data/catalog.json, README.md
 
 ขั้นตอน
 
-1. Inventory every view and file that is per-parcel, per-owner or per-record versus aggregate.
-2. Propose options: static public aggregates plus an authenticated officer service (API or vector tiles), tenant and entitlement in the production CityChat platform, roles, access logging, privacy review, hosting.
-3. List the access needed (production repository) and the decisions the owner must take; no prices or contracts in public files.
-4. Write the design note where D-12 says (a private location if it holds security details).
+1. Done 2026-10-22 outside this repository: the production-path design is the CityChat port package for the officer views (internal, because it holds production details).
+2. The owner reviewed it and decided D-12: this public prototype stays as it is, and officer login, roles, access logs and the 1 + 4 tax accounts are built in CityChat.
+3. Nothing in this repository changes for this task.
 
 เกณฑ์รับงาน
 
@@ -1204,57 +1255,11 @@ python3 tools/handoff/build_handoff.py --check
 ห้าม
 
 - put endpoints, keys or security details in this public repository
-- start implementation before the owner approves the design
 
 พรอมป์สำหรับ agent
 
 ```text
-Task X-50 (after D-12; best after gate G1). Write a design note for the production path of the Sila officer views: what stays public (aggregates) and what moves behind officer login, how roles and access logging work, how data reaches an authenticated service (API or vector tiles) and how it fits the production CityChat platform. Inventory per-parcel and per-owner views first. Keep security details out of this public repository; record the owner's decision in tools/handoff/plan_data.py and rebuild the handoff.
-```
-
-### X-51 · แยกมุมมองสาธารณะกับมุมมองเจ้าหน้าที่ตามแบบที่อนุมัติ
-
-Split the public and officer views as designed
-
-| ระยะ | สำคัญ | ประมาณ (Hypothesis) | คำตัดสิน | สถานะ | ขึ้นกับ | แก้ปัญหา | ช่องทาง |
-|---|---|---|---|---|---|---|---|
-| phase-3 | medium | 10 วัน | D-12 | blocked | X-50 | P-12, P-14 | public-site, private-pipeline |
-
-- อ่านก่อน: docs/handoff/PRODUCT_BRIEF.md, reference/public-summary-contract.md
-- ไฟล์ที่เกี่ยวข้อง: app.js, data/parcel-tax.json, data/parcels.geojson, index.html
-
-ขั้นตอน
-
-1. Build the officer path from the approved design first and prove login, roles and access logs.
-2. Only then remove per-parcel and per-owner files and views from the public site, keeping aggregates.
-3. Say plainly in the pull request and the owner's design note that removed files stay in public git history (GIT-01 forbids rewriting it): removal stops serving them, it does not unpublish them.
-4. Re-run every check; verify the live site no longer serves the removed files.
-
-เกณฑ์รับงาน
-
-- officer views work behind login with access logs
-- public site serves aggregates only
-- verify-live and audit pass
-- the pull request states that git history keeps the removed files
-
-คำสั่งตรวจ
-
-```sh
-python3 tools/verify-live.py --base-url https://montri-th.github.io/sila/ --output release-evidence/live.json
-sh qa/run-unit-checks.sh
-python3 tools/publication-audit.py --since origin/main
-python3 tools/handoff/build_handoff.py --check
-```
-
-ห้าม
-
-- remove public files before the officer path works
-- keep secrets in the static site
-
-พรอมป์สำหรับ agent
-
-```text
-Task X-51 (after X-50 is approved). Implement the approved split: deliver and test the authenticated officer path with roles and access logs first, then remove per-parcel and per-owner data and views from the public static site so it serves aggregates only, and verify the live site byte by byte. State that the removed files remain in public git history. Follow every rule in AGENTS.md (PRIV, SAFE, DATA, LDS, KEY, GIT, REL, BRAND, LIC, CLAIM). Work on a new branch, keep the change to this task only, run the verify commands listed for this task in docs/handoff/implementation-plan.json, paste their summaries into the pull request, and update this task's status in tools/handoff/plan_data.py, then rebuild with python3 tools/handoff/build_handoff.py.
+Task X-50 is done (2026-10-22): the production path is designed in the internal CityChat port package and decided by the owner (D-12). Do not start work here; changes to the officer path belong to the CityChat production repository.
 ```
 
 ## ส่วนที่เครื่องอ่าน
@@ -1281,12 +1286,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "id": "sila-dev-handoff/implementation-plan",
   "title": "แผนลงมือสำหรับนักพัฒนาและ AI coding agent",
   "kind": "agent-ready implementation plan",
-  "version": "1",
-  "date": "2026-10-21",
+  "version": "1.1",
+  "date": "2026-12-24",
   "status": "current",
-  "supersedes": null,
-  "siteRevision": "2.0.2",
-  "baseCommit": "4b322081ef7677b0deb424727acb38d63408a37a",
+  "supersedes": "1 (2026-10-21)",
+  "siteRevision": "2.0.3",
+  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
   "language": "th (human prose), en (agent fields)",
   "generator": "tools/handoff/build_handoff.py",
   "evidenceLabels": [
@@ -1302,6 +1307,21 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "RECONSTRUCTED"
   ],
   "changeLog": [
+   {
+    "version": "1.1",
+    "date": "2026-12-24",
+    "changes": [
+     "บันทึกคำตัดสินของเจ้าของงานเมื่อ 22 ต.ค. 2569: D-09 (ใบอนุญาต amCharts), D-12 (เส้นทางสู่ระบบจริง), D-13 (ชื่อและงานภาษี) และ D-14 (แผนที่ดาวเทียม)",
+     "ไซต์รุ่น 2.0.3 แก้กำหนดเวลาปีภาษี 2570 ตามประกาศกระทรวงมหาดไทย 23 พ.ย. 2569: แจ้งประเมินภายในเมษายน ชำระภายในมิถุนายน ผ่อนมิถุนายน กรกฎาคม และสิงหาคม 2570",
+     "แก้รอบราคาประเมิน: รอบ 2566–2569 ใช้ต่อถึง 31 ธ.ค. 2570 รอบใหม่เริ่ม 1 ม.ค. 2571 แถบสมมติราคาจึงใช้ลองรอบใหม่ ไม่ใช่ปีภาษี 2570",
+     "แก้คำอธิบายที่ดินว่าง: อัตรา 0.3% และ 0.6% บอกขั้นปีที่นับจากใบแจ้งประเมินเป็นที่ว่างติดต่อกันของเจ้าของคนเดิม ไม่ใช่จำนวนปีที่ว่างจริง (แนวทางกรมส่งเสริมการปกครองท้องถิ่น ปี 2569 ข้อ 12.2) และเปลี่ยนชื่อคอลัมน์ CSV vacancyYears เป็น vacancyStepYears",
+     "ลำดับหักยกเว้นเกษตร 50 ล้านบาทเปลี่ยนจากข้อสมมติเป็นวิธีตามแนวทางเดียวกัน ข้อ 10.1 (2) เครื่องคำนวณทั้งเมืองทำแบบนี้อยู่แล้ว ส่วนเครื่องคิดทีละแปลงยังแบ่งตามสัดส่วนมูลค่าและบอกข้อจำกัดไว้บนหน้าจอ",
+     "เมื่อเลื่อนแถบสมมติราคา หน้าเว็บบอกว่าตัวเลขใช้ราคาที่สมมติ เพราะปีภาษี 2570 ใช้ราคารอบเดิม",
+     "แก้ช่องเจ้าของในการ์ดแปลงที่แสดงโค้ด HTML แทนป้ายสถานะ และเพิ่มสองกรณีกับข้อตรวจ rawMarkup ใน qa/browser/run_matrix.py (38 กรณี)",
+     "ตัวเลขภาษีทั้งเมืองไม่เปลี่ยน (qa/expected-figures.json เท่าเดิม)",
+     "บันทึกคำตัดสิน D-20 (เผยแพร่รุ่น 2.0.3)"
+    ]
+   },
    {
     "version": "1",
     "date": "2026-10-21",
@@ -1320,28 +1340,28 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "sources": [
    {
     "ref": "montri-th/sila@main",
-    "commit": "4b322081ef7677b0deb424727acb38d63408a37a",
-    "observedAt": "2026-10-21"
+    "commit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
+    "observedAt": "2026-12-24"
    },
    {
     "ref": "Landometer Master Brand Brief v0.5.3",
     "sha256": "33041749f59bca930459dccc3637bad1a4884bf4cecc8e1a543f8ec3771fe87c",
-    "observedAt": "2026-10-21"
+    "observedAt": "2026-12-24"
    },
    {
     "ref": "CityChat Product Brief v4",
     "sha256": "0cb900937a7f0a35f78fa5212bb216b128308ecd4b7ed3af05be3301cbf166ef",
-    "observedAt": "2026-10-21"
+    "observedAt": "2026-12-24"
    },
    {
     "ref": "lds-0.9.7-landometer-standalone-r1",
     "sha256": "d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96",
-    "observedAt": "2026-10-21"
+    "observedAt": "2026-12-24"
    },
    {
     "ref": "citychat-addon-0.9.2-lds-0.9.7-r1",
     "sha256": "345ef4054d7a646a73a8b369549c58c8b11d3190e39de5aa0f59704d6a3223ad",
-    "observedAt": "2026-10-21"
+    "observedAt": "2026-12-24"
    }
   ]
  },
@@ -1367,7 +1387,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
      "2: ใช้ภาษีตามกฎหมายที่เครื่องคำนวณเป็นฐาน (รุ่น 1.9) เพราะทำให้ส่วนเพิ่มสูงเกินจริง เมืองไม่ได้เรียกเก็บแบบนั้น"
     ],
     "meaning": "tax-engine.js 2.0.0 (ฐานเปรียบเทียบ การจัดสรรให้ข้อเสนอ กลุ่ม rollBelow รายการ rollAbove และ vacancyFromRoll); reference/tax-map-method.md หัวข้อ 'รุ่น 2.0'",
-    "openRisk": "เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09)",
+    "openRisk": "เจ้าของยังมาจากบัญชี ภ.ด.ส.3 ปี 2563 (P-09) · อัตราที่ดินว่างบอกขั้นปีที่นับจากใบแจ้งประเมินของเจ้าของคนเดิม ไม่ใช่จำนวนปีที่ว่างจริง และเริ่มใหม่เมื่อโอนทั้งแปลง (แนวทางกรมส่งเสริมการปกครองท้องถิ่น ปี 2569 ข้อ 12.2 ตรวจ 2026-12-24) ข้อความบนไซต์รุ่น 2.0.3 แก้ตามนี้ วิธีคิดส่วนเพิ่มไม่เปลี่ยน",
     "source": "บทสนทนางาน 2026-10-20; reference/tax-map-method.md"
    },
    {
@@ -1533,7 +1553,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    },
    {
     "id": "D-09",
-    "status": "open",
+    "status": "decided",
     "question": "ใบอนุญาต amCharts: ใช้แบบฟรีที่ต้องคงโลโก้ ซื้อแบบเชิงพาณิชย์ หรือเปลี่ยนเป็นกราฟของเราเอง",
     "options": [
      "ใช้แบบฟรีและคงโลโก้",
@@ -1542,16 +1562,19 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     ],
     "recommendation": "ใช้แบบฟรีสำหรับต้นแบบ และตัดสินก่อนนำไปใช้เชิงพาณิชย์",
     "blocks": [],
-    "decision": "",
-    "ownerWords": "",
-    "quoteLabel": "",
-    "decidedBy": "",
-    "decidedAt": "",
+    "decision": "ใช้ amCharts 5 แบบฟรีและคงโลโก้ amCharts (ทางเลือกแรก) ทั้งในต้นแบบนี้และในระบบจริงของ CityChat · ใบอนุญาตแบบฟรีใน vendor/amcharts5/LICENSE.md ให้ใช้ในงานเชิงพาณิชย์ได้ ถ้าไม่ซ่อนหรือแก้ลิงก์แบรนด์",
+    "ownerWords": "ได้",
+    "quoteLabel": "VERBATIM",
+    "decidedBy": "เจ้าของงาน",
+    "decidedAt": "2026-10-22",
     "delegatedToAuthor": false,
-    "rejectedAlternatives": [],
-    "meaning": "",
-    "openRisk": "เงื่อนไขใบอนุญาตเมื่อใช้เชิงพาณิชย์",
-    "source": "vendor/amcharts5/LICENSE.md"
+    "rejectedAlternatives": [
+     "ซื้อใบอนุญาตเชิงพาณิชย์: จำเป็นเฉพาะเมื่อจะเอาโลโก้ออก",
+     "เขียนกราฟ SVG เอง: งานมากกว่าแต่ได้ภาพเท่าเดิม"
+    ],
+    "meaning": "vendor/amcharts5 และ sila-charts.js คงเดิม โลโก้ amCharts ต้องเห็นในทุกกราฟ",
+    "openRisk": "ถ้าภายหลังต้องเอาโลโก้ออก ต้องซื้อใบอนุญาตเชิงพาณิชย์ ซึ่งเป็นคำตัดสินใหม่",
+    "source": "คำตอบ 'ได้' ของเจ้าของต่อคำถามเรื่องใบอนุญาตภาพดาวเทียม amCharts และ FABDEM ในชุดส่งต่องานพอร์ตหน้าเจ้าหน้าที่เข้า CityChat (เอกสารภายใน) 2026-10-22 และคำตอบ 'ใช่' ให้บันทึกคำตัดสินนี้ใน repository นี้ วันเดียวกัน; vendor/amcharts5/LICENSE.md"
    },
    {
     "id": "D-10",
@@ -1605,7 +1628,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    },
    {
     "id": "D-12",
-    "status": "open",
+    "status": "decided",
     "question": "เส้นทางสู่ระบบจริง: คงเว็บสาธารณะแบบนี้ หรือย้ายข้อมูลรายแปลงและรายเจ้าของไปหลังการเข้าสู่ระบบของเจ้าหน้าที่",
     "options": [
      "คงต้นแบบสาธารณะแบบนี้",
@@ -1614,23 +1637,25 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     ],
     "recommendation": "สาธารณะเห็นยอดรวม เจ้าหน้าที่เข้าสู่ระบบ ก่อนขยายการใช้ ตาม CityChat Product Brief v4 Appendix C",
     "blocks": [
-     "X-50",
-     "X-51"
+     "X-50"
     ],
-    "decision": "",
-    "ownerWords": "",
-    "quoteLabel": "",
-    "decidedBy": "",
-    "decidedAt": "",
+    "decision": "คงเว็บต้นแบบสาธารณะนี้ตามเดิม (ทางเลือกแรก) รวมข้อมูลภาษีรายแปลงที่เผยแพร่ตาม D-03 · ระบบสำหรับเจ้าหน้าที่ทำในระบบ CityChat ซึ่งข้อมูลภาษีรายแปลงเห็นได้เฉพาะเจ้าหน้าที่ ทม.ศิลา 1+4 คนที่เจ้าของระบุ พร้อมบันทึกการเข้าถึง",
+    "ownerWords": "คงไว้",
+    "quoteLabel": "VERBATIM",
+    "decidedBy": "เจ้าของงาน",
+    "decidedAt": "2026-10-22",
     "delegatedToAuthor": false,
-    "rejectedAlternatives": [],
-    "meaning": "",
-    "openRisk": "ข้อมูลรายแปลงบนหน้าเว็บสาธารณะอาจสืบกลับถึงเจ้าของได้ผ่านข้อมูลที่ดิน (Inference)",
-    "source": "P-12, P-14"
+    "rejectedAlternatives": [
+     "สาธารณะเห็นยอดรวม และย้ายข้อมูลรายแปลงไปหลังการเข้าสู่ระบบ (ข้อเสนอของผู้เขียน)",
+     "เว็บสำหรับเจ้าหน้าที่เท่านั้น"
+    ],
+    "meaning": "งาน X-51 (เอาข้อมูลรายแปลงออกจากเว็บสาธารณะ) ออกจากแผน · งาน X-50 เสร็จ: แบบเส้นทางสู่ระบบจริงคือชุดส่งต่องานพอร์ตเข้า CityChat ซึ่งเจ้าของตรวจและตัดสินแล้ว และเก็บนอก repository สาธารณะนี้เพราะมีรายละเอียดของระบบจริง · ผู้เห็นข้อมูลภาษีในระบบจริงมาจากคำตอบ 'เจ้าหน้าที่ 1+4 คน' ของเจ้าของ (VERBATIM, 2026-10-22)",
+    "openRisk": "ข้อมูลรายแปลงบนเว็บสาธารณะอาจสืบกลับถึงเจ้าของได้ผ่านข้อมูลที่ดิน (Inference, P-12)",
+    "source": "คำตอบของเจ้าของ 2026-10-22 ต่อคำถาม 'จะให้ปิดชั้นรายแปลงให้เหลือแค่ยอดรวม หรือคงไว้เป็นต้นแบบต่อ'; P-12, P-14"
    },
    {
     "id": "D-13",
-    "status": "open",
+    "status": "decided",
     "question": "งานภาษีอยู่ใต้ป้ายผลิตภัณฑ์ใด",
     "options": [
      "คงชื่อ 'CityChat · CityMETER for Organization'",
@@ -1639,20 +1664,22 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     ],
     "recommendation": "ให้เจ้าของตัดสิน ระหว่างนี้เรียกไซต์ว่า 'แผนที่งานเจ้าหน้าที่' และไม่นำการประมาณการภาษีไปพูดเป็นความสามารถของ CityChat ในงานอื่น",
     "blocks": [],
-    "decision": "",
-    "ownerWords": "",
-    "quoteLabel": "",
-    "decidedBy": "",
-    "decidedAt": "",
+    "decision": "คงชื่อ 'CityChat · CityMETER for Organization' และให้งานภาษีเป็นหนึ่งใน 5 งานแบบรุ่น 2.0.2 (ทางเลือกแรก) · เจ้าของสั่งให้บันทึกเรื่องนี้เป็น owner amendment ของ MBB v0.5.3 section 5.1 (ทางเลือกที่สาม)",
+    "ownerWords": "แบ่ง 5 งาน ตาม V2.0.2 อยู่ใต้งานภาษี",
+    "quoteLabel": "VERBATIM",
+    "decidedBy": "เจ้าของงาน",
+    "decidedAt": "2026-10-22",
     "delegatedToAuthor": false,
-    "rejectedAlternatives": [],
-    "meaning": "",
-    "openRisk": "การกล่าวถึงผลิตภัณฑ์ไม่ตรงกันระหว่างเอกสาร",
-    "source": "P-13"
+    "rejectedAlternatives": [
+     "ระบุเป็น Land/property tools บนฐาน CityMETER"
+    ],
+    "meaning": "ไซต์คงชื่อและ 5 งานเดิม ไม่ต้องแก้โค้ด · ตัวเลขภาษียังเป็นการประมาณเพื่อวางแผน (DATA-04) และไม่อ้างเป็นความสามารถของ Landometer ทั้งเครือ (BRAND-01) · เมื่อถามว่าจะบันทึกเป็น owner amendment ใน MBB หรือไม่ เจ้าของตอบ 'บันทึกเลย' (VERBATIM, 2026-10-22)",
+    "openRisk": "จนกว่า owner amendment จะอยู่ในไฟล์ MBB เอกสารสองฉบับยังเขียนไม่ตรงกัน (C-02 ใน PRODUCT_BRIEF)",
+    "source": "คำตอบของเจ้าของ 2026-10-22 ต่อคำถาม 'งานภาษีอยู่ใต้ผลิตภัณฑ์ใด' ในชุดส่งต่องานพอร์ตเข้า CityChat; P-13"
    },
    {
     "id": "D-14",
-    "status": "open",
+    "status": "decided",
     "question": "แผนที่ดาวเทียม: ใช้ URL tile ของ Google ที่สืบทอดจาก CityChat ต่อ หรือเปลี่ยนเป็นแหล่งที่มีใบอนุญาตชัดเจน",
     "options": [
      "ใช้ต่อ (ยังไม่ยืนยันใบอนุญาต)",
@@ -1663,16 +1690,20 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "blocks": [
      "F-35"
     ],
-    "decision": "",
-    "ownerWords": "",
-    "quoteLabel": "",
-    "decidedBy": "",
-    "decidedAt": "",
+    "decision": "ใช้ต่อ (ทางเลือกแรก): คง URL tile ของ Google ที่สืบทอดจาก CityChat เป็นแผนที่ดาวเทียมค่าเริ่มต้น แบบเดียวกับ CityChat และ CityMETER ใบอนุญาตยังไม่ยืนยัน (licenseStatus not_verified) · เว็บนี้ทำแบบนี้อยู่แล้วตาม reference/satellite-basemap-contract.json: แสดง Google Maps เป็นแหล่งภาพ ไม่ cache tile และไม่สลับแหล่งภาพเอง เมื่อ Google โหลดไม่ได้ ผู้ใช้เลือกภาพ EOX ปี 2016 ที่ติดป้ายไว้ได้เอง · งาน F-35 บันทึกคำตัดสินนี้ในสัญญา",
+    "ownerWords": "เลือกวิธีเดิม",
+    "quoteLabel": "VERBATIM",
+    "decidedBy": "เจ้าของงาน",
+    "decidedAt": "2026-10-22",
     "delegatedToAuthor": false,
-    "rejectedAlternatives": [],
-    "meaning": "",
-    "openRisk": "การดึง tile ของ Google ตรงโดยทั่วไปอยู่นอกเงื่อนไข Google Maps Platform (Inference)",
-    "source": "reference/satellite-basemap-contract.json"
+    "rejectedAlternatives": [
+     "ภาพ EOX ปี 2016 เป็นค่าเริ่มต้น (คำแนะนำเดิม): คงเป็นภาพย้อนหลังที่ผู้ใช้เลือกเอง",
+     "ผู้ให้บริการที่มีใบอนุญาต เช่น Google Map Tiles API ผ่าน backend ของระบบจริง: เจ้าของเลือกวิธีเดิม",
+     "EOxCloudless 2025 เป็นค่าเริ่มต้น (ฉบับแรกของ pull request นี้): เจ้าของเลือกวิธีเดิม"
+    ],
+    "meaning": "เจ้าของตอบ 'เลือกวิธีเดิม' เมื่อถามว่าจะเปลี่ยนไปดึงภาพ Google ผ่าน Map Tiles API หรือไม่ (2026-10-22) ผู้เขียนตีความว่าใช้กับเว็บนี้ด้วย เพราะเว็บนี้ใช้ URL เดียวกันที่สืบทอดจาก CityChat (Inference) · ก่อนหน้านั้นวันเดียวกันเจ้าของตอบ 'ได้' ต่อข้อเสนอให้เลิกเรียก tile ของ Google โดยตรง คำตัดสินนี้แทนข้อนั้น",
+    "openRisk": "การดึง tile ของ Google ตรงไม่ผ่าน Map Tiles API จึงน่าจะอยู่นอกเงื่อนไขของ Google (Inference) Google ปิดหรือจำกัดได้ทุกเมื่อ · ห้ามเรียกว่ามีใบอนุญาต ห้าม cache หรือดาวน์โหลด tile",
+    "source": "คำตอบของเจ้าของ 2026-10-22 06:37 (+07) ในบทสนทนางานพอร์ตเข้า CityChat; landometer.com/v3/citymeter ใช้ mt1.google.com/vt/lyrs=y เช่นกัน (ตรวจ 2026-10-22); reference/satellite-basemap-contract.json (stateRules.fallback)"
    },
    {
     "id": "D-15",
@@ -1786,12 +1817,37 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "meaning": "",
     "openRisk": "สิทธิ์ใน Drive เปลี่ยนได้โดยไม่มีใครเห็นจาก repository นี้",
     "source": "P-17"
+   },
+   {
+    "id": "D-20",
+    "status": "decided",
+    "question": "เผยแพร่รุ่น 2.0.3 (แก้ข้อความภาษีปี 2570 ตามเอกสารราชการ และช่องเจ้าของในการ์ดแปลง) อย่างไร",
+    "options": [
+     "push branch เปิด pull request แล้วให้เจ้าของ merge เองตาม GIT-01",
+     "push branch เปิด pull request แล้ว merge เข้า main เพื่อเผยแพร่ทันที",
+     "ยังไม่เผยแพร่"
+    ],
+    "recommendation": "push branch แล้วเปิด pull request",
+    "blocks": [],
+    "decision": "เจ้าของอนุมัติให้ push branch fix/tax-year-2570-facts เปิด pull request แล้ว merge เข้า main เพื่อเผยแพร่รุ่น 2.0.3 หลังการตรวจทั้งหมดผ่าน การอนุมัตินี้ใช้กับรุ่นนี้เท่านั้น งานถัดไปเจ้าของยังเป็นผู้ merge ตาม GIT-01",
+    "ownerWords": "ทำเลยแล้ว publish",
+    "quoteLabel": "VERBATIM",
+    "decidedBy": "เจ้าของงาน",
+    "decidedAt": "2026-12-24",
+    "delegatedToAuthor": false,
+    "rejectedAlternatives": [
+     "ให้เจ้าของ merge เอง (ค่าเริ่มต้นตาม GIT-01)",
+     "ยังไม่เผยแพร่"
+    ],
+    "meaning": "commit รุ่น 2.0.3 บน main และ build-manifest.json รุ่น 2.0.3 ซึ่งรวมบันทึกคำตัดสินของ pull request #1",
+    "openRisk": "ไม่ครอบคลุมการเผยแพร่ข้อมูลชนิดใหม่ (SAFE-02) หรือการเปลี่ยนวิธีคิดภาษี (DATA-04)",
+    "source": "บทสนทนางาน 2026-12-24 19:42 น. หลังแจ้ง repository, branch และรายการไฟล์"
    }
   ]
  },
  "repo": {
   "name": "montri-th/sila",
-  "baseCommit": "4b322081ef7677b0deb424727acb38d63408a37a",
+  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
   "branch": "main",
   "reviewChannel": "GitHub pull request to main; the owner reviews and merges; never force-push main",
   "qualityGates": [
@@ -1858,12 +1914,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "locked": [
    {
     "path": "reference/tax-map-method.md",
-    "sha256": "f82c48be28e92e249dc62f477613c589885feffe2b371e6977a89d87766734b8",
+    "sha256": "4b850a4f0c47b2a4a7e9ebf46f555c13b9e3842be5337b10139d9b8d8ea004a9",
     "governs": "tax method, baseline rule, what is not published, requests to the municipality"
    },
    {
     "path": "reference/tax-calculator-rules.md",
-    "sha256": "9228ade4763009f3c872e6953e575e149c405b05a5230c3ee6c4be177d047f3e",
+    "sha256": "489dfa13c1082d057d2f4a51ce6c8886a3a9c580efc390b99dc9c143d3a7a6a8",
     "governs": "one-parcel calculator rules and legal sources"
    },
    {
@@ -2072,7 +2128,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "th": "เส้นทางสู่ระบบจริง",
     "en": "Production path"
    },
-   "goal": "Officer login, role-based access and access logs before any wider rollout.",
+   "goal": "The production path (officer login, role-based access, access logs, the 1 + 4 tax accounts) is built in CityChat per D-12; this public prototype stays as it is.",
    "gate": "G3"
   }
  ],
@@ -2093,7 +2149,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "criteria": [
     "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",
@@ -2118,7 +2174,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "criteria": [
     "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",
@@ -2155,15 +2211,13 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "id": "G3",
    "phase": "phase-3",
    "requires": [
-    "X-50",
-    "X-51"
+    "X-50"
    ],
    "nonBlockingInPhase": [],
    "criteria": [
-    "owner-approved design for officer access",
-    "role-based access and access logging tested",
-    "privacy review of every per-parcel and per-owner view",
-    "public site keeps aggregates only, if D-12 chose that"
+    "owner-reviewed design of the production path: the CityChat port package, decisions recorded 2026-10-22 (D-12)",
+    "officer login, roles and access logs are built and tested in CityChat, outside this repository",
+    "this public prototype keeps its per-parcel layers by owner decision D-12"
    ],
    "signoff": "owner"
   }
@@ -2216,7 +2270,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "acceptance": [
     "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 36 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 8 of 8 flows",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",
@@ -3350,12 +3404,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "short": "แผนที่ดาวเทียม",
    "phase": "phase-2",
    "priority": "medium",
-   "estimateDays": 1,
+   "estimateDays": 0.5,
    "ownerDecision": "D-14",
-   "status": "blocked",
+   "status": "todo",
    "title": {
-    "th": "เปลี่ยนแผนที่ดาวเทียมตามใบอนุญาตที่เจ้าของเลือก",
-    "en": "Switch the satellite basemap to the licensed option the owner chooses"
+    "th": "บันทึกคำตัดสิน D-14 ในสัญญาแผนที่ดาวเทียม (คงภาพ Google แบบเดิม)",
+    "en": "Record decision D-14 in the satellite basemap contract (keep the inherited Google layer)"
    },
    "problemRefs": [
     "P-11"
@@ -3378,13 +3432,15 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "creates": [],
    "steps": [
-    "Implement the D-14 option in basemap.js (for example default satellite = EOX 2016 archive) with its exact attribution.",
-    "Update reference/satellite-basemap-contract.* (provider, licence, licenceStatus, attribution).",
-    "Bump basemap.js with a ?v= key and run the checks; look at the satellite view by hand (tests use basemap=none)."
+    "Owner decision D-14 (2026-10-22): keep the inherited Google satellite layer. basemap.js already does this; do not change the provider, the tile URL or the default.",
+    "In reference/satellite-basemap-contract.json and .md, record D-14 (date, the owner's words, decided by the owner) next to reuseAuthorization; keep licenseStatus not_verified, officialGoogleMapTilesAPI false and downloadedOrCachedGoogleImagery false.",
+    "Keep stateRules.fallback as it is: no silent imagery-provider switch. When Google tiles fail the map says Google imagery is unavailable, and the user may choose the labelled 2016 EOX archive (vendor/satellite-eox-2016, CC BY 4.0).",
+    "Check by hand on desktop and phone that the Google Maps attribution and the satellite caption (userVisibleCopy) show whenever the Google layer is visible (tests use basemap=none). If basemap.js has to change, add a ?v= key for it and run the checks."
    ],
    "acceptance": [
-    "attribution matches the licence",
-    "contract updated",
+    "contract records D-14 with the owner's words and date",
+    "licenseStatus stays not_verified; no API key, cache or download",
+    "no silent provider switch: Google failure shows Google unavailable and the EOX 2016 archive stays an explicit, labelled choice",
     "manual check of the satellite view on desktop and phone recorded in the pull request"
    ],
    "verify": [
@@ -3399,9 +3455,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "doNot": [
     "put an API key in the page",
-    "drop attribution"
+    "drop attribution",
+    "describe the Google layer as licensed",
+    "prefetch, cache or download Google tiles",
+    "switch imagery providers automatically"
    ],
-   "prompt": "Task F-35 (after owner decision D-14). Change the satellite basemap in basemap.js to the option the owner chose, with exact attribution, update reference/satellite-basemap-contract.json and .md, add a ?v= key for basemap.js, and record a manual desktop and phone check of the satellite view in the pull request. Follow every rule in AGENTS.md (PRIV, SAFE, DATA, LDS, KEY, GIT, REL, BRAND, LIC, CLAIM). Work on a new branch, keep the change to this task only, run the verify commands listed for this task in docs/handoff/implementation-plan.json, paste their summaries into the pull request, and update this task's status in tools/handoff/plan_data.py, then rebuild with python3 tools/handoff/build_handoff.py."
+   "prompt": "Task F-35 (D-14 decided 2026-10-22: keep the inherited Google satellite layer; basemap.js already does this). Do not change the provider or the default. Record D-14 (date, the owner's words, decided by the owner) in reference/satellite-basemap-contract.json and .md, keep licenseStatus not_verified and the no-silent-switch fallback rule, check by hand on desktop and phone that the Google Maps attribution and the satellite caption show with the Google layer, and record that check in the pull request. Never cache or download Google tiles. Follow every rule in AGENTS.md (PRIV, SAFE, DATA, LDS, KEY, GIT, REL, BRAND, LIC, CLAIM). Work on a new branch, keep the change to this task only, run the verify commands listed for this task in docs/handoff/implementation-plan.json, paste their summaries into the pull request, and update this task's status in tools/handoff/plan_data.py, then rebuild with python3 tools/handoff/build_handoff.py."
   },
   {
    "id": "X-50",
@@ -3410,7 +3469,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "priority": "medium",
    "estimateDays": 3,
    "ownerDecision": "D-12",
-   "status": "blocked",
+   "status": "done",
    "title": {
     "th": "ออกแบบเส้นทางสู่ระบบจริง: เข้าสู่ระบบเจ้าหน้าที่ สิทธิ์ตามบทบาท และบันทึกการเข้าถึง",
     "en": "Design the production path: officer login, role-based access and access log"
@@ -3419,10 +3478,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "P-12",
     "P-14"
    ],
-   "dependsOn": [
-    "R-12",
-    "V-20"
-   ],
+   "dependsOn": [],
    "surfaces": [
     "public-site",
     "private-pipeline"
@@ -3439,10 +3495,9 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "creates": [],
    "steps": [
-    "Inventory every view and file that is per-parcel, per-owner or per-record versus aggregate.",
-    "Propose options: static public aggregates plus an authenticated officer service (API or vector tiles), tenant and entitlement in the production CityChat platform, roles, access logging, privacy review, hosting.",
-    "List the access needed (production repository) and the decisions the owner must take; no prices or contracts in public files.",
-    "Write the design note where D-12 says (a private location if it holds security details)."
+    "Done 2026-10-22 outside this repository: the production-path design is the CityChat port package for the officer views (internal, because it holds production details).",
+    "The owner reviewed it and decided D-12: this public prototype stays as it is, and officer login, roles, access logs and the 1 + 4 tax accounts are built in CityChat.",
+    "Nothing in this repository changes for this task."
    ],
    "acceptance": [
     "one design note reviewed by the owner, with the decision recorded in tools/handoff/plan_data.py",
@@ -3452,68 +3507,9 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "python3 tools/handoff/build_handoff.py --check"
    ],
    "doNot": [
-    "put endpoints, keys or security details in this public repository",
-    "start implementation before the owner approves the design"
+    "put endpoints, keys or security details in this public repository"
    ],
-   "prompt": "Task X-50 (after D-12; best after gate G1). Write a design note for the production path of the Sila officer views: what stays public (aggregates) and what moves behind officer login, how roles and access logging work, how data reaches an authenticated service (API or vector tiles) and how it fits the production CityChat platform. Inventory per-parcel and per-owner views first. Keep security details out of this public repository; record the owner's decision in tools/handoff/plan_data.py and rebuild the handoff."
-  },
-  {
-   "id": "X-51",
-   "short": "แยกสาธารณะกับเจ้าหน้าที่",
-   "phase": "phase-3",
-   "priority": "medium",
-   "estimateDays": 10,
-   "ownerDecision": "D-12",
-   "status": "blocked",
-   "title": {
-    "th": "แยกมุมมองสาธารณะกับมุมมองเจ้าหน้าที่ตามแบบที่อนุมัติ",
-    "en": "Split the public and officer views as designed"
-   },
-   "problemRefs": [
-    "P-12",
-    "P-14"
-   ],
-   "dependsOn": [
-    "X-50"
-   ],
-   "surfaces": [
-    "public-site",
-    "private-pipeline"
-   ],
-   "readFirst": [
-    "docs/handoff/PRODUCT_BRIEF.md",
-    "reference/public-summary-contract.md"
-   ],
-   "repoPaths": [
-    "app.js",
-    "data/parcel-tax.json",
-    "data/parcels.geojson",
-    "index.html"
-   ],
-   "creates": [],
-   "steps": [
-    "Build the officer path from the approved design first and prove login, roles and access logs.",
-    "Only then remove per-parcel and per-owner files and views from the public site, keeping aggregates.",
-    "Say plainly in the pull request and the owner's design note that removed files stay in public git history (GIT-01 forbids rewriting it): removal stops serving them, it does not unpublish them.",
-    "Re-run every check; verify the live site no longer serves the removed files."
-   ],
-   "acceptance": [
-    "officer views work behind login with access logs",
-    "public site serves aggregates only",
-    "verify-live and audit pass",
-    "the pull request states that git history keeps the removed files"
-   ],
-   "verify": [
-    "python3 tools/verify-live.py --base-url https://montri-th.github.io/sila/ --output release-evidence/live.json",
-    "sh qa/run-unit-checks.sh",
-    "python3 tools/publication-audit.py --since origin/main",
-    "python3 tools/handoff/build_handoff.py --check"
-   ],
-   "doNot": [
-    "remove public files before the officer path works",
-    "keep secrets in the static site"
-   ],
-   "prompt": "Task X-51 (after X-50 is approved). Implement the approved split: deliver and test the authenticated officer path with roles and access logs first, then remove per-parcel and per-owner data and views from the public static site so it serves aggregates only, and verify the live site byte by byte. State that the removed files remain in public git history. Follow every rule in AGENTS.md (PRIV, SAFE, DATA, LDS, KEY, GIT, REL, BRAND, LIC, CLAIM). Work on a new branch, keep the change to this task only, run the verify commands listed for this task in docs/handoff/implementation-plan.json, paste their summaries into the pull request, and update this task's status in tools/handoff/plan_data.py, then rebuild with python3 tools/handoff/build_handoff.py."
+   "prompt": "Task X-50 is done (2026-10-22): the production path is designed in the internal CityChat port package and decided by the owner (D-12). Do not start work here; changes to the officer path belong to the CityChat production repository."
   }
  ],
  "aiContext": {

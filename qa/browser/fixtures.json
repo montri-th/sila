@@ -6,6 +6,8 @@
   "taxmapRecord": "parcels-012660",
   "buildingTaxRecord": "buildings-018975",
   "ownerCode": "T-TJQ6JE",
+  "ownerUnknownRecord": "parcels-036587",
+  "ownerCheckedRecord": "parcels-000369",
   "floodRecord": "floodsite-11"
  }
 }

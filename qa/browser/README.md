@@ -23,7 +23,7 @@ Then, from the repository root:
 
 | Script | Covers | Pass rule |
 |---|---|---|
-| `run_matrix.py` | 36 cases at 1440, 1024, 390 and 320 px, Thai and English, dark and light, plus 8 flows: negotiation plan, owners, farmland watch, flood sites, phone sheet, pets separate from care, keyboard focus, 3D defaults | every case reaches ready; no page errors (uncaught errors, console errors, or a same-origin response of 400 or more, such as a file missing from server.py FILES); no sideways scroll; legend never over the map; every flow passes |
+| `run_matrix.py` | 38 cases at 1440, 1024, 390 and 320 px, Thai and English, dark and light, plus 8 flows: negotiation plan, owners, farmland watch, flood sites, phone sheet, pets separate from care, keyboard focus, 3D defaults | every case reaches ready; no page errors (uncaught errors, console errors, or a same-origin response of 400 or more, such as a file missing from server.py FILES); no sideways scroll; legend never over the map; no HTML tags shown as text; every flow passes |
 | `run_a11y.py` | axe-core on 34 views and opened states (lists, cards, calculator, colour table, settings, phone sheet) | every view reaches ready; zero violations |
 | `run_overflow.py` | 14 phone states x Thai and English x 320, 360, 390 and 412 px = 112 runs, with a real touch swipe | nothing wider than the screen, no sideways scroll |
 
