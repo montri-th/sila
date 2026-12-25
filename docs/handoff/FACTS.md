@@ -1,10 +1,10 @@
 # ข้อเท็จจริงจาก repository ณ เวลาที่ build
 
-> ภาพ snapshot · commit `137010a` + การแก้ที่ยังไม่ commit · 2026-12-24T12:43:13+00:00 · ไฟล์ที่ track 451 ไฟล์ · `--check` ไม่เทียบไฟล์นี้แบบไบต์
+> ภาพ snapshot · commit `434b9f5` + การแก้ที่ยังไม่ commit · 2026-12-25T08:13:15+00:00 · ไฟล์ที่ track 457 ไฟล์ · `--check` ไม่เทียบไฟล์นี้แบบไบต์
 
 | ไฟล์ JS | ไบต์ | บรรทัด | Global |
 |---|---|---|---|
-| app.js | 488,281 | 4,804 | SilaExplorer |
+| app.js | 498,132 | 4,867 | SilaExplorer |
 | basemap.js | 18,176 | 318 | SilaBasemap |
 | choropleth.js | 3,880 | 67 | SilaScales |
 | context-actions.js | 23,291 | 183 | SilaContextActions |
@@ -28,20 +28,20 @@
 | map-layers.css | 19,289 | 196 |
 | missions.css | 4,125 | 42 |
 | platform-shell.css | 8,289 | 44 |
-| shell.css | 18,608 | 219 |
+| shell.css | 20,591 | 235 |
 | styles.css | 31,328 | 1,523 |
 | tax-calculator.css | 4,319 | 48 |
 
 | ลำดับใน index.html | ไฟล์พร้อม cache key |
 |---|---|
-| styles | assets/fonts.css → vendor/leaflet/leaflet.css → vendor/maplibre-gl/maplibre-gl.css → basemap.css?v=1.8.2 → styles.css?v=2.0.0 → house-points.css → context-actions.css → platform-shell.css → missions.css?v=2.0.0 → tax-calculator.css?v=1.8.1 → map-layers.css?v=2.0.0 → shell.css?v=2.0.0 → assets/brand/citychat-motif-motion.css → assets/brand/citychat-header-logo.css |
-| scripts | assets/brand/citychat-header-logo.js → vendor/leaflet/leaflet.js → basemap.js → house-points.js → map-pick.js → context-actions.js → ui-icons.js?v=2.0.0 → public-aggregate.js?v=2.0.0 → fabdem-layer.js?v=1.8.2 → terrain-3d.js?v=1.9.0 → choropleth.js?v=1.8 → missions.js?v=2.0.0 → tax-calculator.js?v=1.9 → tax-engine.js?v=2.0.1 → sila-charts.js?v=2.0.1 → vendor/amcharts5/amcharts5-sila.min.js?v=2.0.0 → app.js?v=2.0.3 |
+| styles | assets/fonts.css → vendor/leaflet/leaflet.css → vendor/maplibre-gl/maplibre-gl.css → basemap.css?v=1.8.2 → styles.css?v=2.0.0 → house-points.css → context-actions.css → platform-shell.css → missions.css?v=2.0.0 → tax-calculator.css?v=1.8.1 → map-layers.css?v=2.0.0 → shell.css?v=2.0.4 → assets/brand/citychat-motif-motion.css → assets/brand/citychat-header-logo.css |
+| scripts | assets/brand/citychat-header-logo.js → vendor/leaflet/leaflet.js → basemap.js → house-points.js → map-pick.js → context-actions.js → ui-icons.js?v=2.0.0 → public-aggregate.js?v=2.0.0 → fabdem-layer.js?v=1.8.2 → terrain-3d.js?v=1.9.0 → choropleth.js?v=1.8 → missions.js?v=2.0.0 → tax-calculator.js?v=1.9 → tax-engine.js?v=2.0.1 → sila-charts.js?v=2.0.1 → vendor/amcharts5/amcharts5-sila.min.js?v=2.0.0 → app.js?v=2.0.4 |
 
 | ไฟล์ข้อมูล | ไบต์ | จำนวน feature |
 |---|---|---|
 | data/buildings.geojson | 33,435,967 | 38,749 |
 | data/businesses.geojson | 375,333 | 661 |
-| data/catalog.json | 102,614 | — |
+| data/catalog.json | 102,881 | — |
 | data/cctv.geojson | 21,188 | 50 |
 | data/data-validation.json | 2,401 | — |
 | data/education.geojson | 10,198 | 20 |
@@ -56,6 +56,7 @@
 | data/municipality.geojson | 36,585 | 1 |
 | data/parcel-tax.json | 5,077,993 | — |
 | data/parcels.geojson | 20,654,770 | 40,920 |
+| data/pending-totals-2570.json | 5,799 | — |
 | data/population-grid.geojson | 452,338 | 855 |
 | data/population-structure.json | 3,575 | — |
 | data/publicfacilities.geojson | 88,645 | 100 |
@@ -69,10 +70,10 @@
 
 | Receipt | สรุป |
 |---|---|
-| accessibility-checks | file qa/revision-2.0.3-accessibility-checks.json, views 34, notReadyViews 0, violations 0, tool axe-core 4.10.2 |
-| browser-checks | file qa/revision-2.0.3-browser-checks.json, cases 38, notReadyCases 0, pageErrors 0, horizontalOverflowCases 0, legendOverMapCases 0, flowsPassed 8 of 8, browser Chromium 159.0.8154.112 |
-| phone-overflow | file qa/revision-2.0.3-phone-overflow.json, runs 112, bad 0 |
-| publication-audit | file qa/revision-2.0.3-publication-audit.json, result pass, filesScanned 30, notScanned 0 |
+| accessibility-checks | file qa/revision-2.0.4-accessibility-checks.json, views 34, notReadyViews 0, violations 0, tool axe-core 4.10.2 |
+| browser-checks | file qa/revision-2.0.4-browser-checks.json, cases 38, notReadyCases 0, pageErrors 0, horizontalOverflowCases 0, legendOverMapCases 0, flowsPassed 9 of 9, browser Chromium 159.0.8154.112 |
+| phone-overflow | file qa/revision-2.0.4-phone-overflow.json, runs 112, bad 0 |
+| publication-audit | file qa/revision-2.0.4-publication-audit.json, result pass, filesScanned 31, notScanned 0 |
 
 ## ส่วนที่เครื่องอ่าน
 
@@ -80,15 +81,15 @@
 ```json
 {
  "schema": "sila-handoff-facts/1",
- "observedAtUtc": "2026-12-24T12:43:13+00:00",
- "observedCommit": "137010af00f002d1b14151754d49b69ed339f06d",
+ "observedAtUtc": "2026-12-25T08:13:15+00:00",
+ "observedCommit": "434b9f5270cabccadd12e6a2ae928722da770908",
  "workingTreeDirty": true,
- "trackedFiles": 451,
+ "trackedFiles": 457,
  "modules": [
   {
    "file": "app.js",
-   "bytes": 488281,
-   "lines": 4804,
+   "bytes": 498132,
+   "lines": 4867,
    "globals": [
     "SilaExplorer"
    ]
@@ -237,8 +238,8 @@
   },
   {
    "file": "shell.css",
-   "bytes": 18608,
-   "lines": 219
+   "bytes": 20591,
+   "lines": 235
   },
   {
    "file": "styles.css",
@@ -263,7 +264,7 @@
   "missions.css?v=2.0.0",
   "tax-calculator.css?v=1.8.1",
   "map-layers.css?v=2.0.0",
-  "shell.css?v=2.0.0",
+  "shell.css?v=2.0.4",
   "assets/brand/citychat-motif-motion.css",
   "assets/brand/citychat-header-logo.css"
  ],
@@ -284,7 +285,7 @@
   "tax-engine.js?v=2.0.1",
   "sila-charts.js?v=2.0.1",
   "vendor/amcharts5/amcharts5-sila.min.js?v=2.0.0",
-  "app.js?v=2.0.3"
+  "app.js?v=2.0.4"
  ],
  "data": [
   {
@@ -299,7 +300,7 @@
   },
   {
    "path": "data/catalog.json",
-   "bytes": 102614
+   "bytes": 102881
   },
   {
    "path": "data/cctv.geojson",
@@ -367,6 +368,10 @@
    "features": 40920
   },
   {
+   "path": "data/pending-totals-2570.json",
+   "bytes": 5799
+  },
+  {
    "path": "data/population-grid.geojson",
    "bytes": 452338,
    "features": 855
@@ -415,31 +420,31 @@
  ],
  "receipts": {
   "accessibility-checks": {
-   "file": "qa/revision-2.0.3-accessibility-checks.json",
+   "file": "qa/revision-2.0.4-accessibility-checks.json",
    "views": 34,
    "notReadyViews": 0,
    "violations": 0,
    "tool": "axe-core 4.10.2"
   },
   "browser-checks": {
-   "file": "qa/revision-2.0.3-browser-checks.json",
+   "file": "qa/revision-2.0.4-browser-checks.json",
    "cases": 38,
    "notReadyCases": 0,
    "pageErrors": 0,
    "horizontalOverflowCases": 0,
    "legendOverMapCases": 0,
-   "flowsPassed": "8 of 8",
+   "flowsPassed": "9 of 9",
    "browser": "Chromium 159.0.8154.112"
   },
   "phone-overflow": {
-   "file": "qa/revision-2.0.3-phone-overflow.json",
+   "file": "qa/revision-2.0.4-phone-overflow.json",
    "runs": 112,
    "bad": 0
   },
   "publication-audit": {
-   "file": "qa/revision-2.0.3-publication-audit.json",
+   "file": "qa/revision-2.0.4-publication-audit.json",
    "result": "pass",
-   "filesScanned": 30,
+   "filesScanned": 31,
    "notScanned": 0
   }
  },

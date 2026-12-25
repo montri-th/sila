@@ -41,6 +41,12 @@ def load_fixtures():
             fx["expect"] = json.load(f).get("uiExpect", {})
     else:
         fx["expect"] = {}
+    pend_path = os.path.join(ROOT, "data", "pending-totals-2570.json")   # city totals that wait for a municipal check (D-21)
+    if os.path.exists(pend_path):
+        with open(pend_path, encoding="utf-8") as f:
+            pend = json.load(f)
+        fx["expect"].update(pendingMillions=f"{pend['total']['amount'] / 1e6:.2f}", pendingGroups=len(pend["groups"]),
+                            pendingWithMap=f"{pend['withMapGroups']['amount'] / 1e6:.1f}")
     return fx
 
 

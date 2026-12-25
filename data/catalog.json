@@ -1329,7 +1329,8 @@
     "Each title’s gain is allocated to the fixes that raise it; the remainder, where the roll already bills below the law-based figure from the same price, area and use, is a check item (rollBelow), not a proposal.",
     "Titles the roll bills above the law-based figure (for example vacant land at an escalated s.43 rate) add nothing and are listed separately for reconciliation.",
     "Scenario, not an assessment. Owners from the 2563 PDS 3 list are assumed unchanged; owner names are never published.",
-    "The count is the number of titles whose gain over the 2569 bill is at least 0.50 THB after leaving out roll-below-computation gaps under 100 THB per title (rounding and depreciation noise); 8,654 titles have any positive gain at all."
+    "The count is the number of titles whose gain over the 2569 bill is at least 0.50 THB after leaving out roll-below-computation gaps under 100 THB per title (rounding and depreciation noise); 8,654 titles have any positive gain at all.",
+    "Four more groups found by comparing the 2563, 2567 and 2569 rolls (data/pending-totals-2570.json) are shown beside this total as city-level estimates that wait for a municipal check. They are not part of this layer, its count or its CSV (owner decision D-21)."
    ],
    "scopeCounts": {
     "municipality": 40776,

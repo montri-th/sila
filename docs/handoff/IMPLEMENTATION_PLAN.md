@@ -1,6 +1,6 @@
 # แผนลงมือ: ศิลาสำหรับนักพัฒนาและ AI coding agent
 
-> ฉบับ 1.1 · 2026-12-24 · ไซต์ revision 2.0.3 (ฐาน 2.0.2 commit `74e41ec`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ · วันประมาณทั้งหมดเป็น Hypothesis
+> ฉบับ 1.2 · 2026-12-25 · ไซต์ revision 2.0.4 (ฐาน 2.0.3 commit `434b9f5`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ · วันประมาณทั้งหมดเป็น Hypothesis
 
 ## หลักการทำงาน
 
@@ -51,8 +51,8 @@ gantt
 
 | Gate | ระยะ | ต้องเสร็จ | ไม่ต้องรอให้เสร็จ | เกณฑ์ | ผู้รับรอง |
 |---|---|---|---|---|---|
-| G0 | phase-0 | S-00, S-03 | S-01, S-02, S-04, S-05, S-06 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; compare_shots.py reports 0 changes when a folder is compared with itself | developer runs the checks; owner reviews the S-00 pull request |
-| G1 | phase-1 | R-10, R-11, R-12, V-20 | R-13, V-21 | sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current; run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; screenshot comparison against main: 0 non-terrain images over threshold; app.js at most 1,200 lines; no new window globals except SilaApp; a performance receipt exists for the throttled phone profile | owner, after looking at the live site on a phone and a desktop |
+| G0 | phase-0 | S-00, S-03 | S-01, S-02, S-04, S-05, S-06 | sh qa/run-unit-checks.sh: 8 of 8 Node checks pass and expected figures current; run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 9 of 9 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; compare_shots.py reports 0 changes when a folder is compared with itself | developer runs the checks; owner reviews the S-00 pull request |
+| G1 | phase-1 | R-10, R-11, R-12, V-20 | R-13, V-21 | sh qa/run-unit-checks.sh: 8 of 8 Node checks pass and expected figures current; run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 9 of 9 flows; run_a11y.py: 34 views all ready, 0 violations; run_overflow.py: 0 bad runs of 112; publication-audit.py: pass with nothing in notScanned; gen-manifest.py --check: current; build_handoff.py --check: pass; screenshot comparison against main: 0 non-terrain images over threshold; app.js at most 1,200 lines; no new window globals except SilaApp; a performance receipt exists for the throttled phone profile | owner, after looking at the live site on a phone and a desktop |
 | G2 | phase-2 | — | F-30, F-31, F-32, F-33, F-34, F-35 | the task's owner decision is recorded with VERBATIM words and a date; public risk content has a human review receipt in qa/ (SAFE-01); publication audit passes; baseline criteria still hold | owner, per task |
 | G3 | phase-3 | X-50 | — | owner-reviewed design of the production path: the CityChat port package, decisions recorded 2026-10-22 (D-12); officer login, roles and access logs are built and tested in CityChat, outside this repository; this public prototype keeps its per-parcel layers by owner decision D-12 | owner |
 
@@ -114,6 +114,8 @@ gantt
 | D-18 | open | รหัสระเบียนภายในของบัญชีภาษีหนึ่งรหัสยังอยู่ในประวัติ git สาธารณะ (commit ก่อน 2.0.2) จะทำอย่างไร | คงประวัติไว้ตาม GIT-01: เป็นรหัสภายในหนึ่งรหัส ไม่มีชื่อ เลขบัตร หรือที่อยู่ / เขียนประวัติใหม่: ต้องยกเว้น GIT-01 ชั่วคราว ทุกสำเนาต้อง clone ใหม่ และ GitHub อาจยังเก็บสำเนาเก่าไว้ | คงประวัติไว้ และไม่ใส่รหัสภายในในไฟล์สาธารณะอีก (การตรวจข้อมูลส่วนบุคคลจับแล้ว) | — |
 | D-19 | open | ลิงก์ Google Drive ของข้อมูลดิบในไฟล์สาธารณะ (19 รายการ) จะคงไว้หรือเอาออก | คงไว้ แล้วตรวจสิทธิ์ทุกครั้งที่ release แก้ลิงก์ / เอา URL ออกจากไฟล์สาธารณะ เหลือชื่อแหล่งและวันที่ส่ง | เอา URL ออก: คนทั่วไปและเจ้าหน้าที่เทศบาลเปิดรายการเหล่านี้ไม่ได้อยู่แล้ว ลิงก์จึงไม่ช่วยผู้ใช้ แต่ถ้าวันหนึ่งสิทธิ์ใน Drive เปลี่ยน ลิงก์บนเว็บสาธารณะจะพาไปถึงข้อมูลดิบ | S-05 |
 | D-20 | decided | เผยแพร่รุ่น 2.0.3 (แก้ข้อความภาษีปี 2570 ตามเอกสารราชการ และช่องเจ้าของในการ์ดแปลง) อย่างไร | push branch เปิด pull request แล้วให้เจ้าของ merge เองตาม GIT-01 / push branch เปิด pull request แล้ว merge เข้า main เพื่อเผยแพร่ทันที / ยังไม่เผยแพร่ | push branch แล้วเปิด pull request | — |
+| D-21 | decided | เผยแพร่ยอดรวม 4 กลุ่มที่รอเทศบาลตรวจ (จากการเทียบบัญชีที่ดินปี 2563, 2567 และ 2569) บนหน้าแผนการเจรจาอย่างไร | ยอดรวมทั้งเมืองแยก 4 กลุ่ม ติดป้ายว่ารอเทศบาลตรวจ ไม่ระบุรายแปลง / แสดงรายแปลงบนแผนที่และรวมเข้าในยอดของกลุ่มข้อเสนอ / เก็บไว้ใช้ภายใน | ยอดรวมทั้งเมือง ไม่ระบุรายแปลง จนกว่าจะเทียบกับประวัติใบแจ้งประเมินของเทศบาล | — |
+| D-22 | open | เผยแพร่รายแปลงของ 4 กลุ่มที่รอตรวจ หรือประวัติการใช้ที่ดินสามปี (2563, 2567, 2569) บนเว็บหรือไม่ | ยังไม่เผยแพร่จนกว่าเทศบาลตรวจ / เผยแพร่เฉพาะแปลงที่เทศบาลยืนยันแล้ว / เผยแพร่ทุกแปลง | ยังไม่เผยแพร่ ให้เทศบาลตรวจกับประวัติใบแจ้งประเมินก่อน (DR-09) แล้วรวมเฉพาะที่ยืนยันแล้วเข้าในยอดรายแปลง | — |
 
 ### บันทึกคำตัดสินที่มีแล้ว
 
@@ -237,6 +239,16 @@ gantt
 - ความเสี่ยงที่เหลือ: ไม่ครอบคลุมการเผยแพร่ข้อมูลชนิดใหม่ (SAFE-02) หรือการเปลี่ยนวิธีคิดภาษี (DATA-04)
 - ที่มา: บทสนทนางาน 2026-12-24 19:42 น. หลังแจ้ง repository, branch และรายการไฟล์
 
+**D-21 · เผยแพร่ยอดรวม 4 กลุ่มที่รอเทศบาลตรวจ (จากการเทียบบัญชีที่ดินปี 2563, 2567 และ 2569) บนหน้าแผนการเจรจาอย่างไร**
+
+- คำของเจ้าของ (VERBATIM): "เพิ่ม แล้ว merge เลย"
+- เมื่อ: 2026-12-25 · ผู้ตัดสิน: เจ้าของงาน · มอบให้ผู้เขียนเลือก: ไม่
+- สิ่งที่เปลี่ยน: เจ้าของอนุมัติให้แสดงยอดรวมทั้งเมือง 4 กลุ่มใต้ยอดของกลุ่มบนแผนที่ ติดป้ายว่ารอเทศบาลตรวจ และให้ push branch add-2570-check-total เปิด pull request แล้ว merge เข้า main เป็นรุ่น 2.0.4 การอนุมัติให้ merge ใช้กับรุ่นนี้เท่านั้น
+- ผลในโค้ดหรือเอกสาร: data/pending-totals-2570.json ป้าย กลุ่มบนแผนที่ ในยอดเดิม และยอดที่สองบนหน้าแผนการเจรจา วิธีคิดยอดรายแปลงตาม DATA-04 ไม่เปลี่ยน
+- ทางเลือกที่ไม่ใช้: แสดงรายแปลงบนแผนที่ (ยังไม่ได้ตรวจ และ 353 โฉนดยังหาตำแหน่งบนแผนที่ไม่ได้); เก็บไว้ใช้ภายใน
+- ความเสี่ยงที่เหลือ: ยังไม่ได้เทียบกับประวัติใบแจ้งประเมิน (DR-09) และคำนวณนอก repository นี้จากบัญชีที่มีเลขโฉนด
+- ที่มา: บทสนทนางาน 2026-12-25 14:31 น. หลังแจ้ง repository, branch และรายการไฟล์
+
 ## ปัญหาที่งานในแผนแก้
 
 | ID | สถานะ | สรุป |
@@ -284,8 +296,8 @@ Set up and prove the baseline is green before changing code
 
 เกณฑ์รับงาน
 
-- sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current
-- run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows
+- sh qa/run-unit-checks.sh: 8 of 8 Node checks pass and expected figures current
+- run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 9 of 9 flows
 - run_a11y.py: 34 views all ready, 0 violations
 - run_overflow.py: 0 bad runs of 112
 - publication-audit.py: pass with nothing in notScanned
@@ -632,7 +644,7 @@ Move the tax views out of app.js with no visible change
 เกณฑ์รับงาน
 
 - screenshot comparison: 0 non-terrain images over threshold
-- 8 of 8 flows, axe 0 violations, overflow 0 of 112
+- 9 of 9 flows, axe 0 violations, overflow 0 of 112
 - node --check app.js and app-tax.js pass; unit checks pass
 - no new window globals except SilaApp (Object.keys(window) on the landing page before and after)
 - app.js is at least 800 lines shorter (the listed ranges total about 830 lines)
@@ -687,7 +699,7 @@ Move map drawing out of app.js
 
 - screenshot comparison: 0 non-terrain images over threshold
 - terrain-3d cases reach state ready or partial as before
-- 8 of 8 flows, axe 0, overflow 0 of 112
+- 9 of 9 flows, axe 0, overflow 0 of 112
 - no new window globals except SilaApp
 
 คำสั่งตรวจ
@@ -742,7 +754,7 @@ Move panels, cards and popups out; app.js keeps only start-up
 
 - app.js at most 1,200 lines and every app-*.js file under 1,600 lines
 - screenshot comparison: 0 non-terrain images over threshold
-- 8 of 8 flows, axe 0, overflow 0 of 112
+- 9 of 9 flows, axe 0, overflow 0 of 112
 - window.SilaExplorer.getState() returns the same keys as before
 
 คำสั่งตรวจ
@@ -1286,12 +1298,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "id": "sila-dev-handoff/implementation-plan",
   "title": "แผนลงมือสำหรับนักพัฒนาและ AI coding agent",
   "kind": "agent-ready implementation plan",
-  "version": "1.1",
-  "date": "2026-12-24",
+  "version": "1.2",
+  "date": "2026-12-25",
   "status": "current",
-  "supersedes": "1 (2026-10-21)",
-  "siteRevision": "2.0.3",
-  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
+  "supersedes": "1.1 (2026-12-24)",
+  "siteRevision": "2.0.4",
+  "baseCommit": "434b9f5270cabccadd12e6a2ae928722da770908",
   "language": "th (human prose), en (agent fields)",
   "generator": "tools/handoff/build_handoff.py",
   "evidenceLabels": [
@@ -1307,6 +1319,17 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "RECONSTRUCTED"
   ],
   "changeLog": [
+   {
+    "version": "1.2",
+    "date": "2026-12-25",
+    "changes": [
+     "ไซต์รุ่น 2.0.4 แสดงยอดรวมทั้งเมือง 4 กลุ่มที่รอเทศบาลตรวจ (3,025 โฉนด 10.21 ล้านบาทต่อปี) ใต้ยอดของกลุ่มบนแผนที่ในหน้าแผนการเจรจา ตามคำตัดสิน D-21 ไม่มีรายแปลง และไม่รวมในยอดเดิม",
+     "ป้ายยอดเดิมบอกว่านับเฉพาะกลุ่มบนแผนที่ ตัวเลขภาษีรายแปลงและยอด 2.36 ล้านบาทไม่เปลี่ยน (qa/expected-figures.json เท่าเดิม)",
+     "เพิ่ม data/pending-totals-2570.json พร้อมข้อตรวจ qa/check-pending-totals.cjs และ flow ที่ 9 ใน qa/browser/run_matrix.py",
+     "หน้าแผนการเจรจา เกษตรบนที่ดินราคาสูง และเจ้าของรายใหญ่ แสดงวันที่ของข้อมูลเป็น 19 ต.ค. 2569 ตามไฟล์ที่ใช้จริง (เดิม 5 ต.ค. 2569) พร้อมรายชื่อไฟล์ต้นทาง",
+     "บันทึกคำตัดสิน D-21 เพิ่มคำถาม D-22 (รายแปลงและประวัติการใช้ที่ดินสามปี) และข้อมูลที่ต้องขอ DR-09"
+    ]
+   },
    {
     "version": "1.1",
     "date": "2026-12-24",
@@ -1340,28 +1363,28 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "sources": [
    {
     "ref": "montri-th/sila@main",
-    "commit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
-    "observedAt": "2026-12-24"
+    "commit": "434b9f5270cabccadd12e6a2ae928722da770908",
+    "observedAt": "2026-12-25"
    },
    {
     "ref": "Landometer Master Brand Brief v0.5.3",
     "sha256": "33041749f59bca930459dccc3637bad1a4884bf4cecc8e1a543f8ec3771fe87c",
-    "observedAt": "2026-12-24"
+    "observedAt": "2026-12-25"
    },
    {
     "ref": "CityChat Product Brief v4",
     "sha256": "0cb900937a7f0a35f78fa5212bb216b128308ecd4b7ed3af05be3301cbf166ef",
-    "observedAt": "2026-12-24"
+    "observedAt": "2026-12-25"
    },
    {
     "ref": "lds-0.9.7-landometer-standalone-r1",
     "sha256": "d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96",
-    "observedAt": "2026-12-24"
+    "observedAt": "2026-12-25"
    },
    {
     "ref": "citychat-addon-0.9.2-lds-0.9.7-r1",
     "sha256": "345ef4054d7a646a73a8b369549c58c8b11d3190e39de5aa0f59704d6a3223ad",
-    "observedAt": "2026-12-24"
+    "observedAt": "2026-12-25"
    }
   ]
  },
@@ -1842,12 +1865,59 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "meaning": "commit รุ่น 2.0.3 บน main และ build-manifest.json รุ่น 2.0.3 ซึ่งรวมบันทึกคำตัดสินของ pull request #1",
     "openRisk": "ไม่ครอบคลุมการเผยแพร่ข้อมูลชนิดใหม่ (SAFE-02) หรือการเปลี่ยนวิธีคิดภาษี (DATA-04)",
     "source": "บทสนทนางาน 2026-12-24 19:42 น. หลังแจ้ง repository, branch และรายการไฟล์"
+   },
+   {
+    "id": "D-21",
+    "status": "decided",
+    "question": "เผยแพร่ยอดรวม 4 กลุ่มที่รอเทศบาลตรวจ (จากการเทียบบัญชีที่ดินปี 2563, 2567 และ 2569) บนหน้าแผนการเจรจาอย่างไร",
+    "options": [
+     "ยอดรวมทั้งเมืองแยก 4 กลุ่ม ติดป้ายว่ารอเทศบาลตรวจ ไม่ระบุรายแปลง",
+     "แสดงรายแปลงบนแผนที่และรวมเข้าในยอดของกลุ่มข้อเสนอ",
+     "เก็บไว้ใช้ภายใน"
+    ],
+    "recommendation": "ยอดรวมทั้งเมือง ไม่ระบุรายแปลง จนกว่าจะเทียบกับประวัติใบแจ้งประเมินของเทศบาล",
+    "blocks": [],
+    "decision": "เจ้าของอนุมัติให้แสดงยอดรวมทั้งเมือง 4 กลุ่มใต้ยอดของกลุ่มบนแผนที่ ติดป้ายว่ารอเทศบาลตรวจ และให้ push branch add-2570-check-total เปิด pull request แล้ว merge เข้า main เป็นรุ่น 2.0.4 การอนุมัติให้ merge ใช้กับรุ่นนี้เท่านั้น",
+    "ownerWords": "เพิ่ม แล้ว merge เลย",
+    "quoteLabel": "VERBATIM",
+    "decidedBy": "เจ้าของงาน",
+    "decidedAt": "2026-12-25",
+    "delegatedToAuthor": false,
+    "rejectedAlternatives": [
+     "แสดงรายแปลงบนแผนที่ (ยังไม่ได้ตรวจ และ 353 โฉนดยังหาตำแหน่งบนแผนที่ไม่ได้)",
+     "เก็บไว้ใช้ภายใน"
+    ],
+    "meaning": "data/pending-totals-2570.json ป้าย กลุ่มบนแผนที่ ในยอดเดิม และยอดที่สองบนหน้าแผนการเจรจา วิธีคิดยอดรายแปลงตาม DATA-04 ไม่เปลี่ยน",
+    "openRisk": "ยังไม่ได้เทียบกับประวัติใบแจ้งประเมิน (DR-09) และคำนวณนอก repository นี้จากบัญชีที่มีเลขโฉนด",
+    "source": "บทสนทนางาน 2026-12-25 14:31 น. หลังแจ้ง repository, branch และรายการไฟล์"
+   },
+   {
+    "id": "D-22",
+    "status": "open",
+    "question": "เผยแพร่รายแปลงของ 4 กลุ่มที่รอตรวจ หรือประวัติการใช้ที่ดินสามปี (2563, 2567, 2569) บนเว็บหรือไม่",
+    "options": [
+     "ยังไม่เผยแพร่จนกว่าเทศบาลตรวจ",
+     "เผยแพร่เฉพาะแปลงที่เทศบาลยืนยันแล้ว",
+     "เผยแพร่ทุกแปลง"
+    ],
+    "recommendation": "ยังไม่เผยแพร่ ให้เทศบาลตรวจกับประวัติใบแจ้งประเมินก่อน (DR-09) แล้วรวมเฉพาะที่ยืนยันแล้วเข้าในยอดรายแปลง",
+    "blocks": [],
+    "decision": "",
+    "ownerWords": "",
+    "quoteLabel": "",
+    "decidedBy": "",
+    "decidedAt": "",
+    "delegatedToAuthor": false,
+    "rejectedAlternatives": [],
+    "meaning": "",
+    "openRisk": "ถ้าแสดงก่อนตรวจ เจ้าของที่ดินอาจถูกเข้าใจว่าค้างภาษีทั้งที่ยังไม่มีการแจ้งประเมิน",
+    "source": "D-21"
    }
   ]
  },
  "repo": {
   "name": "montri-th/sila",
-  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
+  "baseCommit": "434b9f5270cabccadd12e6a2ae928722da770908",
   "branch": "main",
   "reviewChannel": "GitHub pull request to main; the owner reviews and merges; never force-push main",
   "qualityGates": [
@@ -1914,7 +1984,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "locked": [
    {
     "path": "reference/tax-map-method.md",
-    "sha256": "4b850a4f0c47b2a4a7e9ebf46f555c13b9e3842be5337b10139d9b8d8ea004a9",
+    "sha256": "acb16d8ff08f12762da413b88f3f39095631a897fc5822a8854a9e8ff01dd7a5",
     "governs": "tax method, baseline rule, what is not published, requests to the municipality"
    },
    {
@@ -2148,8 +2218,8 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "S-06"
    ],
    "criteria": [
-    "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
+    "sh qa/run-unit-checks.sh: 8 of 8 Node checks pass and expected figures current",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 9 of 9 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",
@@ -2173,8 +2243,8 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "V-21"
    ],
    "criteria": [
-    "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
+    "sh qa/run-unit-checks.sh: 8 of 8 Node checks pass and expected figures current",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 9 of 9 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",
@@ -2269,8 +2339,8 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "Set S-00 to done in tools/handoff/plan_data.py with the date and the tool versions used, rebuild the handoff, and open a pull request with only that change."
    ],
    "acceptance": [
-    "sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
+    "sh qa/run-unit-checks.sh: 8 of 8 Node checks pass and expected figures current",
+    "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 9 of 9 flows",
     "run_a11y.py: 34 views all ready, 0 violations",
     "run_overflow.py: 0 bad runs of 112",
     "publication-audit.py: pass with nothing in notScanned",
@@ -2713,7 +2783,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    ],
    "acceptance": [
     "screenshot comparison: 0 non-terrain images over threshold",
-    "8 of 8 flows, axe 0 violations, overflow 0 of 112",
+    "9 of 9 flows, axe 0 violations, overflow 0 of 112",
     "node --check app.js and app-tax.js pass; unit checks pass",
     "no new window globals except SilaApp (Object.keys(window) on the landing page before and after)",
     "app.js is at least 800 lines shorter (the listed ranges total about 830 lines)",
@@ -2785,7 +2855,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "acceptance": [
     "screenshot comparison: 0 non-terrain images over threshold",
     "terrain-3d cases reach state ready or partial as before",
-    "8 of 8 flows, axe 0, overflow 0 of 112",
+    "9 of 9 flows, axe 0, overflow 0 of 112",
     "no new window globals except SilaApp"
    ],
    "verify": [
@@ -2858,7 +2928,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "acceptance": [
     "app.js at most 1,200 lines and every app-*.js file under 1,600 lines",
     "screenshot comparison: 0 non-terrain images over threshold",
-    "8 of 8 flows, axe 0, overflow 0 of 112",
+    "9 of 9 flows, axe 0, overflow 0 of 112",
     "window.SilaExplorer.getState() returns the same keys as before"
    ],
    "verify": [

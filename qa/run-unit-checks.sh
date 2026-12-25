@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
-# Run every Node check in qa/ (tax engine, tax calculator, terrain, public aggregates, map pick, house points, FABDEM layer),
-# then confirm qa/expected-figures.json still matches the tax engine and data/parcel-tax.json.
+# Run every Node check in qa/ (tax engine, tax calculator, terrain, public aggregates, pending totals, map pick,
+# house points, FABDEM layer), then confirm qa/expected-figures.json still matches the tax engine and data/parcel-tax.json.
 # Synthetic inputs or published data only; no network. Usage (repository root): sh qa/run-unit-checks.sh
 # Side effect: check-fabdem-layer.cjs and check-terrain-3d.cjs rewrite their receipts (qa/revision-1.8-terrain-fixtures.json,
 # qa/revision-1.9-terrain3d-fixtures.json); the bytes stay the same unless the checks themselves changed.

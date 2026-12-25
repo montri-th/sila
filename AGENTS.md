@@ -42,7 +42,7 @@ Live: https://montri-th.github.io/sila/ · Repository: montri-th/sila (GitHub Pa
 ```sh
 python3 server.py --port 8768 > /dev/null 2>&1 &   # loopback preview in the background: http://127.0.0.1:8768/
 until curl -sf -o /dev/null http://127.0.0.1:8768/; do sleep 0.5; done   # wait until the preview answers
-sh qa/run-unit-checks.sh                            # Node checks (tax engine, calculator, terrain, aggregates, map pick, house points, FABDEM) + figures --check
+sh qa/run-unit-checks.sh                            # Node checks (tax engine, calculator, terrain, aggregates, pending totals, map pick, house points, FABDEM) + figures --check
 node qa/compute-figures.cjs --out qa/expected-figures.json   # after any change to data/parcel-tax.json or tax-engine.js
 python3 qa/browser/run_matrix.py --base http://127.0.0.1:8768/ --out release-evidence/matrix.json --shots release-evidence/shots
 python3 qa/browser/run_a11y.py --base http://127.0.0.1:8768/ --out release-evidence/a11y.json
@@ -138,6 +138,7 @@ Test hook: `window.SilaExplorer.getState()` (dataset, mission, scope, record, re
 - Numbers of exactly 11 or 13 digits in committed text (not inside a longer number or a decimal) trip the publication audit's house-code and ID patterns; write big amounts in millions or add a narrow, reasoned allowlist rule.
 - The publication audit cannot read images, fonts or PDFs: it returns review for any binary file not covered by a reviewed binary rule in tools/publication-audit-allowlist.json (README screenshots are pinned by SHA-256, so a new screenshot needs a person's look first).
 - sh qa/run-unit-checks.sh rewrites qa/revision-1.8-terrain-fixtures.json and qa/revision-1.9-terrain3d-fixtures.json; the bytes stay the same unless those checks changed, so a diff there means a check changed.
+- data/pending-totals-2570.json holds city totals computed outside this repository from rolls that carry deed numbers (D-21). Never edit the amounts by hand and never add per-title rows. qa/check-pending-totals.cjs fails when tax-engine.js or data/parcel-tax.json change the total of the groups on the map, because overlaps must be recomputed: ask the owner for a new run.
 - The browser checks count a same-origin response of 400 or more as a page error, except two files that are absent on purpose: data/flood-lowground.geojson (until the owner approves it, F-30) and data/streetview-coverage.json (until D-10 and F-33). A case that never reaches ready fails.
 
 ## Evidence words

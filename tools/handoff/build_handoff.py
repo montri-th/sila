@@ -755,7 +755,7 @@ def render_agents(team_notes):
                        "If a rule below blocks the task, stop and ask the owner; do not work around it."]))
     o.append("\n## Rules\n\n" + table(["ID", "Rule", "Checked by"], [[i["id"], i["rule"], i["check"]] for i in H.INVARIANTS]))
     o.append("\n## Commands\n\n" + code([SERVER_START, SERVER_WAIT,
-                                         "sh qa/run-unit-checks.sh                            # Node checks (tax engine, calculator, terrain, aggregates, map pick, house points, FABDEM) + figures --check",
+                                         "sh qa/run-unit-checks.sh                            # Node checks (tax engine, calculator, terrain, aggregates, pending totals, map pick, house points, FABDEM) + figures --check",
                                          "node qa/compute-figures.cjs --out qa/expected-figures.json   # after any change to data/parcel-tax.json or tax-engine.js",
                                          "python3 qa/browser/run_matrix.py --base http://127.0.0.1:8768/ --out release-evidence/matrix.json --shots release-evidence/shots",
                                          "python3 qa/browser/run_a11y.py --base http://127.0.0.1:8768/ --out release-evidence/a11y.json",

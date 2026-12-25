@@ -1,6 +1,6 @@
 # แหล่งอ้างอิงและสัญญาที่ล็อก
 
-> ฉบับ 1.1 · 2026-12-24 · ไซต์ revision 2.0.3 (ฐาน 2.0.2 commit `74e41ec`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ
+> ฉบับ 1.2 · 2026-12-25 · ไซต์ revision 2.0.4 (ฐาน 2.0.3 commit `434b9f5`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ
 
 ## ลำดับอำนาจ
 
@@ -22,7 +22,7 @@
 
 | ไฟล์ | SHA-256 | กำกับ |
 |---|---|---|
-| reference/tax-map-method.md | `4b850a4f0c47b2a4a7e9ebf46f555c13b9e3842be5337b10139d9b8d8ea004a9` | tax method, baseline rule, what is not published, requests to the municipality |
+| reference/tax-map-method.md | `acb16d8ff08f12762da413b88f3f39095631a897fc5822a8854a9e8ff01dd7a5` | tax method, baseline rule, what is not published, requests to the municipality |
 | reference/tax-calculator-rules.md | `489dfa13c1082d057d2f4a51ce6c8886a3a9c580efc390b99dc9c143d3a7a6a8` | one-parcel calculator rules and legal sources |
 | reference/public-summary-contract.md | `01d7fc428db576068c1791897bfddfee817b4ed21734133fe6911b7339db87fb` | municipality-level summaries and the public versus officer boundary |
 | reference/public-summary-contract.json | `6688ed1f0b9b3f4626be458740186694babd5f4ef9ea5832c01f4e86b180d7f4` | machine form of the public summary contract |
