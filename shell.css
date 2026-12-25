@@ -128,6 +128,22 @@
 .init-name { font-size: 13px; line-height: 1.4; font-weight: 600; min-width: 0; }
 .init-name small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
 .init-amount { font-family: "JetBrains Mono", "IBM Plex Sans Thai", monospace; font-weight: 400; font-synthesis: none; font-size: 15px; white-space: nowrap; }
+/* city totals that wait for a municipal check (revision 2.0.4): same type as the groups above, no colour swatch because nothing is on the map */
+.summary-pending { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hairline); }
+.summary-pending[hidden] { display: none; }
+.summary-pending > div { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.summary-pending strong { display: flex; align-items: baseline; gap: 0 6px; font-family: "JetBrains Mono", "IBM Plex Sans Thai", monospace; font-weight: 400; font-synthesis: none; font-size: 22px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.summary-pending strong .metric-unit { font-family: "Bai Jamjuree", sans-serif; font-size: 12px; font-weight: 600; color: var(--secondary); }
+.summary-pending > span { flex: 1 1 200px; min-width: 0; font-size: 12px; line-height: 1.5; color: var(--secondary); }
+.summary-pending .summary-scope { margin-left: 0; min-height: 32px; padding: 0 12px; font-size: 12px; }
+.pending-card { margin: 14px 0 12px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.pending-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+.pending-head h3 { margin: 0; font-size: 14px; line-height: 1.5; }
+.pending-head h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.pending-list { list-style: none; margin: 10px 0; padding: 0; }
+.pending-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hairline); }
+.pending-row .init-name small + small { margin-top: 2px; color: var(--secondary); }
+.pending-sum { margin: 0 0 8px; padding-top: 8px; border-top: 1px solid var(--hairline); font-size: 13px; line-height: 1.6; font-weight: 600; }
 .init-chip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px 1px 6px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--alt); font-size: 11px; line-height: 1.6; color: var(--primary); }
 .init-chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--chip); border: 1px solid rgba(24, 35, 39, 0.35); flex: none; }
 .focus-card { margin: 0 0 12px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }

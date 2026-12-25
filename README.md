@@ -1,7 +1,7 @@
 ---
 artifact_id: sila-citymeter-officer-prototype-20261005
-artifact_revision: "2.0.3"
-updated_on: "2026-12-24"
+artifact_revision: "2.0.4"
+updated_on: "2026-12-25"
 product: CityChat / Officer CityMETER
 municipality: เทศบาลเมืองศิลา
 source_received_on: "2026-10-05"
@@ -14,10 +14,10 @@ runtime_dataset_count: 30
 revision_1_8_analytic_views: 3
 revision_1_9_views: 2
 revision_2_0_views: 4
-additional_source_received_on: "2026-10-20"
+additional_source_received_on: "2026-12-24"
 release_state: source_release_provider_attestation_separate
-published_revision_before_update: "2.0.2"
-published_commit_before_update: "74e41ec"
+published_revision_before_update: "2.0.3"
+published_commit_before_update: "434b9f5"
 additional_view: area_overview
 release_mode: owner_authorized_static_prototype
 publish_repository: montri-th/sila
@@ -30,6 +30,22 @@ municipal_writes: false
 ---
 
 # ศิลา · CityChat CityMETER สำหรับเจ้าหน้าที่
+
+## รุ่นย่อย 2.0.4 · ยอดที่รอเทศบาลตรวจ
+
+หน้าแผนการเจรจาแสดงสองยอดแยกกัน และบอกว่าแต่ละยอดนับอะไร
+
+| ยอด | นับอะไร | โฉนด | บาทต่อปี |
+|---|---|---:|---:|
+| กลุ่มบนแผนที่ | 8 กลุ่มข้อเสนอ เทียบกับที่เรียกเก็บปี 2569 ไม่เปลี่ยนจากรุ่นก่อน | 1,416 (บนแผนที่ 1,410) | 2,357,411 |
+| รอเทศบาลตรวจ | อีก 4 กลุ่มจากการเทียบบัญชีที่ดินปี 2563, 2567 และ 2569 | 3,025 | 10,205,918 |
+
+- **4 กลุ่มที่รอตรวจ:** ที่ดินว่างที่ครบปีขึ้นอัตราจาก 0.3% เป็น 0.6% 4,023,827 บาท (2,323 โฉนด) · เกษตรมูลค่าสูงที่บัญชีเดิมเคยระบุว่าว่าง 2,616,434 (64) · ที่ดินว่างที่เปลี่ยนเป็นเกษตรหลังต้นปี 2567 1,840,392 (612) · โฉนดที่บัญชีปี 2569 ไม่มีตัวเลขภาษี 1,725,264 (34) มี 8 โฉนดอยู่ในสองกลุ่ม ยอดรวมจึงเป็น 3,025 ไม่ใช่ 3,033
+- **เป็นยอดรวมทั้งเมืองเท่านั้น** ไม่มีรายแปลงบนแผนที่ ในรายการ หรือใน CSV และไม่รวมในยอดเดิม เพราะยังไม่ได้เทียบกับประวัติใบแจ้งประเมินของเทศบาล เป็นค่าประมาณเพื่อจัดลำดับงานตรวจ ไม่ใช่รายได้ที่คาดว่าจะได้
+- **วิธีคิด:** [วิธีทำแผนที่ภาษี](reference/tax-map-method.md) หัวข้อ ยอดรวมทั้งเมืองที่รอเทศบาลตรวจ · ตัวเลขอยู่ใน [ไฟล์ยอดรวม](data/pending-totals-2570.json)
+- **แก้วันที่ของข้อมูล:** แผนการเจรจา เกษตรบนที่ดินราคาสูง และเจ้าของรายใหญ่ แสดง 19 ต.ค. 2569 ตามไฟล์ที่ใช้จริง เดิมแสดง 5 ต.ค. 2569 และแท็บที่มาแสดงรายชื่อไฟล์ต้นทาง
+
+ผลตรวจบน tree นี้: [เบราว์เซอร์](qa/revision-2.0.4-browser-checks.json) · [การเข้าถึง](qa/revision-2.0.4-accessibility-checks.json) · [มือถือ 112 สถานะ](qa/revision-2.0.4-phone-overflow.json) · [ข้อมูลส่วนบุคคล](qa/revision-2.0.4-publication-audit.json)
 
 ## รุ่นย่อย 2.0.3 · แก้ข้อความเรื่องภาษีปี 2570 ตามเอกสารราชการ
 

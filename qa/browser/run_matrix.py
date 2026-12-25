@@ -224,6 +224,28 @@ async def run_flows(browser, base, fx, out, origin):
     out["flows"]["terrain3D"] = {"defaultExaggeration2": d0.get("exaggeration") == "2", "bearing0": d0.get("bearing") in ("0", "-0", None),
                                  "state": d0.get("terrain3dState") or None, "pageErrors": errs[:5]}
     await ctx.close()
+    # 9 City totals that wait for a municipal check: beside the map total, whole city only, nothing per title
+    ctx, pg, errs = await new_page(browser, D, origin=origin)
+    await pg.goto(base + "?dataset=negotiate&mission=tax&basemap=none", wait_until="domcontentloaded"); await wait_ready(pg)
+    want, city = exp.get("pendingMillions"), exp.get("cityGainMillions")
+    head = await pg.evaluate("() => ({top: document.getElementById('summary-metrics').innerText, row: document.getElementById('summary-pending').hidden ? '' : document.getElementById('summary-pending').innerText})")
+    await pg.click("[data-show-pending]"); await pg.wait_for_timeout(600)
+    block = await pg.evaluate("""() => { const c = document.getElementById('pending-totals'), t = document.getElementById('pending-title').getBoundingClientRect();
+      return {focus: document.activeElement?.id, rows: c.querySelectorAll('.pending-row').length, text: c.innerText, links: c.querySelectorAll('[data-record], [data-goto], a').length,
+              clear: t.top >= document.querySelector('.panel-top').getBoundingClientRect().bottom - 1 && t.bottom <= innerHeight} }""")
+    await pg.goto(base + "?dataset=negotiate&mission=tax&basemap=none&scope=v12", wait_until="domcontentloaded"); await wait_ready(pg)
+    vill = await pg.evaluate("() => ({hidden: document.getElementById('summary-pending').hidden, text: document.getElementById('pending-totals')?.innerText || ''})")
+    await pg.goto(base + "?dataset=negotiate&mission=tax&basemap=none&adj=10", wait_until="domcontentloaded"); await wait_ready(pg)
+    slid = await pg.evaluate("() => document.getElementById('pending-totals')?.innerText || ''")
+    summed = f"+{exp.get('pendingWithMap')}"
+    out["flows"]["pendingTotals"] = {
+        "cityRowShown": bool(want) and f"+{want}" in head["row"] and "รอเทศบาลตรวจ" in head["row"],
+        "mapTotalUnchanged": bool(city) and city in head["top"] and want not in head["top"] and "กลุ่มบนแผนที่" in head["top"],
+        "groupsListed": block["rows"] == exp.get("pendingGroups"), "sumWithMapGroups": summed in block["text"],
+        "headingFocusedAndClear": block["focus"] == "pending-title" and block["clear"], "noTitleLinks": block["links"] == 0,
+        "villageKeepsItCityWide": vill["hidden"] and "ทั้งเมือง" in vill["text"] and summed not in vill["text"],
+        "noSumAtAssumedPrices": f"+{want}" in slid.replace("\n", "") and summed not in slid, "pageErrors": errs[:5]}
+    await ctx.close()
 
 
 async def main():

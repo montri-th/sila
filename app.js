@@ -123,6 +123,7 @@
     parcelTaxStatus: "pending",
     taxResult: null,
     popStructure: null,
+    pending: null,   // city totals that wait for a municipal check (revision 2.0.4)
     hoverLayer: null,
     hoverTooltip: null,
     hoverFrame: 0,
@@ -239,6 +240,10 @@
     taxmap: [
       "แปลงที่ดินจากแผนที่แปลง กับภาษีต่อโฉนดจาก ภ.ด.ส.7 ปี 2569 ที่จับคู่ได้ ไม่ใช่จำนวนผู้เสียภาษี",
       "Parcels from the parcel map with 2569 tax per title from PDS 7 where matched; not a count of taxpayers",
+    ],
+    negotiate: [
+      "แปลงบนแผนที่ที่ภาษีตามกฎหมายสูงกว่ายอดที่เรียกเก็บปี 2569 เมื่อใช้ข้อเสนอที่เลือก ไม่ใช่จำนวนผู้เสียภาษี",
+      "Parcels on the map whose law-based tax with the selected fixes is above the 2569 bill; not a count of taxpayers",
     ],
     properties: [
       "ทรัพย์สิน 1 รายการ = แปลงที่ติดกันของเจ้าของเดียวกันในบัญชี ภ.ด.ส.3 ปี 2563 หรือแปลงเดียวที่มีเจ้าของ ไม่ใช่จำนวนเจ้าของ",
@@ -770,8 +775,8 @@
       items = [[null, text("กำลังเปิดข้อมูลแปลง", "loading parcels")]];
     } else if (S.dataset === "negotiate") {
       const t = initiativeTotals(), e = t && S.initiative ? t.list.find((x) => x.id === S.initiative) : null;
-      if (S.initiative) items = [[`+${moneyShort(e ? e.sum : 0)}`, text(`เก็บเพิ่มได้ต่อปี · ${initiativeShort(S.initiative)}`, `a year · ${initiativeShort(S.initiative)}`)], [e ? e.parcels : 0, text("แปลงที่ต้องเจรจา", "titles to negotiate")], [t && t.gain ? `${fixed(((e ? e.sum : 0) / t.gain) * 100, 0)} %` : null, text("ของยอดเก็บเพิ่มได้ทั้งหมด", "of the total gain")]];
-      else items = [[t ? `+${moneyShort(t.gain)}` : null, text("เก็บเพิ่มได้ต่อปี", "can be added a year")], [t ? t.parcels : null, text("แปลงที่ต้องเจรจา", "titles to negotiate")], [t && t.billed ? `+${fixed((t.gain / t.billed) * 100, 1)} %` : null, text("เพิ่มจากที่เรียกเก็บปี 2569", "over the 2569 bill")]];
+      if (S.initiative) items = [[`+${moneyShort(e ? e.sum : 0)}`, text(`เก็บเพิ่มได้ต่อปี · ${initiativeShort(S.initiative)}`, `a year · ${initiativeShort(S.initiative)}`)], [e ? e.parcels : 0, text("แปลงที่ต้องเจรจา", "titles to negotiate")], [t && t.gain ? `${fixed(((e ? e.sum : 0) / t.gain) * 100, 0)} %` : null, text("ของยอดทุกกลุ่มบนแผนที่", "of all groups on the map")]];
+      else items = [[t ? `+${moneyShort(t.gain)}` : null, t ? text(`เก็บเพิ่มได้ต่อปี · ${num(t.list.length)} กลุ่มบนแผนที่`, `can be added a year · ${num(t.list.length)} groups on the map`) : text("เก็บเพิ่มได้ต่อปี", "can be added a year")], [t ? t.parcels : null, text("แปลงที่ต้องเจรจา", "titles to negotiate")], [t && t.billed ? `+${fixed((t.gain / t.billed) * 100, 1)} %` : null, text("เพิ่มจากที่เรียกเก็บปี 2569", "over the 2569 bill")]];
     } else if (S.dataset === "agriwatch") {
       const l = agriWatchScope();
       items = [[`+${moneyShort(l.reduce((a, w) => a + (w.potential || 0), 0))}`, text("ต่อปี ถ้าตรวจพบว่าไม่ได้ทำประโยชน์", "a year if found unused")], [l.length, text("แปลงเกษตรมูลค่า 5 ล้านขึ้นไป", "farm titles worth 5M+")], [moneyShort(l.reduce((a, w) => a + (w.billed69 || 0), 0)), text("เรียกเก็บปี 2569 ตามอัตราเกษตร", "billed in 2569 at farm rates")]];
@@ -811,6 +816,12 @@
       )
       .join("");
     $("summary-metrics").hidden = !items.length;
+    /* Whole city, all groups: the second amount that waits for a municipal check, kept apart from the first (D-21). */
+    const pend = S.dataset === "negotiate" && S.scope.type === "municipality" && !S.initiative ? S.pending : null;
+    $("summary-pending").hidden = !pend;
+    $("summary-pending").innerHTML = pend
+      ? `<div><strong>${metricHTML(`+${moneyShort(pend.total.amount)}`)}</strong>${pendingChip()}</div><span>${esc(text(`อีก ${num(pend.groups.length)} กลุ่ม ยังไม่รวมในยอดข้างบนและไม่อยู่บนแผนที่`, `${num(pend.groups.length)} more groups, not in the amount above and not on the map`))}</span><button type="button" class="summary-scope" data-show-pending>${esc(text(`ดู ${num(pend.groups.length)} กลุ่ม`, `See the ${num(pend.groups.length)} groups`))}</button>`
+      : "";
     const assumedPrices = (S.appraisalAdj || S.bldAdj) && ["taxmap", "properties", "negotiate", "portfolio"].includes(S.dataset);
     $("summary-note").textContent = assumedPrices
       ? text("ตัวเลขปี 2570 นี้ใช้ราคาที่สมมติจากแถบ · ปี 2570 จริงใช้ราคารอบเดิม ราคารอบใหม่เริ่มปีภาษี 2571", "These 2570 figures use the assumed prices from the sliders · tax year 2570 itself keeps the current prices; the new round starts with tax year 2571")
@@ -1388,20 +1399,27 @@
             (d.sourceFolders || []).includes(f.folder || f.title || f.name),
           );
     const notes = plainCaveatList(d);
-    return `<section class="panel-section"><div class="section-title"><h2>${text("ข้อควรรู้ก่อนใช้", "Know before you use it")}</h2>${Missions?.status[d.status] ? `<span class="status-label">${esc(text(...Missions.status[d.status]))}</span>` : ""}</div><ul class="notes-list">${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>${["taxmap", "appraisal", "buildings"].includes(S.dataset) ? `<p class="small-note"><a href="https://github.com/montri-th/sila/blob/main/reference/tax-map-method.md" target="_blank" rel="noopener">${text("อ่านวิธีจับคู่และวิธีคิดภาษีฉบับเต็ม", "Read the full matching and tax method")}</a></p>` : ""}</section><div class="section-title"><h2>${text("ข้อมูลนี้มาจากไหน", "Where this data comes from")}</h2></div><dl class="source-dl"><dt>${text("ตัวเลขนับอะไร", "What is counted")}</dt><dd>${esc(text(...(hints[S.dataset] || ["จำนวนรายการจากไฟล์ ไม่ใช่จำนวนคนหรือครัวเรือนที่ยืนยันแล้ว", "Rows from the files, not verified people or households"])))}</dd><dt>${text("นับในพื้นที่ไหน", "Which area is counted")}</dt><dd>${esc(scopeLabel())} · ${["flood", "terrain"].includes(S.dataset) ? text("ชุดนี้ยังไม่ได้ผูกกับพื้นที่บนแผนที่", "This dataset is not tied to map areas yet") : text("นับสิ่งที่อยู่ในเส้นขอบเขต ไม่ขึ้นกับการเลื่อนแผนที่", "Counts what lies inside the boundary, regardless of map panning")}</dd><dt>${text("เทศบาลส่งข้อมูลเมื่อ", "Received from the municipality")}</dt><dd>${NEW_LAYERS_19OCT.has(S.dataset) ? text("19 ตุลาคม 2569", "19 October 2026") : text("5 ตุลาคม 2569", "5 October 2026")} · ${text("ไม่ใช่วันที่สำรวจ", "not the survey date")}</dd><dt>${text("ตำแหน่งบนแผนที่", "Map positions")}</dt><dd>${["flood", "terrain"].includes(S.dataset) ? text("ยังไม่มีตำแหน่งที่ตรวจแล้ว", "No checked positions yet") : (["parcels", "taxmap", "appraisal", "houses", "popgrid"].includes(S.dataset) ? text("อ่านเป็น Indian 1975 UTM 48N (EPSG:24048) แล้วแปลงเป็น WGS84 · รอเทศบาลรับรอง", "Read as Indian 1975 UTM 48N (EPSG:24048), shown in WGS84 · awaiting municipal confirmation") : S.dataset === "buildings" ? text("รูปอาคารส่งมาเป็น WGS84", "Footprints supplied in WGS84") : d.sourceCRS?.join(", ")) || text("ตามไฟล์ขอบเขตที่ได้รับ", "Supplied boundary files")} · ${text("ยังไม่ได้ตรวจความแม่นยำในพื้นที่จริง", "field accuracy not yet checked")}</dd></dl>${!sourceFolders.length && SOURCE_FILES_19OCT[S.dataset] ? `<section class="panel-section" style="margin-top:24px"><div class="section-title"><h2>${text("ไฟล์ต้นทาง", "Source files")}</h2></div><ul class="notes-list">${SOURCE_FILES_19OCT[S.dataset].map((x) => `<li>${esc(text(...x))}</li>`).join("")}</ul><p class="small-note">${text("ไฟล์ต้นฉบับมีข้อมูลส่วนบุคคล จึงไม่เปิดให้ดาวน์โหลดจากหน้านี้", "The original files hold personal data, so they are not downloadable here.")}</p></section>` : ""}<section class="panel-section" style="margin-top:24px"${!sourceFolders.length && !d.sourceUrl ? " hidden" : ""}><div class="section-title"><h2>${text("โฟลเดอร์ต้นทาง", "Source folders")}</h2><span>${num(sourceFolders.length)}</span></div>${sourceFolders.map((f) => `<a class="source-folder" target="_blank" rel="noopener" href="${esc(f.url || f.sourceUrl || "https://drive.google.com/drive/folders/" + f.id)}">${esc(f.folder || f.title || f.name)}<span>${num(f.fileCount ?? f.componentCount ?? f.inventoryComponents ?? f.files?.length)} ${text("ไฟล์ประกอบ", "file components")} · ${text("เปิดใน Google Drive", "open in Google Drive")}</span></a>`).join("")}${!sourceFolders.length && d.sourceUrl ? `<a class="mini-action" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${text("เปิดต้นทาง", "Open source")}</a>` : ""}</section>${S.dataset === "flood" ? S.docs.documents.map((x) => `<article class="document-card"><h3>${esc(x.title)}</h3><p>${text("เอกสารประกอบการวางแผน ไม่ใช่สถานการณ์ปัจจุบัน", "Planning document, not current conditions")}</p><a href="${esc(x.url)}" target="_blank" rel="noopener">${text("อ่านเอกสารต้นฉบับ", "Read original document")}</a></article>`).join("") : ""}<div id="context-actions"></div>`;
+    return `<section class="panel-section"><div class="section-title"><h2>${text("ข้อควรรู้ก่อนใช้", "Know before you use it")}</h2>${Missions?.status[d.status] ? `<span class="status-label">${esc(text(...Missions.status[d.status]))}</span>` : ""}</div><ul class="notes-list">${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>${["taxmap", "appraisal", "buildings"].includes(S.dataset) ? `<p class="small-note"><a href="https://github.com/montri-th/sila/blob/main/reference/tax-map-method.md" target="_blank" rel="noopener">${text("อ่านวิธีจับคู่และวิธีคิดภาษีฉบับเต็ม", "Read the full matching and tax method")}</a></p>` : ""}</section><div class="section-title"><h2>${text("ข้อมูลนี้มาจากไหน", "Where this data comes from")}</h2></div><dl class="source-dl"><dt>${text("ตัวเลขนับอะไร", "What is counted")}</dt><dd>${esc(text(...(hints[S.dataset] || ["จำนวนรายการจากไฟล์ ไม่ใช่จำนวนคนหรือครัวเรือนที่ยืนยันแล้ว", "Rows from the files, not verified people or households"])))}</dd><dt>${text("นับในพื้นที่ไหน", "Which area is counted")}</dt><dd>${esc(scopeLabel())} · ${["flood", "terrain"].includes(S.dataset) ? text("ชุดนี้ยังไม่ได้ผูกกับพื้นที่บนแผนที่", "This dataset is not tied to map areas yet") : text("นับสิ่งที่อยู่ในเส้นขอบเขต ไม่ขึ้นกับการเลื่อนแผนที่", "Counts what lies inside the boundary, regardless of map panning")}</dd><dt>${text("เทศบาลส่งข้อมูลเมื่อ", "Received from the municipality")}</dt><dd>${NEW_LAYERS_19OCT.has(S.dataset) ? text("19 ตุลาคม 2569", "19 October 2026") : text("5 ตุลาคม 2569", "5 October 2026")} · ${text("ไม่ใช่วันที่สำรวจ", "not the survey date")}</dd><dt>${text("ตำแหน่งบนแผนที่", "Map positions")}</dt><dd>${["flood", "terrain"].includes(S.dataset) ? text("ยังไม่มีตำแหน่งที่ตรวจแล้ว", "No checked positions yet") : (["parcels", "taxmap", "appraisal", "houses", "popgrid", "negotiate", "agriwatch", "portfolio"].includes(S.dataset) ? text("อ่านเป็น Indian 1975 UTM 48N (EPSG:24048) แล้วแปลงเป็น WGS84 · รอเทศบาลรับรอง", "Read as Indian 1975 UTM 48N (EPSG:24048), shown in WGS84 · awaiting municipal confirmation") : S.dataset === "buildings" ? text("รูปอาคารส่งมาเป็น WGS84", "Footprints supplied in WGS84") : d.sourceCRS?.join(", ")) || text("ตามไฟล์ขอบเขตที่ได้รับ", "Supplied boundary files")} · ${text("ยังไม่ได้ตรวจความแม่นยำในพื้นที่จริง", "field accuracy not yet checked")}</dd></dl>${!sourceFolders.length && SOURCE_FILES_19OCT[S.dataset] ? `<section class="panel-section" style="margin-top:24px"><div class="section-title"><h2>${text("ไฟล์ต้นทาง", "Source files")}</h2></div><ul class="notes-list">${SOURCE_FILES_19OCT[S.dataset].map((x) => `<li>${esc(text(...x))}</li>`).join("")}</ul><p class="small-note">${text("ไฟล์ต้นฉบับมีข้อมูลส่วนบุคคล จึงไม่เปิดให้ดาวน์โหลดจากหน้านี้", "The original files hold personal data, so they are not downloadable here.")}</p></section>` : ""}<section class="panel-section" style="margin-top:24px"${!sourceFolders.length && !d.sourceUrl ? " hidden" : ""}><div class="section-title"><h2>${text("โฟลเดอร์ต้นทาง", "Source folders")}</h2><span>${num(sourceFolders.length)}</span></div>${sourceFolders.map((f) => `<a class="source-folder" target="_blank" rel="noopener" href="${esc(f.url || f.sourceUrl || "https://drive.google.com/drive/folders/" + f.id)}">${esc(f.folder || f.title || f.name)}<span>${num(f.fileCount ?? f.componentCount ?? f.inventoryComponents ?? f.files?.length)} ${text("ไฟล์ประกอบ", "file components")} · ${text("เปิดใน Google Drive", "open in Google Drive")}</span></a>`).join("")}${!sourceFolders.length && d.sourceUrl ? `<a class="mini-action" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${text("เปิดต้นทาง", "Open source")}</a>` : ""}</section>${S.dataset === "flood" ? S.docs.documents.map((x) => `<article class="document-card"><h3>${esc(x.title)}</h3><p>${text("เอกสารประกอบการวางแผน ไม่ใช่สถานการณ์ปัจจุบัน", "Planning document, not current conditions")}</p><a href="${esc(x.url)}" target="_blank" rel="noopener">${text("อ่านเอกสารต้นฉบับ", "Read original document")}</a></article>`).join("") : ""}<div id="context-actions"></div>`;
   }
-  const NEW_LAYERS_19OCT = new Set(["parcels", "taxmap", "properties", "appraisal", "buildings", "houses", "popgrid"]);
+  const NEW_LAYERS_19OCT = new Set(["parcels", "taxmap", "properties", "appraisal", "buildings", "houses", "popgrid", "negotiate", "agriwatch", "portfolio"]);
   const PARCEL_FILE = ["ชั้นแปลงที่ดิน parcel (Shapefile) ที่เทศบาลส่ง 19 ต.ค. 2569", "Parcel layer (Shapefile) received 19 Oct 2026"];
   const LTAX_FILE = ["ไฟล์ส่งออกจาก LTAX ปีภาษี 2569: ภ.ด.ส.1, 3, 7 บัญชีเลขประเมิน บัญชีชำระ และบัญชีลูกหนี้", "LTAX exports for tax year 2569: PDS 1, 3 and 7, the assessment, payment and debtor registers"];
   const PDS63_FILE = ["บัญชีรายการที่ดินและสิ่งปลูกสร้าง ภ.ด.ส.3 ปี 2563 (Excel) ที่เจ้าของงานส่งมา 20 ต.ค. 2569", "2563 land and building inventory list, PDS 3 (Excel), supplied by the project owner on 20 Oct 2026"];
+  const LAND67_FILE = ["บัญชีรายการที่ดินและสิ่งปลูกสร้าง ภ.ด.ส.3 ณ 1 ม.ค. 2567 (Excel) ที่เจ้าของงานส่งมา 24 ธ.ค. 2569 ใช้เฉพาะยอดที่รอเทศบาลตรวจ", "Land and building inventory list, PDS 3, as of 1 January 2567 (Excel), supplied by the project owner on 24 Dec 2026; used only for the amount awaiting a municipal check"];
   const SURVEY_FILE = ["หมุดแบบสำรวจอาคาร Building_point (Shapefile) ที่เทศบาลส่ง 19 ต.ค. 2569", "Building survey points Building_point (Shapefile) received 19 Oct 2026"];
   const SOURCE_FILES_19OCT = {
     parcels: [PARCEL_FILE], taxmap: [PARCEL_FILE, LTAX_FILE, PDS63_FILE], properties: [PARCEL_FILE, LTAX_FILE, PDS63_FILE], appraisal: [PARCEL_FILE, LTAX_FILE],
+    negotiate: [PARCEL_FILE, LTAX_FILE, PDS63_FILE, SURVEY_FILE, LAND67_FILE], agriwatch: [PARCEL_FILE, LTAX_FILE, SURVEY_FILE], portfolio: [PARCEL_FILE, LTAX_FILE, PDS63_FILE],
     businesses: [["ทะเบียนผู้ประกอบการจดทะเบียนภาษีมูลค่าเพิ่ม กรมสรรพากร (data.go.th) ดาวน์โหลด 17 ต.ค. 2569", "VAT registrant list, Revenue Department (data.go.th), downloaded 17 Oct 2026"], SURVEY_FILE],
     buildings: [["รูปอาคาร Building (Shapefile) ที่เทศบาลส่ง 19 ต.ค. 2569", "Building footprints (Shapefile) received 19 Oct 2026"], SURVEY_FILE, LTAX_FILE],
     houses: [SURVEY_FILE], popgrid: [SURVEY_FILE],
   };
   const NEW_LAYER_NOTES = {
+    negotiate: [
+      ["ยอดของกลุ่มบนแผนที่ คือภาษีตามกฎหมายเมื่อใช้ข้อเสนอที่เลือก ลบยอดที่เรียกเก็บปี 2569 รายโฉนด เป็นค่าประมาณ ต้องตรวจโฉนดและการใช้จริงก่อนแจ้งประเมิน", "The amount for the groups on the map is the law-based tax with the selected fixes minus the 2569 bill, title by title. It is an estimate; check the deed and the actual use before any assessment."],
+      ["ยอดที่รอเทศบาลตรวจมาจากการเทียบบัญชีที่ดินปี 2563, 2567 และ 2569 แสดงเฉพาะยอดรวมทั้งเมือง และไม่รวมอยู่ในยอดของกลุ่มบนแผนที่", "The amount awaiting a municipal check comes from comparing the 2563, 2567 and 2569 land rolls. Only the city total is shown, and it is not part of the amount for the groups on the map."],
+      ["เจ้าของมาจากบัญชีปี 2563 สมมติว่ายังไม่เปลี่ยน ชื่อเจ้าของไม่แสดง ใช้รหัสสุ่ม", "Owners come from the 2563 list and are assumed unchanged. Owner names are not shown; random codes are used."],
+    ],
     taxmap: [
       ["ภาษีปี 2569 มาจาก ภ.ด.ส.7 บัญชีเลขประเมิน บัญชีชำระ และลูกหนี้ ที่เทศบาลส่งเมื่อ 19 ต.ค. 2569 ไม่แสดงชื่อ เลขบัตร หรือเลขผู้เสียภาษีของเทศบาล ใช้รหัสแทน", "2569 tax comes from PDS 7, the assessment, payment and debtor registers received 19 Oct 2026. Names, ID numbers and municipal taxpayer numbers are not shown; a code is used instead."],
       ["ภาษีปี 2570 เป็นค่าคาดการณ์จากกฎหมายและข้อมูลที่มี ไม่ใช่ใบแจ้งประเมิน ก่อนใช้กับผู้เสียภาษีต้องตรวจเอกสารสิทธิ การใช้ประโยชน์จริง และสิทธิยกเว้นทีละราย", "2570 figures are estimates from the law and the data on hand, not assessments. Check title, actual use and exemptions case by case before acting."],
@@ -2626,6 +2644,36 @@
   const noteP = (th, en) => `<p class="small-note">${text(th, en)}</p>`;
   const whereText = () => (S.scope.type === "municipality" ? text("ทั้งเมือง", "whole city") : scopeLabel());
 
+  /* ---------- Revision 2.0.4: city totals that wait for a municipal check (owner decision D-21) ----------
+     Four groups found by comparing the 2563, 2567 and 2569 rolls. Whole city only: never split by village, never drawn or
+     listed per parcel, and never added to the per-title gains of the groups on the map. */
+  const PENDING_PATH = "data/pending-totals-2570.json";
+  const validPending = (p) => p?.schema === "sila-pending-totals/1" && p.scope === "municipality" && Number.isFinite(p.total?.amount) && Number.isFinite(p.total?.titles)
+    && Array.isArray(p.groups) && p.groups.length > 0 && p.groups.every((g) => Number.isFinite(g.amount) && ["label", "detail", "condition"].every((k) => g[k]?.th && g[k]?.en));
+  const pendingChip = () => stateChip("awaiting", text("รอเทศบาลตรวจ", "Awaiting municipal check"));
+  function pendingTotalsHTML() {
+    const p = S.pending;
+    if (!p || S.initiative) return "";
+    const t2 = (o) => esc(text(o.th, o.en));
+    const rows = p.groups.map((g) => `<li class="pending-row"><span class="init-name">${t2(g.label)}<small>${t2(g.detail)}</small><small>${esc(text(`เก็บเพิ่มได้ถ้า${g.condition.th}`, `Can be added if ${g.condition.en}`))}</small></span><span class="init-amount num">+${esc(moneyShort(g.amount))}</span></li>`).join("");
+    /* The sum with the groups on the map holds only at the settings it was computed with: whole city, current prices, every fix on. */
+    const asComputed = S.scope.type === "municipality" && !S.appraisalAdj && !S.bldAdj && TAX_STRATEGIES.every((s) => S.taxStrategies.has(s.id));
+    const sum = asComputed && Number.isFinite(p.withMapGroups?.amount)
+      ? `<p class="pending-sum">${esc(text(`รวมกับกลุ่มบนแผนที่ราว +${fixed(p.withMapGroups.amount / 1e6, 1)} ล้านบาทต่อปี ถ้าตรวจผ่านทุกโฉนด`, `With the groups on the map: about +${fixed(p.withMapGroups.amount / 1e6, 1)} M THB a year if every title passes the check`))}</p>` : "";
+    const cityOnly = S.scope.type === "municipality" ? "" : noteP("ยอดนี้เป็นของทั้งเมือง ยังไม่แยกตามหมู่บ้านหรือเขตเลือกตั้ง", "This amount is for the whole city; it is not split by village or electoral area.");
+    const off = p.notOnMap;
+    return `<section class="pending-card" id="pending-totals" aria-labelledby="pending-title"><div class="pending-head"><h3 id="pending-title" tabindex="-1">${esc(text(`อีก ${num(p.groups.length)} กลุ่มที่ยังไม่อยู่บนแผนที่`, `${num(p.groups.length)} more groups, not on the map yet`))}</h3>${pendingChip()}</div>`
+      + cityOnly
+      + statsGrid([statHTML(p.total.amount, text("เก็บเพิ่มได้ต่อปี ถ้าตรวจผ่านทุกโฉนด", "Can be added a year if every title passes the check"), { signed: true, emphasis: true }), statHTML(p.total.titles, text("โฉนดที่ต้องตรวจทั้งเมือง", "Titles to check, whole city"), { format: "count" })])
+      + `<ul class="pending-list">${rows}</ul>` + sum
+      + noteP("ค่าประมาณเพื่อจัดลำดับงานตรวจ ไม่ใช่รายได้ที่คาดว่าจะได้ · ยังไม่แสดงรายแปลง เพราะยังไม่ได้เทียบกับประวัติใบแจ้งประเมินของเทศบาล", "Estimates for ordering checks, not expected revenue. Titles are not shown because the municipality’s notice history has not been checked yet.")
+      + `<button type="button" class="more-button" data-dataset="agriwatch">${text("เปิดแผนที่เกษตรบนที่ดินราคาสูง", "Open the high-value farmland map")}</button>`
+      + explainHTML(text("ยอดนี้นับอย่างไร", "How this amount is counted"),
+        `<p class="small-note">${t2(p.basis)}</p><p class="small-note">${t2(p.counting)}</p>`
+        + (off ? noteP(`ในยอดนี้มี ${num(off.titles)} โฉนด (${moneyShort(off.amount)}) ที่ยังหาตำแหน่งบนแผนที่ไม่ได้ · ยังไม่หักค่าเสื่อมอาคารที่เพิ่มอีกหนึ่งปี · ถ้าที่ดินว่างโอนทั้งแปลง ต้องเริ่มนับปีใหม่ที่ 0.3%`, `${num(off.titles)} of these titles (${moneyShort(off.amount)}) have no position on the map yet. One more year of building depreciation is not taken off. When a whole vacant title is transferred, the count restarts at 0.3%.`) : ""))
+      + `</section>`;
+  }
+
   /* ---------- Revision 2.0: negotiation plan ---------- */
   function negotiateContent() {
     const t = initiativeTotals();
@@ -2644,6 +2692,7 @@
     return `<section class="panel-section"><h2 class="sr-only">${text("แผนการเจรจา", "Negotiation plan")}</h2>`
       + focus + chart + `<div class="init-list">${rows}</div>`
       + (t.nAbove ? `<p class="small-note">${text(`อีก ${num(t.nAbove)} แปลง บัญชีเรียกเก็บสูงกว่าที่คำนวณได้ รวม ${moneyShort(t.rollAbove)} (ส่วนใหญ่คือที่ทิ้งว่างที่คิดอัตราสะสม) ไม่หักออกจากยอด`, `${num(t.nAbove)} more titles are billed above the computed figure, ${moneyShort(t.rollAbove)} in total (mostly vacant land at an escalated rate); not deducted`)}</p>` : "")
+      + pendingTotalsHTML()
       + explainHTML(text("วิธีคิดและข้อจำกัด", "Method and limits"),
         noteP(`ส่วนเพิ่มของแต่ละแปลง = ภาษีตามกฎหมายเมื่อใช้ข้อเสนอที่เลือก ลบ ยอดที่เทศบาลเรียกเก็บปี 2569 ของแปลงนั้น (ภ.ด.ส.7) ถ้าคำนวณได้ต่ำกว่าที่เรียกเก็บ ถือว่าไม่มีส่วนเพิ่ม · แบ่งส่วนเพิ่มให้ข้อเสนอที่ทำให้ภาษีสูงขึ้น ส่วนที่เหลือคือบัญชีเรียกเก็บต่ำกว่าที่คำนวณจากข้อมูลเดียวกัน ซึ่งต้องตรวจทีละโฉนด ไม่ใช่ข้อเสนอ · ส่วนต่างต่ำกว่า ${num(AUDIT_MIN)} บาทต่อโฉนด (${num(t.nSmall)} โฉนด รวม ${moneyShort(t.rollBelowSmall)}) ไม่นำมานับ เพราะเป็นผลของการปัดเศษและค่าเสื่อม`,
           `A title’s gain = the law-based tax with the selected fixes minus what the municipality billed for it in 2569 (PDS 7); a computed figure below the bill adds nothing. The gain is allocated to the fixes that raise the tax; the rest is the roll billing below the law-based figure from the same data, a title-by-title check rather than a proposal. Gaps under ${num(AUDIT_MIN)} THB per title (${num(t.nSmall)} titles, ${moneyShort(t.rollBelowSmall)}) are left out as rounding and depreciation noise.`)
@@ -4422,6 +4471,18 @@
         renderPanel();
         return;
       }
+      if (e.target.closest("[data-show-pending]")) {
+        if (S.tab !== "overview") { S.tab = "overview"; S.search = ""; S.page = 60; renderPanel(); }
+        if (sheetLayout()) window.setSheet?.("full");
+        const box = $("pending-totals");
+        if (box) {   // the panel header (desktop) and the sheet handle (phone) stay on top while the panel scrolls
+          const sticky = [...document.querySelectorAll("#inspector .panel-top, #inspector .sheet-handle")].filter((x) => getComputedStyle(x).position === "sticky").reduce((a, x) => a + x.offsetHeight, 0);
+          box.style.scrollMarginTop = `${sticky + 8}px`;
+          box.scrollIntoView({ behavior: "auto", block: "start" });
+        }
+        $("pending-title")?.focus({ preventScroll: true });
+        return;
+      }
       const showList = e.target.closest("[data-show-list]");
       if (showList) {
         S.tab = "list";
@@ -4702,8 +4763,8 @@
     installExternalCues();
     try {
       let scales, parcelTax;
-      let svCover;
-      [S.catalog, S.metadata, S.docs, S.tokens, S.publicSummary, S.terrainSource, S.terrainCoverage, scales, parcelTax, S.popStructure, svCover] = await Promise.all([
+      let svCover, pending;
+      [S.catalog, S.metadata, S.docs, S.tokens, S.publicSummary, S.terrainSource, S.terrainCoverage, scales, parcelTax, S.popStructure, svCover, pending] = await Promise.all([
         fetchJSON("data/catalog.json"),
         fetchJSON("data/metadata.json"),
         fetchJSON("reference/document-catalog.json"),
@@ -4715,8 +4776,10 @@
         fetchJSON("data/parcel-tax.json").catch(() => null),
         fetchJSON("data/population-structure.json").catch(() => null),
         fetchJSON("data/streetview-coverage.json").catch(() => null),   // optional: written offline by tools/streetview-coverage.py
+        fetchJSON(PENDING_PATH).catch(() => null),
       ]);
       S.svCoverage = svCover?.byRecord || null;
+      S.pending = validPending(pending) ? pending : null;
       if (!window.SilaScales?.load(scales)) S.catalog.datasets = S.catalog.datasets.filter((d) => !["taxmap", "appraisal", "popgrid"].includes(d.id));
       if (parcelTax && window.SilaTaxEngine) {
         try { S.parcelTax = window.SilaTaxEngine.prepare(parcelTax); S.parcelTaxStatus = "ready"; }

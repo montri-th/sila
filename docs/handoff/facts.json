@@ -1,14 +1,14 @@
 {
  "schema": "sila-handoff-facts/1",
- "observedAtUtc": "2026-12-24T12:43:13+00:00",
- "observedCommit": "137010af00f002d1b14151754d49b69ed339f06d",
+ "observedAtUtc": "2026-12-25T08:13:15+00:00",
+ "observedCommit": "434b9f5270cabccadd12e6a2ae928722da770908",
  "workingTreeDirty": true,
- "trackedFiles": 451,
+ "trackedFiles": 457,
  "modules": [
   {
    "file": "app.js",
-   "bytes": 488281,
-   "lines": 4804,
+   "bytes": 498132,
+   "lines": 4867,
    "globals": [
     "SilaExplorer"
    ]
@@ -157,8 +157,8 @@
   },
   {
    "file": "shell.css",
-   "bytes": 18608,
-   "lines": 219
+   "bytes": 20591,
+   "lines": 235
   },
   {
    "file": "styles.css",
@@ -183,7 +183,7 @@
   "missions.css?v=2.0.0",
   "tax-calculator.css?v=1.8.1",
   "map-layers.css?v=2.0.0",
-  "shell.css?v=2.0.0",
+  "shell.css?v=2.0.4",
   "assets/brand/citychat-motif-motion.css",
   "assets/brand/citychat-header-logo.css"
  ],
@@ -204,7 +204,7 @@
   "tax-engine.js?v=2.0.1",
   "sila-charts.js?v=2.0.1",
   "vendor/amcharts5/amcharts5-sila.min.js?v=2.0.0",
-  "app.js?v=2.0.3"
+  "app.js?v=2.0.4"
  ],
  "data": [
   {
@@ -219,7 +219,7 @@
   },
   {
    "path": "data/catalog.json",
-   "bytes": 102614
+   "bytes": 102881
   },
   {
    "path": "data/cctv.geojson",
@@ -287,6 +287,10 @@
    "features": 40920
   },
   {
+   "path": "data/pending-totals-2570.json",
+   "bytes": 5799
+  },
+  {
    "path": "data/population-grid.geojson",
    "bytes": 452338,
    "features": 855
@@ -335,31 +339,31 @@
  ],
  "receipts": {
   "accessibility-checks": {
-   "file": "qa/revision-2.0.3-accessibility-checks.json",
+   "file": "qa/revision-2.0.4-accessibility-checks.json",
    "views": 34,
    "notReadyViews": 0,
    "violations": 0,
    "tool": "axe-core 4.10.2"
   },
   "browser-checks": {
-   "file": "qa/revision-2.0.3-browser-checks.json",
+   "file": "qa/revision-2.0.4-browser-checks.json",
    "cases": 38,
    "notReadyCases": 0,
    "pageErrors": 0,
    "horizontalOverflowCases": 0,
    "legendOverMapCases": 0,
-   "flowsPassed": "8 of 8",
+   "flowsPassed": "9 of 9",
    "browser": "Chromium 159.0.8154.112"
   },
   "phone-overflow": {
-   "file": "qa/revision-2.0.3-phone-overflow.json",
+   "file": "qa/revision-2.0.4-phone-overflow.json",
    "runs": 112,
    "bad": 0
   },
   "publication-audit": {
-   "file": "qa/revision-2.0.3-publication-audit.json",
+   "file": "qa/revision-2.0.4-publication-audit.json",
    "result": "pass",
-   "filesScanned": 30,
+   "filesScanned": 31,
    "notScanned": 0
   }
  },

@@ -11,22 +11,28 @@ Writing rules for this file (they reach the public site through GitHub Pages):
 
 PACKAGE = {
     "id": "sila-dev-handoff",
-    "version": "1.1",
-    "date": "2026-12-24",
-    "siteRevision": "2.0.3",
-    "siteRevisionScope": "แก้ข้อความเรื่องภาษีปี 2570 ตามเอกสารราชการ (กำหนดเวลา รอบราคาประเมิน วิธีนับปีของที่ว่าง และลำดับยกเว้นเกษตร) และแก้ช่องเจ้าของในการ์ดแปลงที่แสดงโค้ด HTML ตัวเลขภาษีและข้อมูลบนแผนที่ไม่เปลี่ยน",
-    "baseRevision": "2.0.2",
-    "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
-    "baseCommitLiveCheck": {"verifiedAtUtc": "2026-12-24T11:46:01Z", "checked": 444, "passed": 444,
-                            "manifestSha256": "4bbe7a82985b6c478ecb2677df37b1b47a2fe74a421f392debb78c5cb61a8b70"},
+    "version": "1.2",
+    "date": "2026-12-25",
+    "siteRevision": "2.0.4",
+    "siteRevisionScope": "แสดงยอดรวมทั้งเมือง 4 กลุ่มที่รอเทศบาลตรวจบนหน้าแผนการเจรจา แยกจากยอดของกลุ่มบนแผนที่ และแก้วันที่ของข้อมูลในสามแผนที่ภาษี ตัวเลขภาษีรายแปลงไม่เปลี่ยน",
+    "baseRevision": "2.0.3",
+    "baseCommit": "434b9f5270cabccadd12e6a2ae928722da770908",
+    "baseCommitLiveCheck": {"verifiedAtUtc": "2026-12-24T12:45:01Z", "checked": 448, "passed": 448,
+                            "manifestSha256": "a263ab9122f5c780ad5b869d4664bdc0d7c8aea01388bcb6c9604db6db9e4fb9"},
     "repo": "montri-th/sila",
     "branch": "main",
     "liveUrl": "https://montri-th.github.io/sila/",
-    "supersedes": "1 (2026-10-21)",
+    "supersedes": "1.1 (2026-12-24)",
     "audience": ["developers using AI coding agents", "AI coding agents", "the owner (review)"],
 }
 
 CHANGELOG = [
+    {"version": "1.2", "date": "2026-12-25",
+     "changes": ["ไซต์รุ่น 2.0.4 แสดงยอดรวมทั้งเมือง 4 กลุ่มที่รอเทศบาลตรวจ (3,025 โฉนด 10.21 ล้านบาทต่อปี) ใต้ยอดของกลุ่มบนแผนที่ในหน้าแผนการเจรจา ตามคำตัดสิน D-21 ไม่มีรายแปลง และไม่รวมในยอดเดิม",
+                 "ป้ายยอดเดิมบอกว่านับเฉพาะกลุ่มบนแผนที่ ตัวเลขภาษีรายแปลงและยอด 2.36 ล้านบาทไม่เปลี่ยน (qa/expected-figures.json เท่าเดิม)",
+                 "เพิ่ม data/pending-totals-2570.json พร้อมข้อตรวจ qa/check-pending-totals.cjs และ flow ที่ 9 ใน qa/browser/run_matrix.py",
+                 "หน้าแผนการเจรจา เกษตรบนที่ดินราคาสูง และเจ้าของรายใหญ่ แสดงวันที่ของข้อมูลเป็น 19 ต.ค. 2569 ตามไฟล์ที่ใช้จริง (เดิม 5 ต.ค. 2569) พร้อมรายชื่อไฟล์ต้นทาง",
+                 "บันทึกคำตัดสิน D-21 เพิ่มคำถาม D-22 (รายแปลงและประวัติการใช้ที่ดินสามปี) และข้อมูลที่ต้องขอ DR-09"]},
     {"version": "1.1", "date": "2026-12-24",
      "changes": ["บันทึกคำตัดสินของเจ้าของงานเมื่อ 22 ต.ค. 2569: D-09 (ใบอนุญาต amCharts), D-12 (เส้นทางสู่ระบบจริง), D-13 (ชื่อและงานภาษี) และ D-14 (แผนที่ดาวเทียม)",
                  "ไซต์รุ่น 2.0.3 แก้กำหนดเวลาปีภาษี 2570 ตามประกาศกระทรวงมหาดไทย 23 พ.ย. 2569: แจ้งประเมินภายในเมษายน ชำระภายในมิถุนายน ผ่อนมิถุนายน กรกฎาคม และสิงหาคม 2570",
@@ -181,6 +187,9 @@ DATA_REQUESTS = [
     {"id": "DR-08", "to": "ผู้เขียนรายงานศึกษาน้ำท่วม", "status": "ยังเปิด (เฉพาะถ้า D-07 ให้เผยแพร่)", "quote": "RECONSTRUCTED",
      "text": "ขอบเขตภาพจำลองระดับน้ำ 10–50 ซม. รายจุดเป็น GeoJSON พร้อมวิธีและข้อจำกัด ถ้าเจ้าของตัดสินให้เผยแพร่",
      "source": "data/flood-sites.geojson source.scenario"},
+    {"id": "DR-09", "to": "เทศบาล", "status": "ยังเปิด", "quote": "VERBATIM",
+     "text": "ประวัติใบแจ้งประเมินของที่ดินว่างปี 2563–2569 วันโอน (ทั้งแปลงหรือบางส่วน) และสถานะใบแจ้งของโฉนดที่บัญชีปี 2569 ไม่มีตัวเลขภาษี เพื่อเปลี่ยนยอดที่รอตรวจเป็นยอดที่ยืนยันแล้ว",
+     "source": "reference/tax-map-method.md หัวข้อ ขอจากเทศบาล ข้อ 5"},
 ]
 
 OUTSIDE_REPO = [
@@ -206,6 +215,7 @@ GOTCHAS = [
     "Numbers of exactly 11 or 13 digits in committed text (not inside a longer number or a decimal) trip the publication audit's house-code and ID patterns; write big amounts in millions or add a narrow, reasoned allowlist rule.",
     "The publication audit cannot read images, fonts or PDFs: it returns review for any binary file not covered by a reviewed binary rule in tools/publication-audit-allowlist.json (README screenshots are pinned by SHA-256, so a new screenshot needs a person's look first).",
     "sh qa/run-unit-checks.sh rewrites qa/revision-1.8-terrain-fixtures.json and qa/revision-1.9-terrain3d-fixtures.json; the bytes stay the same unless those checks changed, so a diff there means a check changed.",
+    "data/pending-totals-2570.json holds city totals computed outside this repository from rolls that carry deed numbers (D-21). Never edit the amounts by hand and never add per-title rows. qa/check-pending-totals.cjs fails when tax-engine.js or data/parcel-tax.json change the total of the groups on the map, because overlaps must be recomputed: ask the owner for a new run.",
     "The browser checks count a same-origin response of 400 or more as a page error, except two files that are absent on purpose: data/flood-lowground.geojson (until the owner approves it, F-30) and data/streetview-coverage.json (until D-10 and F-33). A case that never reaches ready fails.",
 ]
 
@@ -271,6 +281,7 @@ DATA_FILES = {
     "data/businesses.geojson": {"meaning": "juristic VAT registrants placed on parcels or buildings", "privacy": "natural persons not published"},
     "data/population-grid.geojson": {"meaning": "250 m cells with counts by sex and age group, small groups masked", "privacy": "aggregate; >=10 people and >=3 households per shown cell; <5 masking; secondary suppression"},
     "data/population-structure.json": {"meaning": "village and city totals by sex and age group with the same masking", "privacy": "aggregate"},
+    "data/pending-totals-2570.json": {"meaning": "city totals of four groups that wait for a municipal check (2563, 2567 and 2569 rolls compared): titles, THB a year, the condition for each, overlaps left out", "privacy": "exposure municipality_aggregate_only; no title, parcel or owner rows (D-21, D-22)"},
     "data/municipal-summary.json": {"meaning": "municipality-level aggregates for tax, business, animals, health services and care groups", "privacy": "exposure municipality_aggregate_only; no record details"},
     "data/flood-sites.geojson": {"meaning": "16 flood study points (study v7, 17 Oct 2569) with cause, options, receiving waterway and start order (field receiver), first action, coordinate status, survey-route length", "privacy": "place names only"},
     "data/flood-evidence.json": {"meaning": "document evidence from the earlier 16-site flood plan (2564-2567)", "privacy": "public document facts"},

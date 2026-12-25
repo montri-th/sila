@@ -1,6 +1,6 @@
 # Handoff: แผนที่งานเจ้าหน้าที่ศิลา
 
-> ฉบับ 1.1 · 2026-12-24 · ไซต์ revision 2.0.3 (ฐาน 2.0.2 commit `74e41ec`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ · ขนาดไฟล์และจำนวนบรรทัดอยู่ใน [FACTS.md](FACTS.md)
+> ฉบับ 1.2 · 2026-12-25 · ไซต์ revision 2.0.4 (ฐาน 2.0.3 commit `434b9f5`) · สร้างจาก `tools/handoff/` ห้ามแก้ไฟล์นี้ด้วยมือ · ขนาดไฟล์และจำนวนบรรทัดอยู่ใน [FACTS.md](FACTS.md)
 
 เอกสารนี้บอกว่าตอนนี้มีอะไร อยู่ที่ไหน ทำงานอย่างไร ตรวจอย่างไร และออก release อย่างไร งานที่ต้องทำต่ออยู่ใน [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) และกติกาสำหรับ agent อยู่ใน [AGENTS.md](../../AGENTS.md)
 
@@ -10,13 +10,13 @@
 |---|---|---|
 | เว็บ | https://montri-th.github.io/sila/ | Observed fact |
 | Repository | montri-th/sila · branch main · GitHub Pages จาก main | Observed fact |
-| รุ่นที่ตรวจบนเว็บจริงล่าสุด | 2.0.2 · commit 74e41ec · ไฟล์ตรง manifest 444/444 เมื่อ 2026-12-24T11:46:01Z | Observed fact |
-| รุ่นของชุดนี้ | 2.0.3: แก้ข้อความเรื่องภาษีปี 2570 ตามเอกสารราชการ (กำหนดเวลา รอบราคาประเมิน วิธีนับปีของที่ว่าง และลำดับยกเว้นเกษตร) และแก้ช่องเจ้าของในการ์ดแปลงที่แสดงโค้ด HTML ตัวเลขภาษีและข้อมูลบนแผนที่ไม่เปลี่ยน · สถานะเผยแพร่ดูจาก build-manifest.json และผล verify-live ล่าสุด | Observed fact |
+| รุ่นที่ตรวจบนเว็บจริงล่าสุด | 2.0.3 · commit 434b9f5 · ไฟล์ตรง manifest 448/448 เมื่อ 2026-12-24T12:45:01Z | Observed fact |
+| รุ่นของชุดนี้ | 2.0.4: แสดงยอดรวมทั้งเมือง 4 กลุ่มที่รอเทศบาลตรวจบนหน้าแผนการเจรจา แยกจากยอดของกลุ่มบนแผนที่ และแก้วันที่ของข้อมูลในสามแผนที่ภาษี ตัวเลขภาษีรายแปลงไม่เปลี่ยน · สถานะเผยแพร่ดูจาก build-manifest.json และผล verify-live ล่าสุด | Observed fact |
 | ระบบจริง | ไม่มีการเข้าสู่ระบบ ไม่เขียนข้อมูลกลับ ไม่เชื่อมข้อมูล production | Observed fact (README front matter) |
-| ผลตรวจ accessibility-checks | views 34, notReadyViews 0, violations 0, tool axe-core 4.10.2 · qa/revision-2.0.3-accessibility-checks.json | Observed fact |
-| ผลตรวจ browser-checks | cases 38, notReadyCases 0, pageErrors 0, horizontalOverflowCases 0, legendOverMapCases 0, flowsPassed 8 of 8, browser Chromium 159.0.8154.112 · qa/revision-2.0.3-browser-checks.json | Observed fact |
-| ผลตรวจ phone-overflow | runs 112, bad 0 · qa/revision-2.0.3-phone-overflow.json | Observed fact |
-| ผลตรวจ publication-audit | result pass, filesScanned 30, notScanned 0 · qa/revision-2.0.3-publication-audit.json | Observed fact |
+| ผลตรวจ accessibility-checks | views 34, notReadyViews 0, violations 0, tool axe-core 4.10.2 · qa/revision-2.0.4-accessibility-checks.json | Observed fact |
+| ผลตรวจ browser-checks | cases 38, notReadyCases 0, pageErrors 0, horizontalOverflowCases 0, legendOverMapCases 0, flowsPassed 9 of 9, browser Chromium 159.0.8154.112 · qa/revision-2.0.4-browser-checks.json | Observed fact |
+| ผลตรวจ phone-overflow | runs 112, bad 0 · qa/revision-2.0.4-phone-overflow.json | Observed fact |
+| ผลตรวจ publication-audit | result pass, filesScanned 31, notScanned 0 · qa/revision-2.0.4-publication-audit.json | Observed fact |
 
 ## เริ่มงานใน 15 นาที
 
@@ -153,6 +153,7 @@ flowchart LR
 | data/businesses.geojson | juristic VAT registrants placed on parcels or buildings | natural persons not published | open_data_20261017 |
 | data/population-grid.geojson | 250 m cells with counts by sex and age group, small groups masked | aggregate; >=10 people and >=3 households per shown cell; <5 masking; secondary suppression | source_supplied_20261019 |
 | data/population-structure.json | village and city totals by sex and age group with the same masking | aggregate | — |
+| data/pending-totals-2570.json | city totals of four groups that wait for a municipal check (2563, 2567 and 2569 rolls compared): titles, THB a year, the condition for each, overlaps left out | exposure municipality_aggregate_only; no title, parcel or owner rows (D-21, D-22) | — |
 | data/municipal-summary.json | municipality-level aggregates for tax, business, animals, health services and care groups | exposure municipality_aggregate_only; no record details | — |
 | data/flood-sites.geojson | 16 flood study points (study v7, 17 Oct 2569) with cause, options, receiving waterway and start order (field receiver), first action, coordinate status, survey-route length | place names only | ready_with_caveats |
 | data/flood-evidence.json | document evidence from the earlier 16-site flood plan (2564-2567) | public document facts | — |
@@ -200,7 +201,7 @@ flowchart LR
 | bgrp | building group: index + 1 into buildingGroups (titles joined by one building, s.42 para 2 proxy) |
 | code | tax-map parcel code |
 
-### กติกาฐานภาษีรุ่น 2.0 (VERBATIM จาก reference/tax-map-method.md, SHA-256 `4b850a4f0c47b2a4…`)
+### กติกาฐานภาษีรุ่น 2.0 (VERBATIM จาก reference/tax-map-method.md, SHA-256 `acb16d8ff08f1276…`)
 
 > ตั้งแต่รุ่น 2.0 ส่วนเพิ่มของทุกแปลงคิดเทียบกับ **ยอดที่เทศบาลเรียกเก็บปี 2569 ของแปลงนั้น (ภ.ด.ส.7)** ไม่ใช่ภาษีที่เครื่องคำนวณขึ้นใหม่จากข้อมูลเดียวกัน ตามที่เจ้าของงานยืนยันเมื่อ 20 ต.ค. 2569 (`tax-engine.js` 2.0.0)
 >
@@ -352,6 +353,8 @@ flowchart LR
 | D-18 | open | รหัสระเบียนภายในของบัญชีภาษีหนึ่งรหัสยังอยู่ในประวัติ git สาธารณะ (commit ก่อน 2.0.2) จะทำอย่างไร | คงประวัติไว้ และไม่ใส่รหัสภายในในไฟล์สาธารณะอีก (การตรวจข้อมูลส่วนบุคคลจับแล้ว) | — |
 | D-19 | open | ลิงก์ Google Drive ของข้อมูลดิบในไฟล์สาธารณะ (19 รายการ) จะคงไว้หรือเอาออก | เอา URL ออก: คนทั่วไปและเจ้าหน้าที่เทศบาลเปิดรายการเหล่านี้ไม่ได้อยู่แล้ว ลิงก์จึงไม่ช่วยผู้ใช้ แต่ถ้าวันหนึ่งสิทธิ์ใน Drive เปลี่ยน ลิงก์บนเว็บสาธารณะจะพาไปถึงข้อมูลดิบ | S-05 |
 | D-20 | decided | เผยแพร่รุ่น 2.0.3 (แก้ข้อความภาษีปี 2570 ตามเอกสารราชการ และช่องเจ้าของในการ์ดแปลง) อย่างไร | เจ้าของอนุมัติให้ push branch fix/tax-year-2570-facts เปิด pull request แล้ว merge เข้า main เพื่อเผยแพร่รุ่น 2.0.3 หลังการตรวจทั้งหมดผ่าน การอนุมัตินี้ใช้กับรุ่นนี้เท่านั้น งานถัดไปเจ้าของยังเป็นผู้ merge ตาม GIT-01 | — |
+| D-21 | decided | เผยแพร่ยอดรวม 4 กลุ่มที่รอเทศบาลตรวจ (จากการเทียบบัญชีที่ดินปี 2563, 2567 และ 2569) บนหน้าแผนการเจรจาอย่างไร | เจ้าของอนุมัติให้แสดงยอดรวมทั้งเมือง 4 กลุ่มใต้ยอดของกลุ่มบนแผนที่ ติดป้ายว่ารอเทศบาลตรวจ และให้ push branch add-2570-check-total เปิด pull request แล้ว merge เข้า main เป็นรุ่น 2.0.4 การอนุมัติให้ merge ใช้กับรุ่นนี้เท่านั้น | — |
+| D-22 | open | เผยแพร่รายแปลงของ 4 กลุ่มที่รอตรวจ หรือประวัติการใช้ที่ดินสามปี (2563, 2567, 2569) บนเว็บหรือไม่ | ยังไม่เผยแพร่ ให้เทศบาลตรวจกับประวัติใบแจ้งประเมินก่อน (DR-09) แล้วรวมเฉพาะที่ยืนยันแล้วเข้าในยอดรายแปลง | — |
 
 ## ปัญหาที่รู้แล้ว
 
@@ -388,6 +391,7 @@ flowchart LR
 | DR-06 | เจ้าของงาน | ยังเปิด | คีย์ Google Maps Platform สำหรับตรวจ Street View แบบออฟไลน์หนึ่งครั้ง (ใส่ในตัวแปรสภาพแวดล้อมเท่านั้น ไม่เก็บไว้ที่ใด) หรือคำตัดสินว่าปล่อยให้ไม่รู้ต่อไป (D-10) | RECONSTRUCTED |
 | DR-07 | เทศบาล | ยังเปิด | แหล่งและปีของจำนวนประชากรรายหมู่บ้านที่ถือเป็นทางการ และตัวเลขที่ถูกต้องของหมู่ 11 (ยอดรวมต่างจากชายรวมหญิง 600 คน) | RECONSTRUCTED |
 | DR-08 | ผู้เขียนรายงานศึกษาน้ำท่วม | ยังเปิด (เฉพาะถ้า D-07 ให้เผยแพร่) | ขอบเขตภาพจำลองระดับน้ำ 10–50 ซม. รายจุดเป็น GeoJSON พร้อมวิธีและข้อจำกัด ถ้าเจ้าของตัดสินให้เผยแพร่ | RECONSTRUCTED |
+| DR-09 | เทศบาล | ยังเปิด | ประวัติใบแจ้งประเมินของที่ดินว่างปี 2563–2569 วันโอน (ทั้งแปลงหรือบางส่วน) และสถานะใบแจ้งของโฉนดที่บัญชีปี 2569 ไม่มีตัวเลขภาษี เพื่อเปลี่ยนยอดที่รอตรวจเป็นยอดที่ยืนยันแล้ว | VERBATIM |
 
 ## สิ่งที่อยู่นอก repository
 
@@ -415,6 +419,7 @@ flowchart LR
 - Numbers of exactly 11 or 13 digits in committed text (not inside a longer number or a decimal) trip the publication audit's house-code and ID patterns; write big amounts in millions or add a narrow, reasoned allowlist rule.
 - The publication audit cannot read images, fonts or PDFs: it returns review for any binary file not covered by a reviewed binary rule in tools/publication-audit-allowlist.json (README screenshots are pinned by SHA-256, so a new screenshot needs a person's look first).
 - sh qa/run-unit-checks.sh rewrites qa/revision-1.8-terrain-fixtures.json and qa/revision-1.9-terrain3d-fixtures.json; the bytes stay the same unless those checks changed, so a diff there means a check changed.
+- data/pending-totals-2570.json holds city totals computed outside this repository from rolls that carry deed numbers (D-21). Never edit the amounts by hand and never add per-title rows. qa/check-pending-totals.cjs fails when tax-engine.js or data/parcel-tax.json change the total of the groups on the map, because overlaps must be recomputed: ask the owner for a new run.
 - The browser checks count a same-origin response of 400 or more as a page error, except two files that are absent on purpose: data/flood-lowground.geojson (until the owner approves it, F-30) and data/streetview-coverage.json (until D-10 and F-33). A case that never reaches ready fails.
 
 ## สูตรงานที่ทำบ่อย
@@ -481,12 +486,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "id": "sila-dev-handoff/handoff",
   "title": "Handoff: แผนที่งานเจ้าหน้าที่ศิลา",
   "kind": "developer handoff",
-  "version": "1.1",
-  "date": "2026-12-24",
+  "version": "1.2",
+  "date": "2026-12-25",
   "status": "current",
-  "supersedes": "1 (2026-10-21)",
-  "siteRevision": "2.0.3",
-  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
+  "supersedes": "1.1 (2026-12-24)",
+  "siteRevision": "2.0.4",
+  "baseCommit": "434b9f5270cabccadd12e6a2ae928722da770908",
   "language": "th (human prose), en (agent fields)",
   "generator": "tools/handoff/build_handoff.py",
   "evidenceLabels": [
@@ -506,15 +511,15 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "liveUrl": "https://montri-th.github.io/sila/",
   "repo": "montri-th/sila",
   "branch": "main",
-  "baseRevision": "2.0.2",
-  "baseCommit": "74e41ecbcfed1cff2e4a13de7613d656b0746684",
+  "baseRevision": "2.0.3",
+  "baseCommit": "434b9f5270cabccadd12e6a2ae928722da770908",
   "baseCommitLiveCheck": {
-   "verifiedAtUtc": "2026-12-24T11:46:01Z",
-   "checked": 444,
-   "passed": 444,
-   "manifestSha256": "4bbe7a82985b6c478ecb2677df37b1b47a2fe74a421f392debb78c5cb61a8b70"
+   "verifiedAtUtc": "2026-12-24T12:45:01Z",
+   "checked": 448,
+   "passed": 448,
+   "manifestSha256": "a263ab9122f5c780ad5b869d4664bdc0d7c8aea01388bcb6c9604db6db9e4fb9"
   },
-  "siteRevision": "2.0.3",
+  "siteRevision": "2.0.4",
   "production": {
    "authentication": false,
    "municipalWrites": false,
@@ -523,31 +528,31 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   },
   "latestReceipts": {
    "accessibility-checks": {
-    "file": "qa/revision-2.0.3-accessibility-checks.json",
+    "file": "qa/revision-2.0.4-accessibility-checks.json",
     "views": 34,
     "notReadyViews": 0,
     "violations": 0,
     "tool": "axe-core 4.10.2"
    },
    "browser-checks": {
-    "file": "qa/revision-2.0.3-browser-checks.json",
+    "file": "qa/revision-2.0.4-browser-checks.json",
     "cases": 38,
     "notReadyCases": 0,
     "pageErrors": 0,
     "horizontalOverflowCases": 0,
     "legendOverMapCases": 0,
-    "flowsPassed": "8 of 8",
+    "flowsPassed": "9 of 9",
     "browser": "Chromium 159.0.8154.112"
    },
    "phone-overflow": {
-    "file": "qa/revision-2.0.3-phone-overflow.json",
+    "file": "qa/revision-2.0.4-phone-overflow.json",
     "runs": 112,
     "bad": 0
    },
    "publication-audit": {
-    "file": "qa/revision-2.0.3-publication-audit.json",
+    "file": "qa/revision-2.0.4-publication-audit.json",
     "result": "pass",
-    "filesScanned": 30,
+    "filesScanned": 31,
     "notScanned": 0
    }
   },
@@ -1339,6 +1344,12 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
     "catalogStatus": []
    },
    {
+    "path": "data/pending-totals-2570.json",
+    "meaning": "city totals of four groups that wait for a municipal check (2563, 2567 and 2569 rolls compared): titles, THB a year, the condition for each, overlaps left out",
+    "privacy": "exposure municipality_aggregate_only; no title, parcel or owner rows (D-21, D-22)",
+    "catalogStatus": []
+   },
+   {
     "path": "data/municipal-summary.json",
     "meaning": "municipality-level aggregates for tax, business, animals, health services and care groups",
     "privacy": "exposure municipality_aggregate_only; no record details",
@@ -1497,14 +1508,14 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   },
   "taxBaseline": {
    "source": "reference/tax-map-method.md",
-   "sha256": "4b850a4f0c47b2a4a7e9ebf46f555c13b9e3842be5337b10139d9b8d8ea004a9",
+   "sha256": "acb16d8ff08f12762da413b88f3f39095631a897fc5822a8854a9e8ff01dd7a5",
    "heading": "## รุ่น 2.0: ฐานเปรียบเทียบคือยอดที่เรียกเก็บปี 2569 และการจัดสรรส่วนเพิ่มให้ข้อเสนอ",
    "quoteLabel": "VERBATIM",
    "text": "ตั้งแต่รุ่น 2.0 ส่วนเพิ่มของทุกแปลงคิดเทียบกับ **ยอดที่เทศบาลเรียกเก็บปี 2569 ของแปลงนั้น (ภ.ด.ส.7)** ไม่ใช่ภาษีที่เครื่องคำนวณขึ้นใหม่จากข้อมูลเดียวกัน ตามที่เจ้าของงานยืนยันเมื่อ 20 ต.ค. 2569 (`tax-engine.js` 2.0.0)\n\n- **วิธีเดิม 2570** = ยอดที่เรียกเก็บปี 2569 × (ภาษีตามกฎหมายด้วยราคาที่สมมติ ÷ ภาษีตามกฎหมายด้วยราคาเดิม) เหมือนรุ่นก่อน\n- **ตามข้อเสนอ 2570** = ค่ามากกว่าระหว่าง วิธีเดิม กับ ภาษีตามกฎหมายเมื่อใช้ข้อเสนอที่เลือก (ไม่ใช่ \"วิธีเดิม + ส่วนต่างของข้อเสนอ\" อีกต่อไป) **ส่วนเพิ่ม = ตามข้อเสนอ − วิธีเดิม** จึงเป็นเงินที่เก็บได้มากกว่าที่เรียกเก็บจริง\n- ถ้าบัญชีเรียกเก็บ **ต่ำกว่า** ภาษีตามกฎหมายจากข้อมูลเดียวกันอยู่แล้ว ส่วนต่างนั้นแยกเป็นรายการ **\"บัญชีต่ำกว่าที่คำนวณ (ต้องตรวจ)\"** ไม่ใช่ข้อเสนอ อาจเป็นข้อมูลอาคารหรือเนื้อที่ที่ต่างกัน ข้อยกเว้นเฉพาะราย หรือการเรียกเก็บผิด ต้องตรวจทีละโฉนด ส่วนต่างต่ำกว่า 100 บาทต่อโฉนด (7,415 โฉนด รวม 100,143 บาท) ไม่นำมานับ เพราะเป็นผลของการปัดเศษและค่าเสื่อม\n- ส่วนเพิ่มของแปลงจัดสรรให้ข้อเสนอแต่ละข้อตามผลของข้อนั้นเมื่อคิดทีละข้อ (ไม่เกินส่วนเพิ่มที่เหลือ) ที่เหลือจึงเป็นรายการต้องตรวจ แปลงหนึ่งจึงมีกลุ่มข้อเสนอที่อธิบายส่วนเพิ่มได้มากที่สุด (\"กลุ่มเด่น\") ใช้ระบายสีแผนการเจรจา\n- ถ้าบัญชีเรียกเก็บ **สูงกว่า** ที่คำนวณได้ (เช่น ที่ทิ้งว่างที่คิดอัตราสะสม ม.43 ซึ่งเครื่องไม่รู้ปีที่เริ่มทิ้งว่าง) ไม่มีส่วนเพิ่ม และไม่หักออกจากยอด แสดงแยกเป็น \"บัญชีสูงกว่าที่คำนวณ\" ทั้งเมือง 2,343 แปลง รวม 3,024,730 บาท\n- **ขั้นปีทิ้งว่าง** อ่านย้อนจากอัตราที่เรียกเก็บ: ที่ดินว่างเปล่าเสีย 0.3% ใน 3 ปีแรก และเพิ่มอีก 0.3% ทุก 3 ปี (ม.43 เพดาน 3%) แปลงที่เรียกเก็บ 0.6% ในปี 2569 จึงอยู่ในขั้นปีที่ 4–6 (เริ่มนับราวปี 2564–2566) และจะขึ้นเป็น 0.9% ระหว่างปี 2570–2572 ส่วน 0.3% อยู่ในขั้นปีที่ 1–3 ขั้นนี้นับจากปีที่เทศบาลแจ้งประเมินเป็นที่ว่างติดต่อกัน และเริ่มใหม่เมื่อโอนทั้งแปลง (แนวทางกรมส่งเสริมการปกครองท้องถิ่น ปี 2569 ข้อ 12.2) ปีที่ว่างจริงจึงอาจนานกว่าที่อ่านได้ ทั้งเมืองอ่านได้ 911 แปลงที่ 0.6% และ 2,108 แปลงที่ 0.3% (ฟังก์ชัน `vacancyFromRoll`) เป็นการอนุมานจากอัตรา ไม่ใช่ประวัติการใช้ที่ยืนยัน\n\nทั้งเมืองที่ราคาเท่าเดิม (รุ่น 2.0): เรียกเก็บปี 2569 27,882,712.16 บาท · ภาษีตามกฎหมายจากข้อมูลเดียวกันโดยไม่ใช้ข้อเสนอ 25,893,034.92 บาท · ปี 2570 ตามข้อเสนอ 30,341,357.16 บาท · **ส่วนเพิ่มที่นำมานับ 2,357,411 บาท จาก 1,416 แปลง** (บนแผนที่ 1,410 แปลง อีก 6 แปลงอยู่นอกเส้นเขตเทศบาล) แยกเป็น แยกชั้นค้าขาย 844,208 บาท (331 แปลง) · รวมแปลงติดกัน 380,801 (11) · อาคารตกบัญชี 73,677 (48) · บ้านให้เช่า 52,374 (185) · บ้านหลักคนละแห่ง 43,109 (231) · นิติบุคคล 27,870 (89) · เกษตรครั้งเดียว 472 (2) · บัญชีต่ำกว่าที่คำนวณ 934,901 (571 โฉนด ≥100 บาท) ตัวเลข 2570 ตามข้อเสนอของรุ่น 1.9 (29,349,630 บาท) ต่ำกว่าเพราะคิดจากฐานที่เครื่องสร้างเอง ไม่ใช่ยอดที่เรียกเก็บ"
   },
   "notPublished": {
    "source": "reference/tax-map-method.md",
-   "sha256": "4b850a4f0c47b2a4a7e9ebf46f555c13b9e3842be5337b10139d9b8d8ea004a9",
+   "sha256": "acb16d8ff08f12762da413b88f3f39095631a897fc5822a8854a9e8ff01dd7a5",
    "heading": "## สิ่งที่ไม่เผยแพร่",
    "quoteLabel": "VERBATIM",
    "text": "ชื่อเจ้าของและชื่อผู้ประกอบการที่เป็นบุคคลธรรมดา เลขบัตรประชาชน เลขผู้เสียภาษี เบอร์โทร ที่อยู่เจ้าของ เลขโฉนด รหัสผู้เสียภาษีของเทศบาล เลขรายการในบัญชี รหัสประจำบ้าน รูปถ่าย หมายเหตุ และข้อมูลอายุหรือเพศรายหลัง รหัสเจ้าของบนเว็บเป็นรหัสสุ่ม ตัวเชื่อมภายในและไฟล์ต้นฉบับอยู่นอก repository"
@@ -1813,31 +1824,31 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   ],
   "receipts": {
    "accessibility-checks": {
-    "file": "qa/revision-2.0.3-accessibility-checks.json",
+    "file": "qa/revision-2.0.4-accessibility-checks.json",
     "views": 34,
     "notReadyViews": 0,
     "violations": 0,
     "tool": "axe-core 4.10.2"
    },
    "browser-checks": {
-    "file": "qa/revision-2.0.3-browser-checks.json",
+    "file": "qa/revision-2.0.4-browser-checks.json",
     "cases": 38,
     "notReadyCases": 0,
     "pageErrors": 0,
     "horizontalOverflowCases": 0,
     "legendOverMapCases": 0,
-    "flowsPassed": "8 of 8",
+    "flowsPassed": "9 of 9",
     "browser": "Chromium 159.0.8154.112"
    },
    "phone-overflow": {
-    "file": "qa/revision-2.0.3-phone-overflow.json",
+    "file": "qa/revision-2.0.4-phone-overflow.json",
     "runs": 112,
     "bad": 0
    },
    "publication-audit": {
-    "file": "qa/revision-2.0.3-publication-audit.json",
+    "file": "qa/revision-2.0.4-publication-audit.json",
     "result": "pass",
-    "filesScanned": 30,
+    "filesScanned": 31,
     "notScanned": 0
    }
   },
@@ -1962,6 +1973,14 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
    "quote": "RECONSTRUCTED",
    "text": "ขอบเขตภาพจำลองระดับน้ำ 10–50 ซม. รายจุดเป็น GeoJSON พร้อมวิธีและข้อจำกัด ถ้าเจ้าของตัดสินให้เผยแพร่",
    "source": "data/flood-sites.geojson source.scenario"
+  },
+  {
+   "id": "DR-09",
+   "to": "เทศบาล",
+   "status": "ยังเปิด",
+   "quote": "VERBATIM",
+   "text": "ประวัติใบแจ้งประเมินของที่ดินว่างปี 2563–2569 วันโอน (ทั้งแปลงหรือบางส่วน) และสถานะใบแจ้งของโฉนดที่บัญชีปี 2569 ไม่มีตัวเลขภาษี เพื่อเปลี่ยนยอดที่รอตรวจเป็นยอดที่ยืนยันแล้ว",
+   "source": "reference/tax-map-method.md หัวข้อ ขอจากเทศบาล ข้อ 5"
   }
  ],
  "outsideRepo": [
@@ -2010,6 +2029,7 @@ JSON ด้านล่างสำหรับโปรแกรมอ่าน
   "Numbers of exactly 11 or 13 digits in committed text (not inside a longer number or a decimal) trip the publication audit's house-code and ID patterns; write big amounts in millions or add a narrow, reasoned allowlist rule.",
   "The publication audit cannot read images, fonts or PDFs: it returns review for any binary file not covered by a reviewed binary rule in tools/publication-audit-allowlist.json (README screenshots are pinned by SHA-256, so a new screenshot needs a person's look first).",
   "sh qa/run-unit-checks.sh rewrites qa/revision-1.8-terrain-fixtures.json and qa/revision-1.9-terrain3d-fixtures.json; the bytes stay the same unless those checks changed, so a diff there means a check changed.",
+  "data/pending-totals-2570.json holds city totals computed outside this repository from rolls that carry deed numbers (D-21). Never edit the amounts by hand and never add per-title rows. qa/check-pending-totals.cjs fails when tax-engine.js or data/parcel-tax.json change the total of the groups on the map, because overlaps must be recomputed: ask the owner for a new run.",
   "The browser checks count a same-origin response of 400 or more as a page error, except two files that are absent on purpose: data/flood-lowground.geojson (until the owner approves it, F-30) and data/streetview-coverage.json (until D-10 and F-33). A case that never reaches ready fails."
  ],
  "recipes": [

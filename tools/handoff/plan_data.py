@@ -145,6 +145,19 @@ DECISIONS = [
      "rejectedAlternatives": ["ให้เจ้าของ merge เอง (ค่าเริ่มต้นตาม GIT-01)", "ยังไม่เผยแพร่"],
      "meaning": "commit รุ่น 2.0.3 บน main และ build-manifest.json รุ่น 2.0.3 ซึ่งรวมบันทึกคำตัดสินของ pull request #1",
      "openRisk": "ไม่ครอบคลุมการเผยแพร่ข้อมูลชนิดใหม่ (SAFE-02) หรือการเปลี่ยนวิธีคิดภาษี (DATA-04)", "source": "บทสนทนางาน 2026-12-24 19:42 น. หลังแจ้ง repository, branch และรายการไฟล์"},
+    {"id": "D-21", "status": "decided", "question": "เผยแพร่ยอดรวม 4 กลุ่มที่รอเทศบาลตรวจ (จากการเทียบบัญชีที่ดินปี 2563, 2567 และ 2569) บนหน้าแผนการเจรจาอย่างไร",
+     "options": ["ยอดรวมทั้งเมืองแยก 4 กลุ่ม ติดป้ายว่ารอเทศบาลตรวจ ไม่ระบุรายแปลง", "แสดงรายแปลงบนแผนที่และรวมเข้าในยอดของกลุ่มข้อเสนอ", "เก็บไว้ใช้ภายใน"],
+     "recommendation": "ยอดรวมทั้งเมือง ไม่ระบุรายแปลง จนกว่าจะเทียบกับประวัติใบแจ้งประเมินของเทศบาล", "blocks": [],
+     "decision": "เจ้าของอนุมัติให้แสดงยอดรวมทั้งเมือง 4 กลุ่มใต้ยอดของกลุ่มบนแผนที่ ติดป้ายว่ารอเทศบาลตรวจ และให้ push branch add-2570-check-total เปิด pull request แล้ว merge เข้า main เป็นรุ่น 2.0.4 การอนุมัติให้ merge ใช้กับรุ่นนี้เท่านั้น",
+     "ownerWords": "เพิ่ม แล้ว merge เลย", "quoteLabel": "VERBATIM", "decidedBy": "เจ้าของงาน", "decidedAt": "2026-12-25", "delegatedToAuthor": False,
+     "rejectedAlternatives": ["แสดงรายแปลงบนแผนที่ (ยังไม่ได้ตรวจ และ 353 โฉนดยังหาตำแหน่งบนแผนที่ไม่ได้)", "เก็บไว้ใช้ภายใน"],
+     "meaning": "data/pending-totals-2570.json ป้าย กลุ่มบนแผนที่ ในยอดเดิม และยอดที่สองบนหน้าแผนการเจรจา วิธีคิดยอดรายแปลงตาม DATA-04 ไม่เปลี่ยน",
+     "openRisk": "ยังไม่ได้เทียบกับประวัติใบแจ้งประเมิน (DR-09) และคำนวณนอก repository นี้จากบัญชีที่มีเลขโฉนด", "source": "บทสนทนางาน 2026-12-25 14:31 น. หลังแจ้ง repository, branch และรายการไฟล์"},
+    {"id": "D-22", "status": "open", "question": "เผยแพร่รายแปลงของ 4 กลุ่มที่รอตรวจ หรือประวัติการใช้ที่ดินสามปี (2563, 2567, 2569) บนเว็บหรือไม่",
+     "options": ["ยังไม่เผยแพร่จนกว่าเทศบาลตรวจ", "เผยแพร่เฉพาะแปลงที่เทศบาลยืนยันแล้ว", "เผยแพร่ทุกแปลง"],
+     "recommendation": "ยังไม่เผยแพร่ ให้เทศบาลตรวจกับประวัติใบแจ้งประเมินก่อน (DR-09) แล้วรวมเฉพาะที่ยืนยันแล้วเข้าในยอดรายแปลง",
+     "blocks": [], "decision": "", "ownerWords": "", "quoteLabel": "", "decidedBy": "", "decidedAt": "", "delegatedToAuthor": False, "rejectedAlternatives": [], "meaning": "",
+     "openRisk": "ถ้าแสดงก่อนตรวจ เจ้าของที่ดินอาจถูกเข้าใจว่าค้างภาษีทั้งที่ยังไม่มีการแจ้งประเมิน", "source": "D-21"},
 ]
 
 PHASES = [
@@ -154,8 +167,8 @@ PHASES = [
     {"id": "phase-3", "name": {"th": "เส้นทางสู่ระบบจริง", "en": "Production path"}, "goal": "The production path (officer login, role-based access, access logs, the 1 + 4 tax accounts) is built in CityChat per D-12; this public prototype stays as it is.", "gate": "G3"},
 ]
 
-BASELINE_CRITERIA = ["sh qa/run-unit-checks.sh: 7 of 7 Node checks pass and expected figures current",
-                     "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 8 of 8 flows",
+BASELINE_CRITERIA = ["sh qa/run-unit-checks.sh: 8 of 8 Node checks pass and expected figures current",
+                     "run_matrix.py: 38 cases all ready, 0 page errors (same-origin HTTP errors included), 0 sideways scroll, 0 legend over the map, 0 HTML tags shown as text, 9 of 9 flows",
                      "run_a11y.py: 34 views all ready, 0 violations", "run_overflow.py: 0 bad runs of 112", "publication-audit.py: pass with nothing in notScanned",
                      "gen-manifest.py --check: current", "build_handoff.py --check: pass"]
 
@@ -303,7 +316,7 @@ TASKS = [
                "Load app-tax.js before app.js in index.html with ?v=REVISION and add it to FILES in server.py. app-tax.js only defines functions at load time and reads window.SilaApp when a function runs, because app.js fills the namespace later.",
                "Add app-tax.js to MODULE_ROLES in tools/handoff/handoff_data.py, update the app.js role and any GOTCHAS that mention the moved code, and rebuild the handoff so AGENTS.md lists the new file (build_handoff.py --check fails until you do).",
                "Run the browser checks and compare screenshots with main (S-03)."],
-     "acceptance": ["screenshot comparison: 0 non-terrain images over threshold", "8 of 8 flows, axe 0 violations, overflow 0 of 112", "node --check app.js and app-tax.js pass; unit checks pass",
+     "acceptance": ["screenshot comparison: 0 non-terrain images over threshold", "9 of 9 flows, axe 0 violations, overflow 0 of 112", "node --check app.js and app-tax.js pass; unit checks pass",
                     "no new window globals except SilaApp (Object.keys(window) on the landing page before and after)", "app.js is at least 800 lines shorter (the listed ranges total about 830 lines)",
                     "AGENTS.md lists app-tax.js with its role"],
      "verify": ["node --check app.js && node --check app-tax.js"] + BROWSER + ["python3 qa/browser/compare_shots.py --before release-evidence/shots-before --after release-evidence/shots-after --out release-evidence/diff.json"] + VERIFY_BASE,
@@ -317,7 +330,7 @@ TASKS = [
      "steps": ["Move map setup and drawing into app-map.js under window.SilaApp.map: initMap, setBasemap, fitScope, boundaries and outside mask, featureStyle and featureGroup, terrain drawing, closed-low-ground drawing, headline symbols, drawFeatures, map click and selection, overlays and the legend (app.js 2.0.1 lines about 3286-4056).",
                "Keep the terrain 2D/3D switching and the ticket logic that ignores stale draws exactly as they are.",
                "Load app-map.js before app.js with ?v= and add it to server.py FILES; add it to MODULE_ROLES (and update GOTCHAS) in tools/handoff/handoff_data.py and rebuild the handoff; run the checks and the screenshot comparison."],
-     "acceptance": ["screenshot comparison: 0 non-terrain images over threshold", "terrain-3d cases reach state ready or partial as before", "8 of 8 flows, axe 0, overflow 0 of 112", "no new window globals except SilaApp"],
+     "acceptance": ["screenshot comparison: 0 non-terrain images over threshold", "terrain-3d cases reach state ready or partial as before", "9 of 9 flows, axe 0, overflow 0 of 112", "no new window globals except SilaApp"],
      "verify": ["node --check app-map.js"] + BROWSER + ["python3 qa/browser/compare_shots.py --before release-evidence/shots-before --after release-evidence/shots-after --out release-evidence/diff.json"] + VERIFY_BASE,
      "doNot": NO_VISUAL_CHANGE + ["change terrain exaggeration, palettes or contour rules"],
      "prompt": "Task R-11 (after R-10). Move the Leaflet map setup and drawing code from app.js into a new app-map.js registered as window.SilaApp.map: initMap, setBasemap, fitScope, boundaries and the outside mask, feature styles and groups, terrain and closed-low-ground drawing, headline symbols, drawFeatures with its stale-draw ticket, map click and selection, overlays and the legend. No behaviour, copy or style change. Load it before app.js with a ?v= key, add it to server.py FILES and to MODULE_ROLES in tools/handoff/handoff_data.py, and prove parity with the browser checks and compare_shots.py." + PROMPT_TAIL},
@@ -331,7 +344,7 @@ TASKS = [
                "Leave app.js with bindEvents, the numeral and table-scroll installers, start() and window.SilaExplorer.",
                "Update index.html order (app-core, app-tax, app-map, app-panels, app) with ?v= keys and server.py FILES.",
                "Update MODULE_ROLES, GOTCHAS and the architecture note in tools/handoff/handoff_data.py (and ONE_LINE in build_handoff.py if it changes), rebuild the handoff, then run the checks and the screenshot comparison."],
-     "acceptance": ["app.js at most 1,200 lines and every app-*.js file under 1,600 lines", "screenshot comparison: 0 non-terrain images over threshold", "8 of 8 flows, axe 0, overflow 0 of 112",
+     "acceptance": ["app.js at most 1,200 lines and every app-*.js file under 1,600 lines", "screenshot comparison: 0 non-terrain images over threshold", "9 of 9 flows, axe 0, overflow 0 of 112",
                     "window.SilaExplorer.getState() returns the same keys as before"],
      "verify": ["wc -l app.js app-*.js"] + BROWSER + ["python3 qa/browser/compare_shots.py --before release-evidence/shots-before --after release-evidence/shots-after --out release-evidence/diff.json"] + VERIFY_BASE,
      "doNot": NO_VISUAL_CHANGE + ["change the public window.SilaExplorer API"],

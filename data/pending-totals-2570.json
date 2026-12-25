@@ -1,0 +1,126 @@
+{
+ "schema": "sila-pending-totals/1",
+ "asOf": "2026-12-24",
+ "taxYear": 2570,
+ "scope": "municipality",
+ "exposure": "municipality_aggregate_only",
+ "recordDetailsAvailable": false,
+ "status": "awaiting_municipal_check",
+ "evidence": "Inference",
+ "decision": "D-21",
+ "basis": {
+  "th": "เทียบบัญชี ภ.ด.ส.3 ปี 2563, บัญชีที่ดิน ณ 1 ม.ค. 2567 และบัญชี ภ.ด.ส.3 กับ ภ.ด.ส.7 ปี 2569 รายโฉนด คิดภาษีตามกฎหมายที่ราคาประเมินรอบ 2566–2569 ลบยอดที่เรียกเก็บปี 2569",
+  "en": "The 2563 PDS 3 list, the land list as of 1 January 2567 and the 2569 PDS 3 and PDS 7 rolls compared title by title; law-based tax at the 2566–2569 appraisal prices minus the 2569 bill"
+ },
+ "counting": {
+  "order": [
+   "mapGroups",
+   "vacantStep",
+   "noFigure",
+   "vacantToFarm",
+   "farmOnceVacant"
+  ],
+  "titlesInTwoGroups": 8,
+  "th": "จำนวนโฉนดคือจำนวนที่ต้องตรวจในแต่ละกลุ่ม มี 8 โฉนดอยู่ในสองกลุ่ม ยอดรวมจึงเป็น 3,025 ไม่ใช่ 3,033 · เงินนับครั้งเดียวต่อโฉนด ตามลำดับ กลุ่มบนแผนที่ ที่ดินว่างที่ครบปี โฉนดที่ไม่มีตัวเลขภาษี ที่ดินว่างที่เปลี่ยนเป็นเกษตร แล้วเกษตรมูลค่าสูง",
+  "en": "Title counts are the titles to check in each group; 8 titles are in two groups, so the total is 3,025, not 3,033. Money is counted once per title, in this order: groups on the map, vacant land due for the next rate step, titles with no tax figure, vacant land relisted as farmland, then high-value farmland."
+ },
+ "mapGroups": {
+  "titles": 1416,
+  "amount": 2357411.32,
+  "source": "qa/expected-figures.json"
+ },
+ "groups": [
+  {
+   "id": "vacantStep",
+   "titles": 2323,
+   "amount": 4023827.38,
+   "label": {
+    "th": "ที่ดินว่างที่ครบปีขึ้นอัตรา",
+    "en": "Vacant land due for the next rate step"
+   },
+   "detail": {
+    "th": "2,323 โฉนด · จาก 0.3% เป็น 0.6%",
+    "en": "2,323 titles · from 0.3% to 0.6%"
+   },
+   "condition": {
+    "th": "เทศบาลแจ้งประเมินเป็นที่ว่างครบปี 2567–2569 และไม่มีการโอนทั้งแปลง",
+    "en": "notices listed it as vacant in every year 2567–2569 and the whole title was not transferred"
+   }
+  },
+  {
+   "id": "farmOnceVacant",
+   "titles": 64,
+   "amount": 2616434.18,
+   "label": {
+    "th": "เกษตรมูลค่าสูงที่บัญชีเดิมเคยระบุว่าว่าง",
+    "en": "High-value farmland an earlier list had as vacant"
+   },
+   "detail": {
+    "th": "64 แปลง จาก 279 แปลงในแผนที่เกษตรบนที่ดินราคาสูง",
+    "en": "64 of the 279 titles on the high-value farmland map"
+   },
+   "condition": {
+    "th": "ลงพื้นที่แล้วพบว่าทำเกษตรไม่ถึงเกณฑ์",
+    "en": "a site visit finds farming below the criteria"
+   }
+  },
+  {
+   "id": "vacantToFarm",
+   "titles": 612,
+   "amount": 1840391.92,
+   "label": {
+    "th": "ที่ดินว่างที่เปลี่ยนเป็นเกษตรหลังต้นปี 2567",
+    "en": "Vacant land relisted as farmland after early 2567"
+   },
+   "detail": {
+    "th": "612 โฉนด",
+    "en": "612 titles"
+   },
+   "condition": {
+    "th": "ลงพื้นที่แล้วพบว่าทำเกษตรไม่ถึงเกณฑ์",
+    "en": "a site visit finds farming below the criteria"
+   }
+  },
+  {
+   "id": "noFigure",
+   "titles": 34,
+   "amount": 1725264.23,
+   "label": {
+    "th": "โฉนดใช้ประโยชน์อื่นที่บัญชีปี 2569 ไม่มีตัวเลขภาษี",
+    "en": "Other-use titles with no tax figure on the 2569 roll"
+   },
+   "detail": {
+    "th": "34 โฉนด",
+    "en": "34 titles"
+   },
+   "condition": {
+    "th": "ยังไม่เคยแจ้งประเมิน และไม่มีเหตุยกเว้นที่บัญชีไม่ได้พิมพ์ไว้",
+    "en": "no notice was sent and no exemption missing from the roll applies"
+   }
+  }
+ ],
+ "total": {
+  "titles": 3025,
+  "amount": 10205917.71
+ },
+ "withMapGroups": {
+  "titles": 4419,
+  "amount": 12563329.03
+ },
+ "notOnMap": {
+  "titles": 353,
+  "amount": 1042167.43
+ },
+ "limits": {
+  "th": [
+   "ค่าประมาณเพื่อจัดลำดับงานตรวจ ไม่ใช่รายได้ที่คาดว่าจะได้ และไม่ใช่การแจ้งประเมิน",
+   "ยังไม่ได้เทียบกับประวัติใบแจ้งประเมินและการโอนของเทศบาล",
+   "ยังไม่หักค่าเสื่อมอาคารที่เพิ่มอีกหนึ่งปี"
+  ],
+  "en": [
+   "Estimates for ordering checks, not expected revenue and not an assessment",
+   "Not yet compared with the municipality's notice history or with transfers",
+   "One more year of building depreciation is not taken off yet"
+  ]
+ }
+}
